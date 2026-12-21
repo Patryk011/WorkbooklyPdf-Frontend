@@ -9,7 +9,7 @@
   justify-content: center;
   gap: var(--spacing-8);
   height: 40px;
-  padding: 0 var(--spacing-16);
+  padding: 0 15px;
   border: 1px solid transparent;
   border-radius: var(--radii-md);
   background: none;
@@ -20,6 +20,10 @@
 
   &:focus-visible {
     @include focus-ring;
+  }
+
+  &[data-icon] {
+    padding-left: 11px;
   }
 
   &[data-full-width] {

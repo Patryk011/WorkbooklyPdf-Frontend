@@ -1,0 +1,31 @@
+export const addBookDialogMessages = {
+  cancel: 'Anuluj',
+  configInvalid: 'Plik nie jest poprawnym JSON-em',
+  configInvalidPath: 'Błąd w miejscu: {path}',
+  configInvalidTag: 'Niepoprawny',
+  configSummary: '{fields}, {needsReview} do sprawdzenia',
+  configValidTag: 'Poprawny',
+  dropHint: 'albo kliknij, żeby wybrać z dysku',
+  dropLabel: 'Przeciągnij tu PDF-y, nagrania i config.json',
+  mediaSummary: '{audio}, {video} wideo',
+  missingFiles: 'Config wymaga plików, których tu nie ma: {names}.',
+  missingTag: 'Brakuje {count}',
+  readyTag: 'Gotowe',
+  removeConfig: 'Usuń config z listy',
+  removeMedia: 'Usuń nagrania z listy',
+  removeUnits: 'Usuń rozdziały z listy',
+  sent: '{size}, wysłano {sent}',
+  submit: 'Dodaj książkę',
+  title: 'Dodaj książkę',
+  unassignedMedia: '{media} do żadnego ćwiczenia. Przypiszesz je w edytorze.',
+  unitsRange: '{units}, od {first} do {last}',
+  unitsSingle: '{units}, {first}',
+  unknownFiles: 'Tych plików nie ma w configu, więc zostaną pominięte: {names}.',
+}
+
+export const addBookDialogForms = {
+  audio: { few: 'nagrania audio', many: 'nagrań audio', one: 'nagranie audio' },
+  fields: { few: 'pola', many: 'pól', one: 'pole' },
+  unassignedMedia: { few: 'nagrania nie pasują', many: 'nagrań nie pasuje', one: 'nagranie nie pasuje' },
+  units: { few: 'rozdziały', many: 'rozdziałów', one: 'rozdział' },
+}

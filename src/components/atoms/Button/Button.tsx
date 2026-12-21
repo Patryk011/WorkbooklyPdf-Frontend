@@ -19,7 +19,7 @@ export const Button = ({
 }: IButtonProps) => (
   <button
     {...props}
-    {...toDataAttributes({ 'full-width': isFullWidth, variant })}
+    {...toDataAttributes({ 'full-width': isFullWidth, icon: !!icon, variant })}
     className={joinClassNames(styles.button, className)}
     type={type}
   >

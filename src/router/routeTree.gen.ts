@@ -16,6 +16,8 @@ import { Route as AuthAppRouteImport } from './routes/_auth/_app'
 import { Route as AuthAppBooksRouteImport } from './routes/_auth/_app/books'
 import { Route as AuthAppAccountTotpRouteImport } from './routes/_auth/_app/account.totp'
 import { Route as AuthAppAdminUsersRouteImport } from './routes/_auth/_app/admin.users'
+import { Route as AuthBooksBookIdEditUnitNumberRouteImport } from './routes/_auth/books_.$bookId.edit.$unitNumber'
+import { Route as AuthBooksBookIdUnitsUnitNumberRouteImport } from './routes/_auth/books_.$bookId.units.$unitNumber'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
@@ -50,6 +52,18 @@ const AuthAppAdminUsersRoute = AuthAppAdminUsersRouteImport.update({
   path: '/admin/users',
   getParentRoute: () => AuthAppRoute,
 } as any)
+const AuthBooksBookIdEditUnitNumberRoute =
+  AuthBooksBookIdEditUnitNumberRouteImport.update({
+    id: '/books_/$bookId/edit/$unitNumber',
+    path: '/books/$bookId/edit/$unitNumber',
+    getParentRoute: () => AuthRoute,
+  } as any)
+const AuthBooksBookIdUnitsUnitNumberRoute =
+  AuthBooksBookIdUnitsUnitNumberRouteImport.update({
+    id: '/books_/$bookId/units/$unitNumber',
+    path: '/books/$bookId/units/$unitNumber',
+    getParentRoute: () => AuthRoute,
+  } as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
@@ -57,6 +71,8 @@ export interface FileRoutesByFullPath {
   '/books': typeof AuthAppBooksRoute
   '/account/totp': typeof AuthAppAccountTotpRoute
   '/admin/users': typeof AuthAppAdminUsersRoute
+  '/books/$bookId/edit/$unitNumber': typeof AuthBooksBookIdEditUnitNumberRoute
+  '/books/$bookId/units/$unitNumber': typeof AuthBooksBookIdUnitsUnitNumberRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
@@ -64,6 +80,8 @@ export interface FileRoutesByTo {
   '/books': typeof AuthAppBooksRoute
   '/account/totp': typeof AuthAppAccountTotpRoute
   '/admin/users': typeof AuthAppAdminUsersRoute
+  '/books/$bookId/edit/$unitNumber': typeof AuthBooksBookIdEditUnitNumberRoute
+  '/books/$bookId/units/$unitNumber': typeof AuthBooksBookIdUnitsUnitNumberRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
@@ -74,12 +92,28 @@ export interface FileRoutesById {
   '/_auth/_app/books': typeof AuthAppBooksRoute
   '/_auth/_app/account/totp': typeof AuthAppAccountTotpRoute
   '/_auth/_app/admin/users': typeof AuthAppAdminUsersRoute
+  '/_auth/books_/$bookId/edit/$unitNumber': typeof AuthBooksBookIdEditUnitNumberRoute
+  '/_auth/books_/$bookId/units/$unitNumber': typeof AuthBooksBookIdUnitsUnitNumberRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/' | '/login' | '/books' | '/account/totp' | '/admin/users'
+  fullPaths:
+    | '/'
+    | '/login'
+    | '/books'
+    | '/account/totp'
+    | '/admin/users'
+    | '/books/$bookId/edit/$unitNumber'
+    | '/books/$bookId/units/$unitNumber'
   fileRoutesByTo: FileRoutesByTo
-  to: '/' | '/login' | '/books' | '/account/totp' | '/admin/users'
+  to:
+    | '/'
+    | '/login'
+    | '/books'
+    | '/account/totp'
+    | '/admin/users'
+    | '/books/$bookId/edit/$unitNumber'
+    | '/books/$bookId/units/$unitNumber'
   id:
     | '__root__'
     | '/'
@@ -89,6 +123,8 @@ export interface FileRouteTypes {
     | '/_auth/_app/books'
     | '/_auth/_app/account/totp'
     | '/_auth/_app/admin/users'
+    | '/_auth/books_/$bookId/edit/$unitNumber'
+    | '/_auth/books_/$bookId/units/$unitNumber'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
@@ -148,6 +184,20 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AuthAppAdminUsersRouteImport
       parentRoute: typeof AuthAppRoute
     }
+    '/_auth/books_/$bookId/edit/$unitNumber': {
+      id: '/_auth/books_/$bookId/edit/$unitNumber'
+      path: '/books/$bookId/edit/$unitNumber'
+      fullPath: '/books/$bookId/edit/$unitNumber'
+      preLoaderRoute: typeof AuthBooksBookIdEditUnitNumberRouteImport
+      parentRoute: typeof AuthRoute
+    }
+    '/_auth/books_/$bookId/units/$unitNumber': {
+      id: '/_auth/books_/$bookId/units/$unitNumber'
+      path: '/books/$bookId/units/$unitNumber'
+      fullPath: '/books/$bookId/units/$unitNumber'
+      preLoaderRoute: typeof AuthBooksBookIdUnitsUnitNumberRouteImport
+      parentRoute: typeof AuthRoute
+    }
   }
 }
 
@@ -168,10 +218,14 @@ const AuthAppRouteWithChildren =
 
 interface AuthRouteChildren {
   AuthAppRoute: typeof AuthAppRouteWithChildren
+  AuthBooksBookIdEditUnitNumberRoute: typeof AuthBooksBookIdEditUnitNumberRoute
+  AuthBooksBookIdUnitsUnitNumberRoute: typeof AuthBooksBookIdUnitsUnitNumberRoute
 }
 
 const AuthRouteChildren: AuthRouteChildren = {
   AuthAppRoute: AuthAppRouteWithChildren,
+  AuthBooksBookIdEditUnitNumberRoute: AuthBooksBookIdEditUnitNumberRoute,
+  AuthBooksBookIdUnitsUnitNumberRoute: AuthBooksBookIdUnitsUnitNumberRoute,
 }
 
 const AuthRouteWithChildren = AuthRoute._addFileChildren(AuthRouteChildren)
