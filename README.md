@@ -25,3 +25,4 @@ another address.
 | `pnpm api:gen`   | Generates the API client and Zod schemas from `api/openapi.yaml` |
 | `pnpm lint`      | Lints and sorts the code                                         |
 | `pnpm check:all` | Format, lint, types, unit tests and build                        |
+| `pnpm test:e2e`  | Builds the app and runs Playwright against it and the mock API   |

@@ -14,6 +14,7 @@
     "preview": "vite preview",
     "api:gen": "orval && prettier --write src/api/generated --log-level warn",
     "test": "vitest run",
+    "test:e2e": "pnpm build && tsc -p tsconfig.e2e.json && playwright test",
     "lint": "oxlint --fix",
     "format": "prettier --write .",
     "format:check": "prettier --check .",

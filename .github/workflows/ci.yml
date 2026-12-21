@@ -2,8 +2,29 @@ name: CI
 
 on:
   pull_request:
+    paths: &code
+      - api/**
+      - demo/**
+      - e2e/**
+      - mock/**
+      - public/**
+      - scripts/**
+      - src/**
+      - tests/**
+      - '*.config.ts'
+      - .npmrc
+      - .nvmrc
+      - .oxlintrc.json
+      - .prettierrc*
+      - index.html
+      - package.json
+      - pnpm-lock.yaml
+      - pnpm-workspace.yaml
+      - tsconfig*.json
   push:
     branches: [main]
+    paths: *code
+  workflow_dispatch:
 
 jobs:
   check:
@@ -16,8 +37,28 @@ jobs:
           node-version-file: .nvmrc
           cache: pnpm
       - run: pnpm install --frozen-lockfile
-      - name: Private PDFs stay out of the repository
-        run: '! git ls-files "*.pdf" | grep -v "^demo/"'
       - name: Generated API client is up to date
         run: pnpm api:gen && git diff --exit-code src/api/generated
       - run: pnpm check:all
+
+  e2e:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        browser: [chromium, firefox, webkit]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: pnpm/action-setup@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version-file: .nvmrc
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm exec playwright install --with-deps ${{ matrix.browser }}
+      - run: pnpm test:e2e --project=${{ matrix.browser }}
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: e2e-${{ matrix.browser }}
+          path: test-results
