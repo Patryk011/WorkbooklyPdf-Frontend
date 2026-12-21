@@ -27,7 +27,7 @@ per-project-*.md
 !.env.example
 
 # Private materials
-books/
+/books/
 *.pdf
 !demo/**/*.pdf
 
