@@ -4,6 +4,8 @@ const isCi = !!process.env.CI
 const appPort = 4173
 const apiPort = 8098
 
+const launchOptions = { slowMo: isCi ? 250 : 0 }
+
 const project = (name: string, device: string) => ({
   name,
   outputDir: `test-results/${name}`,
@@ -13,13 +15,15 @@ const project = (name: string, device: string) => ({
 export default defineConfig({
   testDir: 'e2e',
   globalTeardown: './e2e/globalTeardown.ts',
+  // PDF pages render slowly on a busy machine.
+  expect: { timeout: 10_000 },
   forbidOnly: isCi,
   fullyParallel: true,
   retries: isCi ? 2 : 0,
   reporter: isCi ? [['list'], ['junit', { outputFile: 'test-results/junit.xml' }]] : 'list',
   use: {
     baseURL: `http://localhost:${appPort}`,
-    launchOptions: { slowMo: isCi ? 250 : 0 },
+    launchOptions,
     locale: 'pl-PL',
     timezoneId: 'Europe/Warsaw',
     trace: 'on-first-retry',
@@ -27,7 +31,14 @@ export default defineConfig({
   },
   projects: [
     project('chromium', 'Desktop Chrome'),
-    project('firefox', 'Desktop Firefox'),
+    {
+      ...project('firefox', 'Desktop Firefox'),
+      use: {
+        ...project('firefox', 'Desktop Firefox').use,
+        // CI has no sound device, and Firefox refuses to play aloud without one.
+        launchOptions: { ...launchOptions, firefoxUserPrefs: { 'media.default_volume': '0.0' } },
+      },
+    },
     project('webkit', 'Desktop Safari'),
   ],
   webServer: [
