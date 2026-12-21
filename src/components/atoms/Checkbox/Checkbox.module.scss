@@ -1,0 +1,45 @@
+@use '@/theme/mixins' as *;
+
+.checkbox {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: var(--spacing-10);
+  cursor: pointer;
+}
+
+.input {
+  @include visually-hidden;
+}
+
+.box {
+  @include transition(background-color, border-color);
+
+  display: inline-flex;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+  width: 20px;
+  height: 20px;
+  border: 1px solid var(--colors-text-muted);
+  border-radius: var(--radii-sm);
+  background-color: var(--colors-background-surface);
+  color: var(--colors-background-surface);
+
+  .input:checked + & {
+    border-color: var(--colors-accent-default);
+    background-color: var(--colors-accent-default);
+  }
+
+  .input:focus-visible + & {
+    @include focus-ring;
+  }
+}
+
+.check {
+  visibility: hidden;
+
+  .input:checked + .box & {
+    visibility: visible;
+  }
+}

@@ -1,0 +1,35 @@
+.selectField {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-6);
+  width: 100%;
+}
+
+.control {
+  position: relative;
+}
+
+.select {
+  width: 100%;
+  height: 44px;
+  padding: 0 var(--spacing-40) 0 var(--spacing-12);
+  border: 0;
+  border-radius: var(--radii-md);
+  outline: 0;
+  appearance: none;
+  background-color: var(--colors-background-surface);
+  box-shadow: inset 0 0 0 1px var(--colors-border-default);
+  cursor: pointer;
+
+  &:focus {
+    box-shadow: inset 0 0 0 2px var(--colors-accent-default);
+  }
+}
+
+.arrow {
+  position: absolute;
+  top: 14px;
+  right: var(--spacing-12);
+  color: var(--colors-text-muted);
+  pointer-events: none;
+}

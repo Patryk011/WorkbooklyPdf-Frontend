@@ -1,0 +1,29 @@
+@use '@/theme/mixins' as *;
+
+.iconButton {
+  @include reset-button;
+  @include transition(background-color, color);
+
+  display: inline-flex;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  height: 36px;
+  border-radius: var(--radii-md);
+  color: var(--colors-text-default);
+
+  &:hover {
+    background-color: var(--colors-background-desk);
+  }
+
+  &:focus-visible {
+    @include focus-ring;
+  }
+
+  &:disabled {
+    background-color: transparent;
+    color: var(--colors-accent-border);
+    cursor: not-allowed;
+  }
+}

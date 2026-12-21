@@ -1,0 +1,42 @@
+$variants: (
+  'heading1': 'heading1',
+  'heading2': 'heading2',
+  'heading3': 'heading3',
+  'body': 'body',
+  'bodyMedium': 'body-medium',
+  'small': 'small',
+  'smallStrong': 'small-strong',
+  'score': 'score',
+  'codeDigit': 'code-digit',
+  'monospace': 'monospace',
+  'pdfText': 'pdf-text',
+  'pdfTextBold': 'pdf-text-bold',
+);
+
+$colors: (
+  'accent': var(--colors-accent-default),
+  'default': var(--colors-text-default),
+  'error': var(--colors-error-default),
+  'inherit': inherit,
+  'muted': var(--colors-text-muted),
+  'success': var(--colors-success-default),
+  'surface': var(--colors-background-surface),
+  'warning': var(--colors-warning-default),
+);
+
+.typography {
+  @each $variant, $name in $variants {
+    &[data-variant='#{$variant}'] {
+      font-family: var(--typography-#{$name}-font-family);
+      font-size: var(--typography-#{$name}-font-size);
+      font-weight: var(--typography-#{$name}-font-weight);
+      line-height: var(--typography-#{$name}-line-height);
+    }
+  }
+
+  @each $color, $value in $colors {
+    &[data-color='#{$color}'] {
+      color: $value;
+    }
+  }
+}
