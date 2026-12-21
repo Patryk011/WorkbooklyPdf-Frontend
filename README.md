@@ -14,6 +14,9 @@ pnpm dev
 The dev server runs on http://localhost:5173 and proxies `/api` to the backend on port 8080. Set `API_URL` to use
 another address.
 
+`demo/everyday-english` holds a sample book with our own exercises. `node scripts/demo-book/build.mjs` rebuilds it from
+`scripts/demo-book/content.mjs` (needs ffmpeg with flite; `CHROMIUM_PATH` picks another Chromium than Playwright's).
+
 | Command          | What it does                                                     |
 | ---------------- | ---------------------------------------------------------------- |
 | `pnpm api:gen`   | Generates the API client and Zod schemas from `api/openapi.yaml` |
