@@ -1,0 +1,27 @@
+@mixin transition($properties...) {
+  transition-property: $properties;
+  transition-duration: var(--transitions-default-duration);
+  transition-timing-function: var(--transitions-default-easing);
+}
+
+@mixin focus-ring {
+  outline: 2px solid var(--colors-accent-default);
+  outline-offset: 2px;
+}
+
+@mixin visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+@mixin reset-button {
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  cursor: pointer;
+}
