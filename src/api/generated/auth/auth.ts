@@ -4,28 +4,13 @@
  * Workbookly API
  * OpenAPI spec version: 0.1.0
  */
-import {
-  useMutation
-} from '@tanstack/react-query';
-import type {
-  MutationFunction,
-  QueryClient,
-  UseMutationOptions,
-  UseMutationResult
-} from '@tanstack/react-query';
-
 import type {
   LoginRequest,
   LoginResponse,
-  ProblemResponse,
   VerifyTotpRequest
 } from '../model';
 
 import { request } from '../../request/request';
-
-
-type SecondParameter<T extends (...args: never) => unknown> = Parameters<T>[1];
-
 
 const getHeaders = (...sources: (RequestInit['headers'] | Record<string, string | number | boolean | bigint | readonly string[] | undefined>)[]) => {
   const seen = new Set<string>();
@@ -47,6 +32,11 @@ const getHeaders = (...sources: (RequestInit['headers'] | Record<string, string 
   return Object.fromEntries(layers.reverse().flat()) as Extract<RequestInit['headers'], Record<string, unknown>>;
 };
 
+const jsonRequestOptions = <Method extends string>(method: Method, body: unknown, headers: globalThis.Parameters<typeof getHeaders>[number]) => ({
+  method,
+  headers: getHeaders({ 'Content-Type': 'application/json' }, headers),
+  body: JSON.stringify(body),
+});
 
 export const getLoginUrl = () => {
 
@@ -61,61 +51,12 @@ export const login = async (loginRequest: LoginRequest, options?: Parameters<typ
   return request<LoginResponse>(getLoginUrl(),
   {
     ...options,
-    method: 'POST',
-    headers: getHeaders({ 'Content-Type': 'application/json' }, options?.headers),
-    body: JSON.stringify(loginRequest)
+    ...jsonRequestOptions('POST', loginRequest, options?.headers)
   }
 );}
 
 
-
-
-
-export const getLoginMutationKey = () => ['login'] as const;
-
-export const getLoginMutationOptions = <TError = ProblemResponse,
-    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof login>>, TError,LoginMutationVariables, TContext>, request?: SecondParameter<typeof request>}
-): UseMutationOptions<Awaited<ReturnType<typeof login>>, TError,LoginMutationVariables, TContext> => {
-
-const mutationKey = getLoginMutationKey();
-const {mutation: mutationOptions, request: requestOptions} = options ?
-      options.mutation && 'mutationKey' in options.mutation && options.mutation.mutationKey ?
-      options
-      : {...options, mutation: {...options.mutation, mutationKey}}
-      : {mutation: { mutationKey, }, request: undefined};
-
-
-
-
-      const mutationFn: MutationFunction<Awaited<ReturnType<typeof login>>, LoginMutationVariables> = (props) => {
-          const {data} = props ?? {};
-
-          return  login(data,requestOptions)
-        }
-
-
-
-
-
-
-  return  { mutationFn, ...mutationOptions }}
-
-    export type LoginMutationResult = NonNullable<Awaited<ReturnType<typeof login>>>
-    export type LoginMutationBody = LoginRequest
-    export type LoginMutationError = ProblemResponse
-    export type LoginMutationVariables = {data: LoginRequest}
-
-    export const useLogin = <TError = ProblemResponse,
-    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof login>>, TError,LoginMutationVariables, TContext>, request?: SecondParameter<typeof request>}
- , queryClient?: QueryClient): UseMutationResult<
-        Awaited<ReturnType<typeof login>>,
-        TError,
-        LoginMutationVariables,
-        TContext
-      > => {
-      return useMutation(getLoginMutationOptions(options), queryClient);
-    }
-    export const getVerifyTotpUrl = () => {
+export const getVerifyTotpUrl = () => {
 
 
 
@@ -128,61 +69,12 @@ export const verifyTotp = async (verifyTotpRequest: VerifyTotpRequest, options?:
   return request<void>(getVerifyTotpUrl(),
   {
     ...options,
-    method: 'POST',
-    headers: getHeaders({ 'Content-Type': 'application/json' }, options?.headers),
-    body: JSON.stringify(verifyTotpRequest)
+    ...jsonRequestOptions('POST', verifyTotpRequest, options?.headers)
   }
 );}
 
 
-
-
-
-export const getVerifyTotpMutationKey = () => ['verifyTotp'] as const;
-
-export const getVerifyTotpMutationOptions = <TError = ProblemResponse,
-    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof verifyTotp>>, TError,VerifyTotpMutationVariables, TContext>, request?: SecondParameter<typeof request>}
-): UseMutationOptions<Awaited<ReturnType<typeof verifyTotp>>, TError,VerifyTotpMutationVariables, TContext> => {
-
-const mutationKey = getVerifyTotpMutationKey();
-const {mutation: mutationOptions, request: requestOptions} = options ?
-      options.mutation && 'mutationKey' in options.mutation && options.mutation.mutationKey ?
-      options
-      : {...options, mutation: {...options.mutation, mutationKey}}
-      : {mutation: { mutationKey, }, request: undefined};
-
-
-
-
-      const mutationFn: MutationFunction<Awaited<ReturnType<typeof verifyTotp>>, VerifyTotpMutationVariables> = (props) => {
-          const {data} = props ?? {};
-
-          return  verifyTotp(data,requestOptions)
-        }
-
-
-
-
-
-
-  return  { mutationFn, ...mutationOptions }}
-
-    export type VerifyTotpMutationResult = NonNullable<Awaited<ReturnType<typeof verifyTotp>>>
-    export type VerifyTotpMutationBody = VerifyTotpRequest
-    export type VerifyTotpMutationError = ProblemResponse
-    export type VerifyTotpMutationVariables = {data: VerifyTotpRequest}
-
-    export const useVerifyTotp = <TError = ProblemResponse,
-    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof verifyTotp>>, TError,VerifyTotpMutationVariables, TContext>, request?: SecondParameter<typeof request>}
- , queryClient?: QueryClient): UseMutationResult<
-        Awaited<ReturnType<typeof verifyTotp>>,
-        TError,
-        VerifyTotpMutationVariables,
-        TContext
-      > => {
-      return useMutation(getVerifyTotpMutationOptions(options), queryClient);
-    }
-    export const getLoginDemoUrl = () => {
+export const getLoginDemoUrl = () => {
 
 
 
@@ -202,54 +94,7 @@ export const loginDemo = async ( options?: Parameters<typeof request>[1]): Promi
 );}
 
 
-
-
-
-export const getLoginDemoMutationKey = () => ['loginDemo'] as const;
-
-export const getLoginDemoMutationOptions = <TError = ProblemResponse,
-    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof loginDemo>>, TError,void, TContext>, request?: SecondParameter<typeof request>}
-): UseMutationOptions<Awaited<ReturnType<typeof loginDemo>>, TError,void, TContext> => {
-
-const mutationKey = getLoginDemoMutationKey();
-const {mutation: mutationOptions, request: requestOptions} = options ?
-      options.mutation && 'mutationKey' in options.mutation && options.mutation.mutationKey ?
-      options
-      : {...options, mutation: {...options.mutation, mutationKey}}
-      : {mutation: { mutationKey, }, request: undefined};
-
-
-
-
-      const mutationFn: MutationFunction<Awaited<ReturnType<typeof loginDemo>>, void> = () => {
-
-
-          return  loginDemo(requestOptions)
-        }
-
-
-
-
-
-
-  return  { mutationFn, ...mutationOptions }}
-
-    export type LoginDemoMutationResult = NonNullable<Awaited<ReturnType<typeof loginDemo>>>
-
-    export type LoginDemoMutationError = ProblemResponse
-
-
-    export const useLoginDemo = <TError = ProblemResponse,
-    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof loginDemo>>, TError,void, TContext>, request?: SecondParameter<typeof request>}
- , queryClient?: QueryClient): UseMutationResult<
-        Awaited<ReturnType<typeof loginDemo>>,
-        TError,
-        void,
-        TContext
-      > => {
-      return useMutation(getLoginDemoMutationOptions(options), queryClient);
-    }
-    export const getLogoutUrl = () => {
+export const getLogoutUrl = () => {
 
 
 
@@ -269,50 +114,3 @@ export const logout = async ( options?: Parameters<typeof request>[1]): Promise<
 );}
 
 
-
-
-
-export const getLogoutMutationKey = () => ['logout'] as const;
-
-export const getLogoutMutationOptions = <TError = ProblemResponse,
-    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof logout>>, TError,void, TContext>, request?: SecondParameter<typeof request>}
-): UseMutationOptions<Awaited<ReturnType<typeof logout>>, TError,void, TContext> => {
-
-const mutationKey = getLogoutMutationKey();
-const {mutation: mutationOptions, request: requestOptions} = options ?
-      options.mutation && 'mutationKey' in options.mutation && options.mutation.mutationKey ?
-      options
-      : {...options, mutation: {...options.mutation, mutationKey}}
-      : {mutation: { mutationKey, }, request: undefined};
-
-
-
-
-      const mutationFn: MutationFunction<Awaited<ReturnType<typeof logout>>, void> = () => {
-
-
-          return  logout(requestOptions)
-        }
-
-
-
-
-
-
-  return  { mutationFn, ...mutationOptions }}
-
-    export type LogoutMutationResult = NonNullable<Awaited<ReturnType<typeof logout>>>
-
-    export type LogoutMutationError = ProblemResponse
-
-
-    export const useLogout = <TError = ProblemResponse,
-    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof logout>>, TError,void, TContext>, request?: SecondParameter<typeof request>}
- , queryClient?: QueryClient): UseMutationResult<
-        Awaited<ReturnType<typeof logout>>,
-        TError,
-        void,
-        TContext
-      > => {
-      return useMutation(getLogoutMutationOptions(options), queryClient);
-    }

@@ -199,6 +199,12 @@
       }
     },
     {
+      "files": ["mock/**"],
+      "rules": {
+        "no-param-reassign": "off"
+      }
+    },
+    {
       "files": ["*.config.ts", "mock/**", "scripts/**", "e2e/**"],
       "rules": {
         "perfectionist/sort-objects": "off"

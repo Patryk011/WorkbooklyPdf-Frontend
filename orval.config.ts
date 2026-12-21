@@ -6,8 +6,7 @@ export default defineConfig({
   client: {
     input,
     output: {
-      client: 'react-query',
-      httpClient: 'fetch',
+      client: 'fetch',
       clean: true,
       mode: 'tags-split',
       target: './src/api/generated/client.ts',
@@ -15,7 +14,6 @@ export default defineConfig({
       override: {
         fetch: { includeHttpResponseReturnType: false },
         mutator: { path: './src/api/request/request.ts', name: 'request' },
-        query: { version: 5 },
       },
     },
   },
