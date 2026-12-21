@@ -2,13 +2,15 @@ import { Typography } from '@/atoms/Typography/Typography'
 
 import { CenteredLayout } from '@/templates/CenteredLayout/CenteredLayout'
 
+import { notFoundPageMessages } from './NotFoundPage.messages'
+
 export const NotFoundPage = () => (
   <CenteredLayout>
     <Typography as="h1" variant="heading1">
-      Nie ma takiej strony
+      {notFoundPageMessages.title}
     </Typography>
     <Typography as="p" color="muted">
-      Adres jest niepoprawny albo strona została usunięta.
+      {notFoundPageMessages.hint}
     </Typography>
   </CenteredLayout>
 )

@@ -1,0 +1,21 @@
+import type { ProblemCode } from '@/api/generated/model'
+
+export const problemMessages: Record<ProblemCode, string> = {
+  ACCOUNT_LOCKED: 'Konto jest zablokowane po zbyt wielu próbach. Spróbuj później.',
+  FORBIDDEN: 'Nie masz dostępu do tej operacji.',
+  INVALID_CODE: 'Kod jest niepoprawny albo już wygasł.',
+  INVALID_CREDENTIALS: 'Niepoprawny login lub hasło.',
+  NOT_CHECKED: 'Najpierw sprawdź ćwiczenie.',
+  NOT_FOUND: 'Nie ma takiego zasobu.',
+  TOO_MANY_REQUESTS: 'Za dużo prób. Odczekaj chwilę i spróbuj ponownie.',
+  UNAUTHENTICATED: 'Sesja wygasła. Zaloguj się ponownie.',
+  USERNAME_TAKEN: 'Ten login jest już zajęty.',
+  VALIDATION: 'Dane są niepoprawne. Sprawdź formularz.',
+  VERSION_CONFLICT: 'Ktoś zapisał nowszą wersję. Odśwież stronę, żeby ją zobaczyć.',
+}
+
+export const errorMessages = {
+  lockedUntil: 'Konto jest zablokowane do {time}.',
+  offline: 'Nie udało się połączyć z serwerem. Sprawdź połączenie i spróbuj ponownie.',
+  unknown: 'Serwer zwrócił błąd. Spróbuj ponownie za chwilę.',
+}

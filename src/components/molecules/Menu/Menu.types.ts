@@ -10,11 +10,15 @@ export interface IMenuItem {
   onSelect: () => void
 }
 
-export interface IMenuTriggerProps extends Pick<IButtonProps, 'aria-controls' | 'aria-expanded' | 'onClick' | 'ref'> {}
+export interface IMenuTriggerProps extends Pick<
+  IButtonProps,
+  'aria-controls' | 'aria-expanded' | 'aria-haspopup' | 'onClick' | 'ref'
+> {}
 
 export interface IMenuProps {
   id: string
   items: ReadonlyArray<IMenuItem>
+  label: string
   className?: string
   renderTrigger: (props: IMenuTriggerProps) => ReactNode
 }
