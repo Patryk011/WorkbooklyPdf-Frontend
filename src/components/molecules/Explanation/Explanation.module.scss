@@ -1,0 +1,15 @@
+.explanation {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--spacing-4);
+}
+
+.toggle {
+  height: 32px;
+  margin-left: calc(-1 * var(--spacing-16));
+}
+
+.text {
+  white-space: pre-line;
+}

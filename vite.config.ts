@@ -1,4 +1,5 @@
-import { readFile, writeFile } from 'node:fs/promises'
+import { readdir, readFile, writeFile } from 'node:fs/promises'
+import { join } from 'node:path'
 import { fileURLToPath } from 'node:url'
 
 import babel from '@rolldown/plugin-babel'
@@ -23,11 +24,39 @@ const themeCss = (): Plugin => ({
   },
 })
 
+// pdf.js loads fonts, character maps and image decoders by file name, so they are served under /pdfjs unhashed.
+const pdfAssets = (): Plugin => {
+  const root = fromRoot('./node_modules/pdfjs-dist')
+
+  return {
+    name: 'pdf-assets',
+    configureServer: ({ middlewares }) => {
+      middlewares.use('/pdfjs', (request, response, next) => {
+        const file = join(root, new URL(request.url ?? '/', 'http://localhost').pathname)
+        readFile(file).then((data) => response.end(data), next)
+      })
+    },
+    async generateBundle() {
+      const folders = ['cmaps', 'iccs', 'standard_fonts', 'wasm']
+      const names = await Promise.all(
+        folders.map(async (folder) => (await readdir(join(root, folder))).map((name) => join(folder, name))),
+      )
+      await Promise.all(
+        names.flat().map(async (name) => {
+          const source = await readFile(join(root, name))
+          this.emitFile({ fileName: `pdfjs/${name}`, source, type: 'asset' })
+        }),
+      )
+    },
+  }
+}
+
 const apiProxy = { '/api': process.env.API_URL ?? 'http://localhost:8080' }
 
 export default defineConfig({
   plugins: [
     themeCss(),
+    pdfAssets(),
     tanstackRouter({
       autoCodeSplitting: true,
       generatedRouteTree: './src/router/routeTree.gen.ts',

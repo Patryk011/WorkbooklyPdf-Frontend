@@ -1,0 +1,14 @@
+.saveStatus {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-6);
+  white-space: nowrap;
+}
+
+.saved {
+  color: var(--colors-success-default);
+}
+
+.error {
+  color: var(--colors-error-default);
+}

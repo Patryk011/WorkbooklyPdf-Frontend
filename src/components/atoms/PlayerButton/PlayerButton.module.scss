@@ -1,0 +1,19 @@
+@use '@/theme/mixins' as *;
+
+.playerButton {
+  @include reset-button;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: var(--radii-sm);
+  white-space: nowrap;
+
+  &:focus-visible {
+    @include focus-ring;
+  }
+
+  > span {
+    display: flex;
+  }
+}
