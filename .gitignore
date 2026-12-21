@@ -1,0 +1,74 @@
+# AI agents, skills, rules, and local instructions
+.agents/
+.agent/
+_agents/
+_agent/
+.claude/
+.gemini/
+.codex/
+.cursor/
+.cursorrules
+.windsurf/
+.windsurfrules
+.clinerules
+.aider*
+.github/copilot-instructions.md
+AGENTS.md
+AGENTS.local.md
+CLAUDE.md
+CLAUDE.local.md
+GEMINI.md
+GEMINI.local.md
+per-project-*.md
+
+# Environment and secrets
+.env
+.env.*
+!.env.example
+
+# Private materials
+books/
+*.pdf
+!demo/**/*.pdf
+
+# Dependencies and caches
+node_modules/
+.pnpm-store/
+.npm/
+.eslintcache
+.oxlintcache
+*.tsbuildinfo
+
+# Build outputs
+dist/
+dist-ssr/
+build/
+coverage/
+
+# Testing (Vitest / Playwright)
+playwright-report/
+test-results/
+blob-report/
+playwright/.cache/
+playwright/.auth/
+
+# Logs
+logs/
+*.log
+npm-debug.log*
+pnpm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+
+# IDEs and OS
+.idea/
+.vscode/*
+!.vscode/extensions.json
+*.suo
+*.ntvs*
+*.njsproj
+*.sln
+*.sw?
+.DS_Store
+Thumbs.db
+*~
