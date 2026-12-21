@@ -29,6 +29,10 @@
   max-width: 160px;
   text-overflow: ellipsis;
   white-space: nowrap;
+
+  @media (width < 768px) {
+    @include visually-hidden;
+  }
 }
 
 .arrow {

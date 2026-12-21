@@ -8,6 +8,12 @@
   padding: 0 var(--spacing-24);
   border-bottom: 1px solid var(--colors-border-default);
   background-color: var(--colors-background-surface);
+
+  @media (width < 768px) {
+    grid-template-columns: auto auto 1fr;
+    gap: var(--spacing-8);
+    padding: 0 var(--spacing-16);
+  }
 }
 
 .side {

@@ -39,7 +39,7 @@ export const UnitHeader = ({ bookId, config, page, saveStatus, unit, zoom }: IUn
             label={messages.previousPage}
             onClick={() => openPage(previous)}
           />
-          <Typography aria-live="polite" className={styles.line} variant="bodyMedium">
+          <Typography aria-live="polite" className={styles.page} variant="bodyMedium">
             {formatMessage(messages.page, { page, total: config.units.at(-1)?.pageTo ?? page })}
           </Typography>
           <IconButton disabled={!next} icon="right" label={messages.nextPage} onClick={() => openPage(next)} />

@@ -1,7 +1,21 @@
+@use '@/theme/mixins' as *;
+
+.page {
+  white-space: nowrap;
+
+  @media (width < 768px) {
+    @include visually-hidden;
+  }
+}
+
 .title {
   display: flex;
   flex-direction: column;
   min-width: 0;
+
+  @media (width < 768px) {
+    @include visually-hidden;
+  }
 }
 
 .line {
@@ -17,6 +31,6 @@
   margin-left: var(--spacing-24);
 
   @media (width < 768px) {
-    margin-left: 0;
+    display: none;
   }
 }
