@@ -1,0 +1,35 @@
+.userTable {
+  overflow-x: auto;
+}
+
+.table {
+  width: 100%;
+  border-collapse: collapse;
+  table-layout: fixed;
+
+  @media (width < 768px) {
+    min-width: 620px;
+  }
+
+  th,
+  td {
+    height: 60px;
+    padding: 0 var(--spacing-16) 0 0;
+    border-bottom: 1px solid var(--colors-border-default);
+    text-align: left;
+    white-space: nowrap;
+  }
+
+  thead th {
+    height: 40px;
+
+    &:first-child,
+    &:nth-child(3) {
+      width: 166px;
+    }
+
+    &:nth-child(2) {
+      width: 126px;
+    }
+  }
+}

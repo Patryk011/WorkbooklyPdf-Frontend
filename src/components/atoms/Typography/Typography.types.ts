@@ -8,5 +8,6 @@ export interface ITypographyProps extends HTMLAttributes<HTMLElement> {
   as?: ElementType
   color?: TTextColor
   htmlFor?: string
+  scope?: string
   variant?: TTypographyVariant
 }

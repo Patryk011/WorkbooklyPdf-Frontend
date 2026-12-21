@@ -1,0 +1,43 @@
+.heading {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-8);
+}
+
+.setup {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--spacing-40);
+
+  @media (width < 768px) {
+    flex-direction: column;
+  }
+}
+
+.qrCode {
+  display: flex;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+  width: 248px;
+  height: 248px;
+  border: 1px solid var(--colors-border-default);
+  border-radius: var(--radii-lg);
+  background-color: var(--colors-background-surface);
+}
+
+.form {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-20);
+}
+
+.key {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-6);
+}
+
+.submit {
+  align-self: flex-start;
+}
