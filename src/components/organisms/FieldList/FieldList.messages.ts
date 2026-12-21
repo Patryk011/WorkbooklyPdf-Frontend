@@ -1,0 +1,15 @@
+export const fieldListMessages = {
+  all: 'Wszystkie {count}',
+  assign: 'Przypisz',
+  assignLabel: 'Przypisz {file} do ćwiczenia',
+  emptyAnswer: 'brak odpowiedzi',
+  emptyPage: 'Na tej stronie nie ma jeszcze pól.',
+  emptyReview: 'Wszystkie pola są sprawdzone.',
+  exercise: 'Ćwiczenie {label}',
+  filter: 'Które pola pokazać',
+  needsReview: 'do sprawdzenia',
+  otherPage: 'Strona {page}, ćwiczenie {label}',
+  review: 'Do sprawdzenia {count}',
+  unassigned: 'Nagranie bez ćwiczenia',
+  unassignedMany: 'Nagrania bez ćwiczenia',
+}

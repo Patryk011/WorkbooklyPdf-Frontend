@@ -1,0 +1,24 @@
+.desk {
+  height: 100%;
+  overflow: auto;
+}
+
+.content {
+  display: flex;
+  gap: var(--spacing-24);
+  width: max-content;
+  margin: 0 auto;
+  padding: var(--spacing-32) var(--spacing-16);
+
+  @media (width < 1024px) {
+    flex-direction: column;
+  }
+}
+
+.error {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--spacing-16);
+  padding: var(--spacing-32);
+}

@@ -16,13 +16,14 @@ export const AnswerField = ({
   messages,
   onChange,
   result,
+  tone,
   value,
 }: IAnswerFieldProps) => {
   const resolvedMessages = { ...answerFieldMessages, ...messages }
   const Control = isMultiline ? 'textarea' : 'input'
 
   return (
-    <div {...toDataAttributes({ multiline: isMultiline, result })} className={styles.answerField}>
+    <div {...toDataAttributes({ multiline: isMultiline, result, tone })} className={styles.answerField}>
       <Control
         aria-label={result ? `${label}, ${resolvedMessages[result]}` : label}
         autoCapitalize="none"
@@ -36,6 +37,7 @@ export const AnswerField = ({
         onChange={(event) => onChange(event.target.value)}
       />
       {result && <Icon className={styles.icon} name={result === 'correct' ? 'check' : 'x'} size={14} />}
+      {tone === 'review' && <Icon className={styles.icon} name="warn" size={14} />}
     </div>
   )
 }

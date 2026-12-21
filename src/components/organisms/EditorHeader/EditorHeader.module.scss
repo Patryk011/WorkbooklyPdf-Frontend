@@ -1,0 +1,15 @@
+.title {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.line {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.pages {
+  display: flex;
+}

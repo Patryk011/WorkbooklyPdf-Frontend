@@ -1,5 +1,8 @@
 export type TAnswerResult = 'correct' | 'wrong'
 
+// Looks used only by the editor.
+export type TAnswerTone = 'review' | 'selected'
+
 export interface IAnswerFieldMessages {
   messages?: {
     correct?: string
@@ -16,5 +19,6 @@ export interface IAnswerFieldProps extends IAnswerFieldMessages {
   isMultiline?: boolean
   isReadOnly?: boolean
   result?: TAnswerResult
+  tone?: TAnswerTone
   onChange: (value: string) => void
 }

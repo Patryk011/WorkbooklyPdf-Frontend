@@ -25,6 +25,17 @@
     --answer-background: var(--colors-error-soft);
     --answer-border: inset 0 -2px 0 var(--colors-error-default);
   }
+
+  &[data-tone='review'] {
+    --answer-color: var(--colors-warning-default);
+    --answer-background: var(--colors-warning-soft);
+    --answer-border: inset 0 0 0 1px var(--colors-warning-default);
+  }
+
+  &[data-tone='selected'] {
+    --answer-background: var(--colors-background-surface);
+    --answer-border: inset 0 0 0 2px var(--colors-accent-default);
+  }
 }
 
 .control {

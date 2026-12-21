@@ -1,0 +1,88 @@
+@use '@/theme/mixins' as *;
+
+.choice {
+  display: contents;
+}
+
+.editorField {
+  position: absolute;
+
+  &[data-choice]:hover {
+    outline: 1px dashed var(--colors-accent-border);
+  }
+
+  &[data-choice][data-selected] {
+    outline: 2px solid var(--colors-accent-default);
+  }
+
+  &[data-selected] {
+    z-index: var(--z-indexes-field);
+  }
+}
+
+.preview {
+  height: 100%;
+}
+
+.hit {
+  @include reset-button;
+
+  position: absolute;
+  inset: 0;
+  border-radius: var(--radii-xs);
+  touch-action: none;
+
+  &:focus-visible {
+    @include focus-ring;
+  }
+
+  .editorField[data-selected] & {
+    cursor: move;
+  }
+}
+
+.handle {
+  position: absolute;
+  width: 9px;
+  height: 9px;
+  border: 2px solid var(--colors-accent-default);
+  background-color: var(--colors-background-surface);
+  touch-action: none;
+
+  // Makes the small handle easier to grab.
+  &::after {
+    position: absolute;
+    inset: -8px;
+    content: '';
+  }
+
+  &[data-corner='topLeft'],
+  &[data-corner='topRight'] {
+    top: -5px;
+  }
+
+  &[data-corner='bottomLeft'],
+  &[data-corner='bottomRight'] {
+    bottom: -5px;
+  }
+
+  &[data-corner='topLeft'],
+  &[data-corner='bottomLeft'] {
+    left: -5px;
+  }
+
+  &[data-corner='topRight'],
+  &[data-corner='bottomRight'] {
+    right: -5px;
+  }
+
+  &[data-corner='topLeft'],
+  &[data-corner='bottomRight'] {
+    cursor: nwse-resize;
+  }
+
+  &[data-corner='topRight'],
+  &[data-corner='bottomLeft'] {
+    cursor: nesw-resize;
+  }
+}
