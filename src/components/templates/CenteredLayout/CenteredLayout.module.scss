@@ -4,15 +4,6 @@
   min-height: 100dvh;
 }
 
-.header {
-  display: flex;
-  align-items: center;
-  height: 56px;
-  padding: 0 var(--spacing-24);
-  border-bottom: 1px solid var(--colors-border-default);
-  background-color: var(--colors-background-surface);
-}
-
 .main {
   display: flex;
   flex: 1;

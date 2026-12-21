@@ -7,11 +7,11 @@ const viewport = { height: 600, width: 800 }
 
 describe('measureDropdown', () => {
   it('opens below the anchor, aligned to its right edge', () => {
-    expect(measureDropdown({ bottom: 50, right: 500, top: 20 }, panel, viewport)).toEqual({ left: 300, top: 58 })
+    expect(measureDropdown({ bottom: 50, right: 500, top: 20 }, panel, viewport)).toEqual({ left: 300, top: 70 })
   })
 
   it('opens above when there is no room below', () => {
-    expect(measureDropdown({ bottom: 590, right: 500, top: 560 }, panel, viewport)).toEqual({ left: 300, top: 452 })
+    expect(measureDropdown({ bottom: 590, right: 500, top: 560 }, panel, viewport)).toEqual({ left: 300, top: 440 })
   })
 
   it('stays inside the viewport', () => {

@@ -1,0 +1,7 @@
+.demo {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-12);
+  padding-top: var(--spacing-20);
+  border-top: 1px solid var(--colors-border-default);
+}
