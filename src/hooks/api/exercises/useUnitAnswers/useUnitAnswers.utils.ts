@@ -1,4 +1,4 @@
-import type { ExerciseCheck, UnitAnswers } from '@/api/generated/model'
+import type { ExerciseCheck, UnitAnswers } from '@/api/generated/types.gen'
 
 const withoutCheck = (checks: UnitAnswers['checks'], exerciseId: string) =>
   checks.filter((check) => check.exerciseId !== exerciseId)

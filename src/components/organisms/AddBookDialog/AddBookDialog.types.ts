@@ -1,4 +1,4 @@
-import type { BookConfig } from '@/api/generated/model'
+import type { BookConfig } from '@/api/generated/types.gen'
 
 export interface IAddBookFiles {
   config: File | null

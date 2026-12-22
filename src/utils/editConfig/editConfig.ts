@@ -1,6 +1,6 @@
 import { isChoiceField } from '@/utils/isChoiceField/isChoiceField'
 
-import type { BookConfig, Box, ConfigExercise, ConfigField, FieldType } from '@/api/generated/model'
+import type { BookConfig, Box, ConfigExercise, ConfigField, FieldType } from '@/api/generated/types.gen'
 
 export const updateExercise = (
   config: BookConfig,

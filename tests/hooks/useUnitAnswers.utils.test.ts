@@ -1,6 +1,6 @@
 import { expect, test } from 'vitest'
 
-import type { ExerciseCheck, UnitAnswers } from '@/api/generated/model'
+import type { ExerciseCheck, UnitAnswers } from '@/api/generated/types.gen'
 
 import { applyCheck, changeAnswer, resetCheck } from '@/hooks/api/exercises/useUnitAnswers/useUnitAnswers.utils'
 

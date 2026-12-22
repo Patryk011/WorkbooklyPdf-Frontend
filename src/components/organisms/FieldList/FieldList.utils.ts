@@ -1,4 +1,4 @@
-import type { BookConfig, ConfigExercise, ConfigField } from '@/api/generated/model'
+import type { BookConfig, ConfigExercise, ConfigField } from '@/api/generated/types.gen'
 
 import type { IListedExercise } from './FieldList.types'
 

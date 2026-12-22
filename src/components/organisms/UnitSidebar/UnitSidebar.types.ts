@@ -1,4 +1,4 @@
-import type { Answer, BookConfig, ConfigUnit, ExerciseCheck } from '@/api/generated/model'
+import type { Answer, BookConfig, ConfigUnit, ExerciseCheck } from '@/api/generated/types.gen'
 
 export interface IUnitSidebarProps {
   activeExerciseId: string | undefined

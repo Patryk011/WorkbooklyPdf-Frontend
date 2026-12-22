@@ -1,6 +1,6 @@
 import { expect, test } from 'vitest'
 
-import type { ConfigUnit } from '@/api/generated/model'
+import type { ConfigUnit } from '@/api/generated/types.gen'
 
 import { toOptionBox } from '@/molecules/ChoiceField/ChoiceField.utils'
 

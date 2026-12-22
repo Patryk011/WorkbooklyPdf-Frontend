@@ -1,4 +1,4 @@
-import type { BookSummary } from '@/api/generated/model'
+import type { BookSummary } from '@/api/generated/types.gen'
 
 export interface IDeleteBookDialogProps {
   book: BookSummary

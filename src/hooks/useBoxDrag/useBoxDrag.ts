@@ -1,7 +1,7 @@
 import type { PointerEvent } from 'react'
 import { useRef } from 'react'
 
-import type { Box } from '@/api/generated/model'
+import type { Box } from '@/api/generated/types.gen'
 
 import type { IPoint, TDragMode } from './useBoxDrag.types'
 import { dragBox } from './useBoxDrag.utils'

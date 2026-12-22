@@ -1,8 +1,8 @@
-import { ImportAnswersBody } from '@/api/generated/schemas.zod'
+import { zAnswersBackup } from '@/api/generated/zod.gen'
 
 export const parseBackup = (text: string) => {
   try {
-    return ImportAnswersBody.safeParse(JSON.parse(text)).data ?? null
+    return zAnswersBackup.safeParse(JSON.parse(text)).data ?? null
   } catch {
     return null
   }

@@ -1,6 +1,6 @@
 import { useQueryClient } from '@tanstack/react-query'
 
-import type { UnitAnswers } from '@/api/generated/model'
+import type { UnitAnswers } from '@/api/generated/types.gen'
 
 import { useUnitAnswers } from '@/hooks/api/exercises/useUnitAnswers/useUnitAnswers'
 import { unitAnswersQuery } from '@/hooks/api/exercises/useUnitAnswers/useUnitAnswers.consts'

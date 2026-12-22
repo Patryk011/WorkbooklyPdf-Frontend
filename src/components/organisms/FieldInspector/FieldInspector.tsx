@@ -3,7 +3,7 @@ import { isToReview } from '@/utils/fieldReview/fieldReview'
 import { formatMessage } from '@/utils/formatMessage/formatMessage'
 import { isChoiceField } from '@/utils/isChoiceField/isChoiceField'
 
-import type { Box, FieldType } from '@/api/generated/model'
+import type { Box, FieldType } from '@/api/generated/types.gen'
 
 import { fitBox } from '@/hooks/useBoxDrag/useBoxDrag.utils'
 

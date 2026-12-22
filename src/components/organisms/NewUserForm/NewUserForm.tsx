@@ -2,7 +2,7 @@ import { useState } from 'react'
 
 import { formatMessage } from '@/utils/formatMessage/formatMessage'
 
-import type { CreateUserRequestRole } from '@/api/generated/model'
+import type { Role } from '@/api/generated/types.gen'
 import { CApiError } from '@/api/request/request.utils'
 import { toErrorMessage } from '@/api/toErrorMessage/toErrorMessage'
 
@@ -80,7 +80,7 @@ export const NewUserForm = () => {
         label={messages.role}
         options={(['USER', 'ADMIN'] as const).map((value) => ({ label: roleNames[value], value }))}
         value={user.role}
-        onChange={(event) => change({ role: event.target.value as CreateUserRequestRole })}
+        onChange={(event) => change({ role: event.target.value as Role })}
       />
       {serverError && !isUsernameTaken && <Notice tone="error">{serverError}</Notice>}
       <Button disabled={createUser.isPending} isFullWidth type="submit">

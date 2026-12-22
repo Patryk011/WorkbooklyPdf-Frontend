@@ -1,6 +1,6 @@
 import { expect, test } from 'vitest'
 
-import type { BookConfig } from '@/api/generated/model'
+import type { BookConfig } from '@/api/generated/types.gen'
 
 import {
   addFiles,

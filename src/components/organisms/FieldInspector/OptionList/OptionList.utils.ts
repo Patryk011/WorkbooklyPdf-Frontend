@@ -1,4 +1,4 @@
-import type { FieldOption } from '@/api/generated/model'
+import type { FieldOption } from '@/api/generated/types.gen'
 
 const letters = [...'abcdefghijklmnopqrstuvwxyz']
 

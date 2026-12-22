@@ -1,6 +1,6 @@
 import { useMutation, useQueryClient } from '@tanstack/react-query'
 
-import { loginDemo } from '@/api/generated/auth/auth'
+import { loginDemo } from '@/api/generated/sdk.gen'
 import { meQueryKey } from '@/api/queryClient/queryClient.utils'
 
 export const useLoginDemo = () => {

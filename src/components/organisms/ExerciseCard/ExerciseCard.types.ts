@@ -1,4 +1,4 @@
-import type { Answer, BookConfigResponse, ConfigExercise, ExerciseCheck } from '@/api/generated/model'
+import type { Answer, BookConfigResponse, ConfigExercise, ExerciseCheck } from '@/api/generated/types.gen'
 
 export interface IExerciseCardProps {
   answers: ReadonlyMap<string, Answer>

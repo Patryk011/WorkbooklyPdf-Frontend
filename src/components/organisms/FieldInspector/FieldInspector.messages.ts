@@ -1,4 +1,4 @@
-import type { FieldType } from '@/api/generated/model'
+import type { FieldType } from '@/api/generated/types.gen'
 
 export const fieldInspectorMessages = {
   addAnswer: 'Dodaj wariant',

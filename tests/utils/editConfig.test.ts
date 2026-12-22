@@ -10,7 +10,7 @@ import {
   toSavedConfig,
 } from '@/utils/editConfig/editConfig'
 
-import type { BookConfig, ConfigField } from '@/api/generated/model'
+import type { BookConfig, ConfigField } from '@/api/generated/types.gen'
 
 const box = { h: 0.1, w: 0.2, x: 0.1, y: 0.2 }
 const field: ConfigField = { answers: ['one', ' '], box, id: 'u1-p4-ex1-q1', type: 'text' }

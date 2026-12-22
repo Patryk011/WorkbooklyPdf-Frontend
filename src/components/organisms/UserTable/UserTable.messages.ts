@@ -1,4 +1,4 @@
-import type { Role } from '@/api/generated/model'
+import type { Role } from '@/api/generated/types.gen'
 
 export const userTableMessages = {
   lastLogin: 'Ostatnie logowanie',

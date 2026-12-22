@@ -1,4 +1,4 @@
-import type { AnswersBackup, BookSummary } from '@/api/generated/model'
+import type { AnswersBackup, BookSummary } from '@/api/generated/types.gen'
 
 export interface IRestoreAnswersDialogProps {
   book: BookSummary

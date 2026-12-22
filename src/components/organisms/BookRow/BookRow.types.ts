@@ -1,4 +1,4 @@
-import type { BookSummary } from '@/api/generated/model'
+import type { BookSummary } from '@/api/generated/types.gen'
 
 import type { TBookCoverTone } from '@/molecules/BookCover/BookCover.types'
 

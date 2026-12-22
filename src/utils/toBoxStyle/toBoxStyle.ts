@@ -1,4 +1,4 @@
-import type { Box } from '@/api/generated/model'
+import type { Box } from '@/api/generated/types.gen'
 
 const toPercent = (fraction: number) => `${fraction * 100}%`
 

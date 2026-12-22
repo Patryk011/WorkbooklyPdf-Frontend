@@ -1,4 +1,4 @@
-import type { Box, FieldOption } from '@/api/generated/model'
+import type { Box, FieldOption } from '@/api/generated/types.gen'
 
 import type { IAnswerFieldMessages, TAnswerResult } from '@/molecules/AnswerField/AnswerField.types'
 

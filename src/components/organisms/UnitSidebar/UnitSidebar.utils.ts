@@ -2,7 +2,14 @@ import { formatMessage } from '@/utils/formatMessage/formatMessage'
 import { pluralize } from '@/utils/pluralize/pluralize'
 import { summarizeExercise } from '@/utils/summarizeExercise/summarizeExercise'
 
-import type { Answer, BookConfig, ConfigExercise, ConfigUnit, ExerciseCheck, UnitProgress } from '@/api/generated/model'
+import type {
+  Answer,
+  BookConfig,
+  ConfigExercise,
+  ConfigUnit,
+  ExerciseCheck,
+  UnitProgress,
+} from '@/api/generated/types.gen'
 
 import { unitSidebarMessages as messages, wordForms } from './UnitSidebar.messages'
 

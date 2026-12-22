@@ -1,4 +1,4 @@
-import type { BookConfig, ConfigExercise, ConfigField } from '@/api/generated/model'
+import type { BookConfig, ConfigExercise, ConfigField } from '@/api/generated/types.gen'
 
 export interface IFieldInspectorProps {
   config: BookConfig

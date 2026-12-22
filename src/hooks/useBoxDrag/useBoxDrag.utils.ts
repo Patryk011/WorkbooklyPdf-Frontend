@@ -1,4 +1,4 @@
-import type { Box } from '@/api/generated/model'
+import type { Box } from '@/api/generated/types.gen'
 
 import { minBoxSize } from './useBoxDrag.consts'
 import type { IPoint, TDragMode } from './useBoxDrag.types'

@@ -1,4 +1,4 @@
-import type { ExerciseCheck } from '@/api/generated/model'
+import type { ExerciseCheck } from '@/api/generated/types.gen'
 
 export const toResult = (check: ExerciseCheck | undefined, fieldId: string) => {
   const isCorrect = check?.results.find((result) => result.fieldId === fieldId)?.isCorrect

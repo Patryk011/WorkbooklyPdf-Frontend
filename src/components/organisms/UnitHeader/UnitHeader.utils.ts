@@ -1,4 +1,4 @@
-import type { ConfigUnit } from '@/api/generated/model'
+import type { ConfigUnit } from '@/api/generated/types.gen'
 
 const toPages = ({ number, pageFrom, pageTo }: ConfigUnit) =>
   Array.from({ length: pageTo - pageFrom + 1 }, (_, index) => ({ page: pageFrom + index, unitNumber: number }))

@@ -1,6 +1,6 @@
 import { useMutation, useQueryClient } from '@tanstack/react-query'
 
-import { checkExercise } from '@/api/generated/exercises/exercises'
+import { checkExercise } from '@/api/generated/sdk.gen'
 
 import { unitAnswersQuery } from '@/hooks/api/exercises/useUnitAnswers/useUnitAnswers.consts'
 import { applyCheck } from '@/hooks/api/exercises/useUnitAnswers/useUnitAnswers.utils'
@@ -11,7 +11,7 @@ export const useCheckExercise = (bookId: string, unitNumber: number, saveChanges
   return useMutation({
     mutationFn: async (exerciseId: string) => {
       await saveChanges()
-      return checkExercise(bookId, exerciseId)
+      return checkExercise({ path: { bookId, exerciseId } })
     },
     onSuccess: (check) =>
       queryClient.setQueryData(

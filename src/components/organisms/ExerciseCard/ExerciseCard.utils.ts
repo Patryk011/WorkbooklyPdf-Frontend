@@ -4,7 +4,7 @@ import { isChoiceField } from '@/utils/isChoiceField/isChoiceField'
 import { pluralize } from '@/utils/pluralize/pluralize'
 import { summarizeExercise } from '@/utils/summarizeExercise/summarizeExercise'
 
-import type { Answer, CheckScore, ConfigExercise } from '@/api/generated/model'
+import type { Answer, CheckScore, ConfigExercise } from '@/api/generated/types.gen'
 
 import { exerciseCardMessages as messages, wordForms } from './ExerciseCard.messages'
 

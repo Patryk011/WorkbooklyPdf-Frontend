@@ -1,4 +1,4 @@
-import type { ConfigExercise, ConfigField } from '@/api/generated/model'
+import type { ConfigExercise, ConfigField } from '@/api/generated/types.gen'
 
 export const isToReview = (exercise: ConfigExercise, field: ConfigField) =>
   !!field.needsReview ||

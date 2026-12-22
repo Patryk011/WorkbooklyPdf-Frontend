@@ -1,4 +1,4 @@
-import type { ConfigField, FieldExplanation } from '@/api/generated/model'
+import type { ConfigField, FieldExplanation } from '@/api/generated/types.gen'
 
 export interface IExerciseMistakeProps {
   explanation: FieldExplanation | undefined

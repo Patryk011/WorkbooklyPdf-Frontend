@@ -4,7 +4,7 @@ import { useBlocker, useLocation, useNavigate } from '@tanstack/react-router'
 
 import { addField, assignMedia, moveField, toSavedConfig, updateField } from '@/utils/editConfig/editConfig'
 
-import type { Box } from '@/api/generated/model'
+import type { Box } from '@/api/generated/types.gen'
 import { toErrorMessage } from '@/api/toErrorMessage/toErrorMessage'
 
 import { useConfigVersions } from '@/hooks/api/books/useConfigVersions/useConfigVersions'

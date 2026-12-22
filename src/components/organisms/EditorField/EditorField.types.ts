@@ -1,4 +1,4 @@
-import type { Box, ConfigField } from '@/api/generated/model'
+import type { Box, ConfigField } from '@/api/generated/types.gen'
 
 export interface IEditorFieldProps {
   field: ConfigField

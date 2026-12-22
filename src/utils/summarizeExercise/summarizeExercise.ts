@@ -1,6 +1,6 @@
 import { countWords } from '@/utils/countWords/countWords'
 
-import type { Answer, ConfigExercise } from '@/api/generated/model'
+import type { Answer, ConfigExercise } from '@/api/generated/types.gen'
 
 export const summarizeExercise = ({ fields }: ConfigExercise, answers: ReadonlyMap<string, Answer>) => {
   const values = fields.map(({ id }) => answers.get(id)?.value.trim() ?? '').filter(Boolean)

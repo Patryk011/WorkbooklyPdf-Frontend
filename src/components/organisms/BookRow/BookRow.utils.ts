@@ -1,4 +1,4 @@
-import type { UnitProgress } from '@/api/generated/model'
+import type { UnitProgress } from '@/api/generated/types.gen'
 
 export const toCoverLabel = (title: string) => /\b[ABC][12]\+?/.exec(title)?.[0] ?? title.charAt(0).toUpperCase()
 

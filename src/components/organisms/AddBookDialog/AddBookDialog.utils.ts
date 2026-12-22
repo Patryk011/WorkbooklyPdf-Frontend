@@ -1,9 +1,7 @@
-import type { BookConfig } from '@/api/generated/model'
-import { SaveBookConfigBody } from '@/api/generated/schemas.zod'
+import type { BookConfig } from '@/api/generated/types.gen'
+import { zBookConfig } from '@/api/generated/zod.gen'
 
 import type { IAddBookFiles, TConfigResult } from './AddBookDialog.types'
-
-const configSchema = SaveBookConfigBody.shape.config
 
 const baseName = (path: string) => path.split('/').at(-1) ?? path
 
@@ -30,7 +28,7 @@ export const addFiles = (current: IAddBookFiles, added: ReadonlyArray<File>): IA
 
 export const parseConfig = (text: string): TConfigResult => {
   try {
-    const { data, error } = configSchema.safeParse(JSON.parse(text))
+    const { data, error } = zBookConfig.safeParse(JSON.parse(text))
     if (error) {
       return { config: null, invalidPath: error.issues[0]?.path.join('.') ?? '' }
     }

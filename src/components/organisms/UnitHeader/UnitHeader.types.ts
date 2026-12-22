@@ -1,4 +1,4 @@
-import type { BookConfig, ConfigUnit } from '@/api/generated/model'
+import type { BookConfig, ConfigUnit } from '@/api/generated/types.gen'
 
 import type { TSaveStatus } from '@/hooks/useAutosave/useAutosave.types'
 

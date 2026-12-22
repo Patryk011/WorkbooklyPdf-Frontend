@@ -1,4 +1,4 @@
-import type { ConfigField, FieldOption } from '@/api/generated/model'
+import type { ConfigField, FieldOption } from '@/api/generated/types.gen'
 
 export interface IOptionListProps {
   answers: ReadonlyArray<string>

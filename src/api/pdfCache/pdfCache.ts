@@ -1,4 +1,4 @@
-import { getUnitPdf } from '@/api/generated/books/books'
+import { getUnitPdf } from '@/api/generated/sdk.gen'
 
 const cacheName = 'unit-pdf'
 
@@ -13,7 +13,7 @@ export const loadUnitPdf = async (unitId: string, signal: AbortSignal) => {
     return cached.arrayBuffer()
   }
 
-  const { url } = await getUnitPdf(unitId, { signal })
+  const { url } = await getUnitPdf({ path: { unitId }, signal })
   const response = await fetch(url, { signal })
   if (!response.ok) {
     throw new Error(`PDF request failed with ${response.status}`)

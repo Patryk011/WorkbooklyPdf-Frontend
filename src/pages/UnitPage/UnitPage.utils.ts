@@ -1,4 +1,4 @@
-import type { BookConfig, BookConfigResponse, ConfigUnit } from '@/api/generated/model'
+import type { BookConfig, BookConfigResponse, ConfigUnit } from '@/api/generated/types.gen'
 
 export const findUnit = (config: BookConfig, unitFiles: BookConfigResponse['unitFiles'], unitNumber: number) => {
   const unit = config.units.find(({ number }) => number === unitNumber)

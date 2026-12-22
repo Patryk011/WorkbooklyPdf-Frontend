@@ -1,4 +1,4 @@
-import type { Box, ConfigExercise } from '@/api/generated/model'
+import type { Box, ConfigExercise } from '@/api/generated/types.gen'
 
 export interface IEditorSheetProps {
   exercises: ReadonlyArray<ConfigExercise>
