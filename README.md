@@ -3,6 +3,8 @@
 Workbookly turns PDF workbooks into interactive exercises. Upload a PDF and, instead of printing it, fill it in right on
 the page: type into the gaps, choose the options, play the recordings and check your answers.
 
+This is a personal project: I am its main user and I use it privately.
+
 **[Try the live demo](https://patryk011.github.io/WorkbooklyPdf-Frontend/)**, no account needed. The interface is in
 Polish.
 
