@@ -1,0 +1,42 @@
+.codeInput {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-8);
+}
+
+.control {
+  position: relative;
+  display: flex;
+  gap: var(--spacing-8);
+  width: fit-content;
+}
+
+.input {
+  position: absolute;
+  inset: 0;
+  z-index: var(--z-indexes-field);
+  width: 100%;
+  border: 0;
+  opacity: 0;
+  cursor: text;
+}
+
+.digit {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 56px;
+  max-width: calc((100vw - 88px) / 6);
+  height: 60px;
+  border-radius: var(--radii-md);
+  background-color: var(--colors-background-surface);
+  box-shadow: inset 0 0 0 1px var(--colors-border-default);
+
+  .input[aria-invalid] ~ & {
+    box-shadow: inset 0 0 0 2px var(--colors-error-default);
+  }
+
+  .input:focus ~ &[data-active] {
+    box-shadow: inset 0 0 0 2px var(--colors-accent-default);
+  }
+}

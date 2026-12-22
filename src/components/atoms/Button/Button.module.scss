@@ -1,0 +1,67 @@
+@use '@/theme/mixins' as *;
+
+.button {
+  @include transition(background-color, border-color, color, filter);
+
+  display: inline-flex;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+  gap: var(--spacing-8);
+  height: 40px;
+  padding: 0 var(--spacing-16);
+  border: 1px solid transparent;
+  border-radius: var(--radii-md);
+  background: none;
+  color: var(--colors-background-surface);
+  white-space: nowrap;
+  text-decoration: none;
+  cursor: pointer;
+
+  &:focus-visible {
+    @include focus-ring;
+  }
+
+  &[data-full-width] {
+    width: 100%;
+  }
+
+  &[data-variant='primary'] {
+    background-color: var(--colors-accent-default);
+  }
+
+  &[data-variant='danger'] {
+    background-color: var(--colors-error-default);
+  }
+
+  &[data-variant='primary']:hover,
+  &[data-variant='danger']:hover {
+    filter: brightness(1.15);
+  }
+
+  &[data-variant='secondary'] {
+    border-color: var(--colors-border-default);
+    background-color: var(--colors-background-surface);
+    color: var(--colors-text-default);
+
+    &:hover {
+      background-color: var(--colors-background-page);
+    }
+  }
+
+  &[data-variant='quiet'] {
+    color: var(--colors-accent-default);
+
+    &:hover {
+      background-color: var(--colors-accent-soft);
+    }
+  }
+
+  &:disabled {
+    border-color: transparent;
+    background-color: var(--colors-background-desk);
+    color: var(--colors-text-muted);
+    filter: none;
+    cursor: not-allowed;
+  }
+}

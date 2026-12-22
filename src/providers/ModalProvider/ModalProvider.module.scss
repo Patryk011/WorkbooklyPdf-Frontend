@@ -1,0 +1,3 @@
+html:has(.layer > dialog[open]) {
+  overflow: hidden;
+}

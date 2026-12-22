@@ -1,0 +1,19 @@
+.logo {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--spacing-10);
+}
+
+.mark {
+  --line: var(--colors-background-surface);
+  --short-line: var(--colors-accent-border);
+
+  width: 22px;
+  height: 26px;
+  border-radius: var(--radii-xs);
+  background:
+    linear-gradient(var(--line), var(--line)) 5px 8px / 12px 2px no-repeat,
+    linear-gradient(var(--line), var(--line)) 5px 13px / 12px 2px no-repeat,
+    linear-gradient(var(--short-line), var(--short-line)) 5px 18px / 7px 2px no-repeat,
+    var(--colors-accent-default);
+}

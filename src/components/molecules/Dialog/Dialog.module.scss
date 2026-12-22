@@ -1,0 +1,27 @@
+.dialog {
+  max-width: calc(100vw - var(--spacing-32));
+  max-height: calc(100dvh - var(--spacing-32));
+  padding: 0;
+  border: 0;
+  border-radius: var(--radii-xl);
+  background-color: var(--colors-background-surface);
+
+  &::backdrop {
+    background-color: var(--colors-text-default);
+    opacity: 0.5;
+  }
+}
+
+.content {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-20);
+  padding: var(--spacing-28);
+}
+
+.header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--spacing-12);
+}
