@@ -1,6 +1,6 @@
 import { useQueryClient } from '@tanstack/react-query'
 
-import type { UnitAnswers } from '@/api/generated/types.gen'
+import type { TApiUnitAnswers } from '@/api/api.types'
 
 import { useUnitAnswers } from '@/hooks/api/exercises/useUnitAnswers/useUnitAnswers'
 import { unitAnswersQuery } from '@/hooks/api/exercises/useUnitAnswers/useUnitAnswers.consts'
@@ -12,7 +12,7 @@ export const useUnitExercises = (bookId: string, unitNumber: number) => {
   const { data } = useUnitAnswers(bookId, unitNumber)
   const autosave = useAutosave(bookId, unitNumber)
 
-  const update = (change: (current: UnitAnswers) => UnitAnswers) =>
+  const update = (change: (current: TApiUnitAnswers) => TApiUnitAnswers) =>
     queryClient.setQueryData(unitAnswersQuery(bookId, unitNumber).queryKey, (current) => current && change(current))
 
   return {

@@ -1,4 +1,4 @@
-import type { FieldType } from '@/api/generated/types.gen'
+import type { TApiFieldType } from '@/api/api.types'
 
 export const fieldInspectorMessages = {
   addAnswer: 'Dodaj wariant',
@@ -27,7 +27,7 @@ export const fieldInspectorMessages = {
   widthPrefix: 'szer.',
 }
 
-export const fieldTypeNames: Record<FieldType, string> = {
+export const fieldTypeNames: Record<TApiFieldType, string> = {
   alternative: 'Zakreślanie słowa',
   choice: 'Wybór a, b, c',
   match: 'Dopasowanie',

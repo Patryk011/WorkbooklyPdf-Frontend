@@ -1,10 +1,10 @@
-import type { Box, ConfigField } from '@/api/generated/types.gen'
+import type { TApiBox, TApiConfigField } from '@/api/api.types'
 
 export interface IEditorFieldProps {
-  field: ConfigField
+  field: TApiConfigField
   isSelected: boolean
   isToReview: boolean
   label: string
-  onMove: (box: Box) => void
+  onMove: (box: TApiBox) => void
   onSelect: () => void
 }

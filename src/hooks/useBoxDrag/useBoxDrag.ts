@@ -1,12 +1,12 @@
 import type { PointerEvent } from 'react'
 import { useRef } from 'react'
 
-import type { Box } from '@/api/generated/types.gen'
+import type { TApiBox } from '@/api/api.types'
 
 import type { IDrag, TDragMode } from './useBoxDrag.types'
 import { dragBox } from './useBoxDrag.utils'
 
-export const useBoxDrag = (box: Box, onChange: (box: Box) => void) => {
+export const useBoxDrag = (box: TApiBox, onChange: (box: TApiBox) => void) => {
   const element = useRef<HTMLDivElement>(null)
   const drag = useRef<IDrag>(null)
 

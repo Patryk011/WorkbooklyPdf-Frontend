@@ -2,7 +2,7 @@ import { useEffect, useEffectEvent, useRef, useState } from 'react'
 
 import { useMutation, useQueryClient } from '@tanstack/react-query'
 
-import { saveAnswers } from '@/api/generated/sdk.gen'
+import { saveAnswers } from '@/api/api'
 
 import { pendingAnswers, retryDelay, saveDelay } from './useAutosave.consts'
 import type { TSaveStatus } from './useAutosave.types'
@@ -13,11 +13,7 @@ export const useAutosave = (bookId: string, unitNumber: number) => {
   const queryClient = useQueryClient()
   const { mutateAsync: save } = useMutation({
     mutationFn: (answers: Map<string, string>) =>
-      saveAnswers({
-        body: { answers: [...answers].map(([fieldId, value]) => ({ fieldId, value })) },
-        keepalive: true,
-        path: { bookId },
-      }),
+      saveAnswers({ answers: [...answers].map(([fieldId, value]) => ({ fieldId, value })), bookId }),
     onSuccess: () => queryClient.invalidateQueries({ queryKey: ['books'], refetchType: 'none' }),
   })
   const saveTimeout = useRef<number>(undefined)

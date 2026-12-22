@@ -1,10 +1,10 @@
-import type { BookConfig, ConfigExercise, ConfigField } from '@/api/generated/types.gen'
+import type { TApiBookConfig, TApiConfigExercise, TApiConfigField } from '@/api/api.types'
 
 import type { IListedExercise } from './FieldList.types'
 
 export const listExercises = (
-  config: BookConfig,
-  isListed: (exercise: ConfigExercise, field: ConfigField, page: number) => boolean,
+  config: TApiBookConfig,
+  isListed: (exercise: TApiConfigExercise, field: TApiConfigField, page: number) => boolean,
 ): Array<IListedExercise> =>
   config.units.flatMap((unit) =>
     unit.exercises

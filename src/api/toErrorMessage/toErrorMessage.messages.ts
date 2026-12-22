@@ -1,6 +1,6 @@
-import type { ProblemCode } from '@/api/generated/types.gen'
+import type { TApiProblemCode } from '@/api/api.types'
 
-export const problemMessages: Record<ProblemCode, string> = {
+export const problemMessages: Record<TApiProblemCode, string> = {
   ACCOUNT_LOCKED: 'Konto jest zablokowane po zbyt wielu próbach. Spróbuj później.',
   FORBIDDEN: 'Nie masz dostępu do tej operacji.',
   INVALID_CODE: 'Kod jest niepoprawny albo już wygasł.',

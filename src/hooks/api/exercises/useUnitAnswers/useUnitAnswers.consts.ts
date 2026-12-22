@@ -1,11 +1,11 @@
 import { queryOptions } from '@tanstack/react-query'
 
-import { getAnswers } from '@/api/generated/sdk.gen'
+import { getAnswers } from '@/api/api'
 
 export const unitAnswersQuery = (bookId: string, unitNumber: number) =>
   queryOptions({
     gcTime: Infinity,
-    queryFn: ({ signal }) => getAnswers({ path: { bookId }, query: { unit: unitNumber }, signal }),
+    queryFn: () => getAnswers({ bookId, unit: unitNumber }),
     queryKey: ['answers', bookId, unitNumber],
     staleTime: Infinity,
   })

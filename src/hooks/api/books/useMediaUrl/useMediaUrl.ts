@@ -1,10 +1,10 @@
 import { useQuery } from '@tanstack/react-query'
 
-import { getMedia } from '@/api/generated/sdk.gen'
+import { getMedia } from '@/api/api'
 
 export const useMediaUrl = (mediaId: string) =>
   useQuery({
-    queryFn: ({ signal }) => getMedia({ path: { mediaId }, signal }),
+    queryFn: () => getMedia({ mediaId }),
     queryKey: ['media', mediaId],
     staleTime: ({ state }) => (state.data ? Date.parse(state.data.expiresAt) - state.dataUpdatedAt : 0),
   })

@@ -1,9 +1,9 @@
 import { useQuery } from '@tanstack/react-query'
 
-import { getConfigVersions } from '@/api/generated/sdk.gen'
+import { getConfigVersions } from '@/api/api'
 
 export const useConfigVersions = (bookId: string) =>
   useQuery({
-    queryFn: ({ signal }) => getConfigVersions({ path: { bookId }, signal }),
+    queryFn: () => getConfigVersions({ bookId }),
     queryKey: ['book-config', bookId, 'versions'],
   })

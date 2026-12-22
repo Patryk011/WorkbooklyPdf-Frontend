@@ -1,4 +1,4 @@
-import type { BookConfig } from '@/api/generated/types.gen'
+import type { TApiBookConfig } from '@/api/api.types'
 
 export interface IAddBookFiles {
   config: File | null
@@ -6,7 +6,7 @@ export interface IAddBookFiles {
   units: ReadonlyArray<File>
 }
 
-export type TConfigResult = { config: BookConfig; invalidPath: null } | { config: null; invalidPath: string }
+export type TConfigResult = { config: null; invalidPath: string } | { config: TApiBookConfig; invalidPath: null }
 
 export interface IAddBookDialogProps {
   id: string

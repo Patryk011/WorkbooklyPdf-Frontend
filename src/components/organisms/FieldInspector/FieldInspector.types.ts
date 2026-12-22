@@ -1,8 +1,8 @@
-import type { BookConfig, ConfigExercise, ConfigField } from '@/api/generated/types.gen'
+import type { TApiBookConfig, TApiConfigExercise, TApiConfigField } from '@/api/api.types'
 
 export interface IFieldInspectorProps {
-  config: BookConfig
-  exercise: ConfigExercise
-  field: ConfigField
-  onChange: (config: BookConfig) => void
+  config: TApiBookConfig
+  exercise: TApiConfigExercise
+  field: TApiConfigField
+  onChange: (config: TApiBookConfig) => void
 }

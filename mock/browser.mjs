@@ -107,34 +107,44 @@ window.fetch = async (input, init) => {
   return isApi ? respond(new Request(input, init), url) : networkFetch(input, init)
 }
 
-window.XMLHttpRequest = class CDemoUpload extends EventTarget {
-  upload = new EventTarget()
-  status = 0
+window.XMLHttpRequest = class CDemoRequest extends EventTarget {
+  headers = new Headers()
+  onerror = null
+  onloadend = null
   responseText = ''
+  status = 0
+  upload = new EventTarget()
 
   open(method, url) {
     Object.assign(this, { method, url })
   }
 
-  setRequestHeader() {}
+  setRequestHeader(name, value) {
+    this.headers.set(name, value)
+  }
+
+  getAllResponseHeaders() {
+    return ''
+  }
 
   abort() {
     this.isAborted = true
-    this.dispatchEvent(new Event('abort'))
   }
 
   async send(body) {
     try {
-      const response = await window.fetch(this.url, { method: this.method, body })
+      const response = await window.fetch(this.url, { method: this.method, headers: this.headers, body })
       if (this.isAborted) {
         return
       }
-      const loaded = body.getAll('files').reduce((sum, { size }) => sum + size, body.get('config').size)
-      this.upload.dispatchEvent(new ProgressEvent('progress', { loaded }))
+      if (body instanceof FormData) {
+        const loaded = body.getAll('files').reduce((sum, { size }) => sum + size, body.get('config').size)
+        this.upload.dispatchEvent(new ProgressEvent('progress', { loaded }))
+      }
       Object.assign(this, { status: response.status, responseText: await response.text() })
-      this.dispatchEvent(new Event('load'))
+      this.onloadend?.()
     } catch {
-      this.dispatchEvent(new Event('error'))
+      this.onerror?.()
     }
   }
 }

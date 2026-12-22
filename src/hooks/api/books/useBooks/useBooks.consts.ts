@@ -1,5 +1,5 @@
 import { queryOptions } from '@tanstack/react-query'
 
-import { getBooks } from '@/api/generated/sdk.gen'
+import { getBooks } from '@/api/api'
 
-export const booksQuery = queryOptions({ queryFn: ({ signal }) => getBooks({ signal }), queryKey: ['books'] })
+export const booksQuery = queryOptions({ queryFn: () => getBooks(), queryKey: ['books'] })

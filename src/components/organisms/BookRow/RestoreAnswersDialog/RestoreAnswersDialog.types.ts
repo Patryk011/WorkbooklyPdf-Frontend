@@ -1,9 +1,9 @@
-import type { AnswersBackup, BookSummary } from '@/api/generated/types.gen'
+import type { TApiAnswersBackup, TApiBookSummary } from '@/api/api.types'
 
 export interface IRestoreAnswersDialogProps {
-  book: BookSummary
+  book: TApiBookSummary
   id: string
   onClose: () => void
 }
 
-export type TBackupResult = { backup: AnswersBackup | null; fileName: string }
+export type TBackupResult = { backup: null | TApiAnswersBackup; fileName: string }

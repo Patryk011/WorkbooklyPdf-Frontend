@@ -1,4 +1,4 @@
-import type { Box } from '@/api/generated/types.gen'
+import type { TApiBox } from '@/api/api.types'
 
 export interface IPoint {
   x: number
@@ -9,7 +9,7 @@ export type TCorner = 'bottomLeft' | 'bottomRight' | 'topLeft' | 'topRight'
 export type TDragMode = 'move' | TCorner
 
 export interface IDrag {
-  box: Box
+  box: TApiBox
   mode: TDragMode
   pageHeight: number
   pageWidth: number

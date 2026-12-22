@@ -49,7 +49,7 @@ export const TotpSetupForm = ({ onEnabled }: ITotpSetupFormProps) => {
             className={styles.form}
             onSubmit={(event) => {
               event.preventDefault()
-              confirm.mutate(code, { onError: () => setCode(''), onSuccess: ({ codes }) => onEnabled(codes) })
+              confirm.mutate({ code }, { onError: () => setCode(''), onSuccess: ({ codes }) => onEnabled(codes) })
             }}
           >
             <div className={styles.key}>

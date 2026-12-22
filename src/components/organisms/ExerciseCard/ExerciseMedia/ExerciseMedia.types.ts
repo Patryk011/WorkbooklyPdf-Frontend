@@ -1,6 +1,6 @@
-import type { ConfigMedia } from '@/api/generated/types.gen'
+import type { TApiConfigMedia } from '@/api/api.types'
 
 export interface IExerciseMediaProps {
-  media: ConfigMedia
+  media: TApiConfigMedia
   mediaId: string
 }

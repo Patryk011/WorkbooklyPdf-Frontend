@@ -1,12 +1,12 @@
 import { updateExercise } from '@/utils/updateExercise/updateExercise'
 
-import type { BookConfig, ConfigField } from '@/api/generated/types.gen'
+import type { TApiBookConfig, TApiConfigField } from '@/api/api.types'
 
 export const updateField = (
-  config: BookConfig,
+  config: TApiBookConfig,
   exerciseId: string,
   fieldId: string,
-  change: (field: ConfigField) => ConfigField,
+  change: (field: TApiConfigField) => TApiConfigField,
 ) =>
   updateExercise(config, exerciseId, (exercise) => ({
     ...exercise,

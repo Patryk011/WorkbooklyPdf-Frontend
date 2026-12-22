@@ -1,5 +1,5 @@
-import type { User } from '@/api/generated/types.gen'
+import type { TApiUser } from '@/api/api.types'
 
 export interface IUserTableProps {
-  users: ReadonlyArray<User>
+  users: ReadonlyArray<TApiUser>
 }

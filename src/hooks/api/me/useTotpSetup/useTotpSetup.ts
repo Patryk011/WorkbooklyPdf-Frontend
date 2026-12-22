@@ -1,11 +1,11 @@
 import { useQuery } from '@tanstack/react-query'
 
-import { setupTotp } from '@/api/generated/sdk.gen'
+import { setupTotp } from '@/api/api'
 
 export const useTotpSetup = () =>
   useQuery({
     gcTime: 0,
-    queryFn: ({ signal }) => setupTotp({ signal }),
+    queryFn: () => setupTotp(),
     queryKey: ['totp-setup'],
     staleTime: Infinity,
   })

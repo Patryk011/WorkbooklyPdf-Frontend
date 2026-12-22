@@ -2,9 +2,9 @@ import { expect, test } from 'vitest'
 
 import { findUnit } from '@/utils/findUnit/findUnit'
 
-import type { BookConfig } from '@/api/generated/types.gen'
+import type { TApiBookConfig } from '@/api/api.types'
 
-const config: BookConfig = {
+const config: TApiBookConfig = {
   book: { title: 'Book' },
   media: [],
   schemaVersion: 1,

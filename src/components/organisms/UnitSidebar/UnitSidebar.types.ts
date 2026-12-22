@@ -1,10 +1,10 @@
-import type { Answer, BookConfig, ConfigUnit, ExerciseCheck } from '@/api/generated/types.gen'
+import type { TApiAnswer, TApiBookConfig, TApiConfigUnit, TApiExerciseCheck } from '@/api/api.types'
 
 export interface IUnitSidebarProps {
   activeExerciseId: string | undefined
-  answers: ReadonlyMap<string, Answer>
+  answers: ReadonlyMap<string, TApiAnswer>
   bookId: string
-  checks: ReadonlyMap<string, ExerciseCheck>
-  config: BookConfig
-  unit: ConfigUnit
+  checks: ReadonlyMap<string, TApiExerciseCheck>
+  config: TApiBookConfig
+  unit: TApiConfigUnit
 }

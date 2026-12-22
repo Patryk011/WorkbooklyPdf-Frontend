@@ -1,6 +1,6 @@
-import type { Role } from '@/api/generated/types.gen'
+import type { TApiRole } from '@/api/api.types'
 
-export const roleNames: Record<Role, string> = {
+export const roleNames: Record<TApiRole, string> = {
   ADMIN: 'Admin',
   DEMO: 'Demo',
   USER: 'Użytkownik',

@@ -1,12 +1,12 @@
-import type { BookConfig, ConfigUnit } from '@/api/generated/types.gen'
+import type { TApiBookConfig, TApiConfigUnit } from '@/api/api.types'
 
 import type { TSaveStatus } from '@/hooks/useAutosave/useAutosave.types'
 
 export interface IUnitHeaderProps {
   bookId: string
-  config: BookConfig
+  config: TApiBookConfig
   page: number
   saveStatus: TSaveStatus
-  unit: ConfigUnit
+  unit: TApiConfigUnit
   zoom: number
 }

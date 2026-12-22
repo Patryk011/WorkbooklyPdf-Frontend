@@ -41,7 +41,7 @@ export const BookRow = ({ book, tone }: IBookRowProps) => {
     {
       icon: 'download' as const,
       label: messages.export,
-      onSelect: () => exportAnswers.mutate(book.id),
+      onSelect: () => exportAnswers.mutate({ bookId: book.id }),
     },
     { icon: 'restore' as const, label: messages.restore, onSelect: restoreDialog.open },
   ]

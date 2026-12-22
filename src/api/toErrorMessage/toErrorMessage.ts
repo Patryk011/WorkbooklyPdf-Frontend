@@ -1,16 +1,17 @@
 import { formatMessage } from '@/utils/formatMessage/formatMessage'
 import { formatTime } from '@/utils/formatTime/formatTime'
 
-import { CApiError } from '@/api/request/request.utils'
+import { getApiProblem } from '@/api/api'
 
 import { errorMessages, problemMessages } from './toErrorMessage.messages'
 
 export const toErrorMessage = (error: unknown) => {
-  if (!(error instanceof CApiError)) {
+  const problem = getApiProblem(error)
+  if (!problem) {
     return errorMessages.offline
   }
 
-  const { code, lockedUntil } = error.problem
+  const { code, lockedUntil } = problem
   if (code === 'ACCOUNT_LOCKED' && lockedUntil) {
     return formatMessage(errorMessages.lockedUntil, { time: formatTime(lockedUntil) })
   }

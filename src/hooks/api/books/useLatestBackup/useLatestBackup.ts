@@ -1,6 +1,5 @@
 import { useQuery } from '@tanstack/react-query'
 
-import { getLatestBackup } from '@/api/generated/sdk.gen'
+import { getLatestBackup } from '@/api/api'
 
-export const useLatestBackup = () =>
-  useQuery({ queryFn: ({ signal }) => getLatestBackup({ signal }), queryKey: ['backups', 'latest'] })
+export const useLatestBackup = () => useQuery({ queryFn: () => getLatestBackup(), queryKey: ['backups', 'latest'] })

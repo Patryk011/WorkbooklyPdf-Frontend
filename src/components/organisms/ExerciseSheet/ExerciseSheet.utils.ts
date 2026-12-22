@@ -1,6 +1,6 @@
-import type { ExerciseCheck } from '@/api/generated/types.gen'
+import type { TApiExerciseCheck } from '@/api/api.types'
 
-export const toResult = (check: ExerciseCheck | undefined, fieldId: string) => {
+export const toResult = (check: TApiExerciseCheck | undefined, fieldId: string) => {
   const isCorrect = check?.results.find((result) => result.fieldId === fieldId)?.isCorrect
   if (isCorrect === true) {
     return 'correct'

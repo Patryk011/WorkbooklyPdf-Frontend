@@ -1,12 +1,12 @@
 import { expect, test } from 'vitest'
 
-import type { BookConfig, ConfigField } from '@/api/generated/types.gen'
+import type { TApiBookConfig, TApiConfigField } from '@/api/api.types'
 
 import { countFields, listExercises } from '@/organisms/FieldList/FieldList.utils'
 
 const box = { h: 0.1, w: 0.2, x: 0.1, y: 0.2 }
-const field: ConfigField = { box, id: 'q1', type: 'text' }
-const config: BookConfig = {
+const field: TApiConfigField = { box, id: 'q1', type: 'text' }
+const config: TApiBookConfig = {
   book: { title: 'Book' },
   media: [],
   schemaVersion: 1,

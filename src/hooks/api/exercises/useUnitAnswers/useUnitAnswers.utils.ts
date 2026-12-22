@@ -1,24 +1,24 @@
-import type { ExerciseCheck, UnitAnswers } from '@/api/generated/types.gen'
+import type { TApiExerciseCheck, TApiUnitAnswers } from '@/api/api.types'
 
-const withoutCheck = (checks: UnitAnswers['checks'], exerciseId: string) =>
+const withoutCheck = (checks: TApiUnitAnswers['checks'], exerciseId: string) =>
   checks.filter((check) => check.exerciseId !== exerciseId)
 
-export const resetCheck = (current: UnitAnswers, exerciseId: string): UnitAnswers => ({
+export const resetCheck = (current: TApiUnitAnswers, exerciseId: string): TApiUnitAnswers => ({
   ...current,
   checks: withoutCheck(current.checks, exerciseId),
 })
 
 export const changeAnswer = (
-  current: UnitAnswers,
+  current: TApiUnitAnswers,
   exerciseId: string,
   fieldId: string,
   value: string,
-): UnitAnswers => ({
+): TApiUnitAnswers => ({
   answers: [...current.answers.filter((answer) => answer.fieldId !== fieldId), { fieldId, isCorrect: null, value }],
   checks: withoutCheck(current.checks, exerciseId),
 })
 
-export const applyCheck = (current: UnitAnswers, check: ExerciseCheck): UnitAnswers => {
+export const applyCheck = (current: TApiUnitAnswers, check: TApiExerciseCheck): TApiUnitAnswers => {
   const checkedIds = new Set(check.results.map(({ fieldId }) => fieldId))
   return {
     answers: [...current.answers.filter(({ fieldId }) => !checkedIds.has(fieldId)), ...check.results],

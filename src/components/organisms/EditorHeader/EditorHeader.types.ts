@@ -1,15 +1,15 @@
-import type { BookConfig, ConfigUnit } from '@/api/generated/types.gen'
+import type { TApiBookConfig, TApiConfigUnit } from '@/api/api.types'
 
 export type TEditorTool = 'draw' | 'select'
 
 export interface IEditorHeaderProps {
   bookId: string
-  config: BookConfig
+  config: TApiBookConfig
   isSaveDisabled: boolean
   latestVersion: number
   page: number
   tool: TEditorTool
-  unit: ConfigUnit
+  unit: TApiConfigUnit
   version: number
   zoom: number
   onSave: () => void

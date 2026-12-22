@@ -1,10 +1,10 @@
 import { expect, test } from 'vitest'
 
-import type { BookSummary } from '@/api/generated/types.gen'
+import type { TApiBookSummary } from '@/api/api.types'
 
 import { toCoverTones } from '@/pages/BooksPage/BooksPage.utils'
 
-const book = (id: string, demo: boolean): BookSummary => ({
+const book = (id: string, demo: boolean): TApiBookSummary => ({
   demo,
   edition: null,
   exerciseCount: 0,
