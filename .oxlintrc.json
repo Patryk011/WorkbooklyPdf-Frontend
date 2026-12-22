@@ -1,0 +1,230 @@
+{
+  "$schema": "./node_modules/oxlint/configuration_schema.json",
+  "plugins": ["react", "typescript", "oxc", "unicorn"],
+  "jsPlugins": ["eslint-plugin-perfectionist"],
+  "ignorePatterns": ["src/api/generated", "src/router/routeTree.gen.ts", "dist"],
+  "rules": {
+    "react/rules-of-hooks": "error",
+    "curly": ["error", "all"],
+    "no-var": "error",
+    "prefer-const": "error",
+    "eqeqeq": ["error", "always"],
+    "prefer-template": "error",
+    "no-param-reassign": [
+      "error",
+      {
+        "props": true
+      }
+    ],
+    "typescript/no-explicit-any": "error",
+    "perfectionist/sort-imports": [
+      "error",
+      {
+        "type": "natural",
+        "internalPattern": [
+          "^@/(theme|assets|utils|api|hooks|providers|atoms|molecules|organisms|templates|pages|router)/"
+        ],
+        "customGroups": [
+          {
+            "groupName": "global-style",
+            "selector": "side-effect-style"
+          },
+          {
+            "groupName": "style",
+            "selector": "style",
+            "modifiers": ["default"]
+          },
+          {
+            "groupName": "react",
+            "elementNamePattern": "^react(-dom)?(/|$)"
+          },
+          {
+            "groupName": "theme",
+            "elementNamePattern": "^@/theme/"
+          },
+          {
+            "groupName": "assets",
+            "elementNamePattern": "^@/assets/"
+          },
+          {
+            "groupName": "utils",
+            "elementNamePattern": "^@/utils/"
+          },
+          {
+            "groupName": "api",
+            "elementNamePattern": "^@/api/"
+          },
+          {
+            "groupName": "hooks",
+            "elementNamePattern": "^@/hooks/"
+          },
+          {
+            "groupName": "providers",
+            "elementNamePattern": "^@/providers/"
+          },
+          {
+            "groupName": "atoms",
+            "elementNamePattern": "^@/atoms/"
+          },
+          {
+            "groupName": "molecules",
+            "elementNamePattern": "^@/molecules/"
+          },
+          {
+            "groupName": "organisms",
+            "elementNamePattern": "^@/organisms/"
+          },
+          {
+            "groupName": "templates",
+            "elementNamePattern": "^@/templates/"
+          },
+          {
+            "groupName": "pages",
+            "elementNamePattern": "^@/pages/"
+          },
+          {
+            "groupName": "router",
+            "elementNamePattern": "^@/router/"
+          }
+        ],
+        "groups": [
+          "global-style",
+          "side-effect",
+          "react",
+          "builtin",
+          "external",
+          "theme",
+          "assets",
+          "utils",
+          "api",
+          "hooks",
+          "providers",
+          "atoms",
+          "molecules",
+          "organisms",
+          "templates",
+          "pages",
+          "router",
+          "internal",
+          ["parent", "sibling", "index"],
+          "unknown",
+          "style"
+        ],
+        "newlinesBetween": 1
+      }
+    ],
+    "perfectionist/sort-named-imports": [
+      "error",
+      {
+        "type": "natural"
+      }
+    ],
+    "perfectionist/sort-interfaces": [
+      "error",
+      {
+        "type": "natural",
+        "customGroups": [
+          {
+            "groupName": "required-function",
+            "elementValuePattern": "=>",
+            "modifiers": ["required"]
+          },
+          {
+            "groupName": "optional-function",
+            "elementValuePattern": "=>",
+            "modifiers": ["optional"]
+          }
+        ],
+        "groups": ["required-property", "optional-property", "required-function", "optional-function", "unknown"]
+      }
+    ],
+    "perfectionist/sort-object-types": [
+      "error",
+      {
+        "type": "natural",
+        "customGroups": [
+          {
+            "groupName": "required-function",
+            "elementValuePattern": "=>",
+            "modifiers": ["required"]
+          },
+          {
+            "groupName": "optional-function",
+            "elementValuePattern": "=>",
+            "modifiers": ["optional"]
+          }
+        ],
+        "groups": ["required-property", "optional-property", "required-function", "optional-function", "unknown"]
+      }
+    ],
+    "perfectionist/sort-objects": [
+      "error",
+      {
+        "type": "natural",
+        "partitionByNewLine": true
+      }
+    ],
+    "perfectionist/sort-jsx-props": [
+      "error",
+      {
+        "type": "natural",
+        "customGroups": [
+          {
+            "groupName": "reserved",
+            "elementNamePattern": "^(key|ref)$"
+          },
+          {
+            "groupName": "callback",
+            "elementNamePattern": "^on[A-Z]"
+          }
+        ],
+        "groups": ["reserved", "unknown", "multiline-prop", "callback"]
+      }
+    ],
+    "perfectionist/sort-union-types": [
+      "error",
+      {
+        "type": "natural"
+      }
+    ]
+  },
+  "overrides": [
+    {
+      "files": ["src/theme/**"],
+      "rules": {
+        "perfectionist/sort-objects": "off",
+        "perfectionist/sort-interfaces": "off",
+        "perfectionist/sort-object-types": "off",
+        "perfectionist/sort-union-types": "off"
+      }
+    },
+    {
+      "files": ["*.config.ts", "mock/**", "scripts/**", "e2e/**"],
+      "rules": {
+        "perfectionist/sort-objects": "off"
+      }
+    },
+    {
+      "files": ["src/**", "tests/**"],
+      "rules": {
+        "no-restricted-imports": [
+          "error",
+          {
+            "patterns": [
+              {
+                "regex": "^\\.\\.(/|$)|^\\./([^/]+/){2}",
+                "message": "Use an alias; a relative path may only reach the same folder or one subfolder down."
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "files": ["src/router/routes/**"],
+      "rules": {
+        "react/only-export-components": "off"
+      }
+    }
+  ]
+}

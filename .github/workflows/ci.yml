@@ -1,0 +1,23 @@
+name: CI
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: pnpm/action-setup@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version-file: .nvmrc
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - name: Private PDFs stay out of the repository
+        run: '! git ls-files "*.pdf" | grep -v "^demo/"'
+      - name: Generated API client is up to date
+        run: pnpm api:gen && git diff --exit-code src/api/generated
+      - run: pnpm check:all
