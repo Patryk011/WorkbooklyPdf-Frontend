@@ -57,7 +57,6 @@ export const changeFieldType = ({ options, ...field }: ConfigField, type: FieldT
   if (type === 'alternative' && options) {
     return { ...field, options, type }
   }
-  // The answers of a choice are option letters, which mean nothing in a typed field.
   return wasChoice || type === 'open' ? { ...field, answers: [], type } : { ...field, type }
 }
 
@@ -92,7 +91,6 @@ const addExercise = (config: BookConfig, unitNumber: number, pageInUnit: number,
   }
 }
 
-// The new field belongs to the closest exercise that starts above it on the page.
 export const addField = (current: BookConfig, unitNumber: number, pageInUnit: number, box: Box) => {
   const onPage =
     current.units

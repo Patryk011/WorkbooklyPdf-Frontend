@@ -19,5 +19,4 @@ const apiFetch: typeof fetch = async (input, init) => {
   return response
 }
 
-// The generated client calls this once, when it is created.
 export const createClientConfig: CreateClientConfig = (config) => ({ ...config, fetch: apiFetch })

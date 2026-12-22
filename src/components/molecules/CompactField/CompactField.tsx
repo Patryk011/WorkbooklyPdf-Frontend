@@ -14,7 +14,6 @@ export const CompactField = ({ id, label, onChange, prefix, value }: ICompactFie
       <Typography aria-hidden color="muted" variant="small">
         {prefix}
       </Typography>
-      {/* The key resets the typed text when the box changes on the page. */}
       <BareInput
         key={text}
         aria-label={label}

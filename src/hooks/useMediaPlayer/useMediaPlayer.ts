@@ -66,7 +66,6 @@ export const useMediaPlayer = <TMedia extends HTMLMediaElement>() => {
     mediaProps: {
       onDurationChange: () => setDuration(media.current?.duration ?? 0),
       onLoadedMetadata: () => {
-        // A new source starts from zero at normal speed, for example after its link expired.
         if (media.current) {
           media.current.currentTime = currentTime
           media.current.playbackRate = rate

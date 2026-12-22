@@ -43,7 +43,6 @@
     background-color: var(--option-background);
   }
 
-  // The option's printed text stays readable under the tint.
   &.chosen.tinted {
     box-shadow: inset 0 0 0 2px var(--option-color);
     mix-blend-mode: multiply;

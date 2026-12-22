@@ -2,7 +2,6 @@ import { execFileSync } from 'node:child_process'
 import { mkdirSync, readFileSync, writeFileSync } from 'node:fs'
 import { fileURLToPath } from 'node:url'
 
-// Builds demo/<name> from <name>.mjs: node scripts/demo-book/build.mjs <name> (needs ffmpeg with flite)
 import { chromium } from '@playwright/test'
 
 const name = process.argv[2] ?? 'everyday-english'
@@ -12,7 +11,6 @@ const out = fileURLToPath(new URL(`../../demo/${name}/`, import.meta.url))
 const asset = (path) => readFileSync(fileURLToPath(new URL(`../../src/assets/${path}`, import.meta.url)))
 const page = { width: 760, height: 1075 }
 const firstPage = 4
-// The page is designed at 125%, so 760 px of the design is 608 pt of the PDF.
 const pdfScale = 608 / 72 / (page.width / 96)
 
 const font = (weight, subset, range) =>

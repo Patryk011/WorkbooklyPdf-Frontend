@@ -1,6 +1,5 @@
 name: Format
 
-# Runs on every change, so that a docs-only pull request is checked too.
 on:
   pull_request:
   push:

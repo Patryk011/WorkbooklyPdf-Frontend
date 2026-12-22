@@ -1,4 +1,3 @@
-// The book that visitors of the demo site download and add on their own. The markup is explained in everyday-english.mjs.
 export const book = { title: 'Travel English', edition: '1st edition' }
 
 export const units = [

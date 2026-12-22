@@ -49,7 +49,6 @@
   background-color: var(--colors-background-surface);
   touch-action: none;
 
-  // Makes the small handle easier to grab.
   &::after {
     position: absolute;
     inset: -8px;

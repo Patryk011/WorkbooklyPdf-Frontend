@@ -20,7 +20,6 @@ export const ExerciseMedia = ({ media, mediaId }: IExerciseMediaProps) => {
   const Player = media.type === 'video' ? VideoPlayer : AudioPlayer
 
   const handleError = () => {
-    // The signed link expires while the page is open, so the first thing to try is a new one.
     if (data && Date.parse(data.expiresAt) <= Date.now()) {
       void refetch()
       return

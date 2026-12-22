@@ -23,7 +23,6 @@ export const FieldList = ({ bookId, config, exercises, onAssignMedia, page, sele
   const [isReviewOnly, setIsReviewOnly] = useState(false)
 
   const pageGroups = listExercises(config, (_exercise, _field, fieldPage) => fieldPage === page)
-  // Fields to check are listed for the whole book, so none is missed on a page nobody opened.
   const reviewGroups = listExercises(config, isToReview)
   const groups = isReviewOnly ? reviewGroups : pageGroups
   const unassignedMedia = findUnassignedMedia(config)

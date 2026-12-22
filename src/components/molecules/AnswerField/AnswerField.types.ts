@@ -1,6 +1,5 @@
 export type TAnswerResult = 'correct' | 'wrong'
 
-// Looks used only by the editor.
 export type TAnswerTone = 'review' | 'selected'
 
 export interface IAnswerFieldMessages {

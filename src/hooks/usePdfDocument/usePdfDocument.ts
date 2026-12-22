@@ -13,7 +13,6 @@ export const usePdfDocument = (data: ArrayBuffer | undefined) => {
     if (!data) {
       return
     }
-    // pdf.js moves the buffer to its worker, so it gets a copy and the query keeps the original.
     const loading = getDocument({ ...pdfAssetUrls, data: data.slice(0) })
     loading.promise.then(setPdfDocument, (reason: unknown) => !loading.destroyed && setError(reason))
     return () => {

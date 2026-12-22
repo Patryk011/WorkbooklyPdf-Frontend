@@ -1,4 +1,3 @@
-// In-memory stand-in for the backend: pnpm mock. Every browser without the MOCK cookie gets its own fresh state.
 import { randomUUID } from 'node:crypto'
 import { createServer } from 'node:http'
 

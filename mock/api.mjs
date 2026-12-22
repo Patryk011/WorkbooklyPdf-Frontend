@@ -1,4 +1,3 @@
-// The API itself, shared by the mock server (server.mjs) and the demo site (browser.mjs).
 import { allFields, createBook, mockTotp, recoveryCodes } from './book.mjs'
 import { isAnswerCorrect } from './check.mjs'
 

@@ -4,7 +4,6 @@
   height: 100%;
 }
 
-// Invisible text over the canvas, positioned by pdf.js. It makes the page selectable and readable by screen readers.
 .text {
   --min-font-size: 1;
   --text-scale-factor: calc(var(--total-scale-factor) * var(--min-font-size));

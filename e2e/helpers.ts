@@ -3,7 +3,6 @@ import { join } from 'node:path'
 import type { Page, TestInfo } from '@playwright/test'
 import { expect } from '@playwright/test'
 
-// Test accounts of the mock API (mock/state.mjs).
 export const mockPassword = 'mock-password'
 export const mockCode = '123456'
 

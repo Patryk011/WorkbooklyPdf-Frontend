@@ -25,7 +25,6 @@ const themeCss = (): Plugin => ({
   },
 })
 
-// pdf.js loads fonts, character maps and image decoders by file name, so they are served under /pdfjs unhashed.
 const pdfAssets = (): Plugin => {
   const root = fromRoot('./node_modules/pdfjs-dist')
 
@@ -52,7 +51,6 @@ const pdfAssets = (): Plugin => {
   }
 }
 
-// The public demo: mock/browser.mjs replaces the backend, and the sample books are plain files next to the app.
 const demoSite = (): Plugin => {
   let outDir = ''
 
@@ -72,7 +70,6 @@ const demoSite = (): Plugin => {
       execFileSync('zip', ['-qr', join(outDir, 'demo/travel-english.zip'), 'travel-english'], {
         cwd: fromRoot('./demo'),
       })
-      // GitHub Pages serves 404.html for unknown paths, which lets the router open deep links.
       await copyFile(join(outDir, 'index.html'), join(outDir, '404.html'))
     },
   }
@@ -96,7 +93,6 @@ export default defineConfig({
   ],
   preview: { proxy: apiProxy },
   resolve: {
-    // Keep in sync with compilerOptions.paths in tsconfig.app.json
     alias: {
       '@/api': fromRoot('./src/api'),
       '@/assets': fromRoot('./src/assets'),

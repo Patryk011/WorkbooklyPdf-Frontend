@@ -57,7 +57,6 @@ export const EditorPage = ({ bookId, page: requestedPage, unitNumber, version, z
   const blocker = useBlocker({
     enableBeforeUnload: hasChanges,
     shouldBlockFn: ({ current, next }) => {
-      // Moving between pages keeps the draft. Opening another version replaces it.
       const isSameDraft =
         next.routeId === current.routeId &&
         (next.search as { version?: number }).version === (current.search as { version?: number }).version

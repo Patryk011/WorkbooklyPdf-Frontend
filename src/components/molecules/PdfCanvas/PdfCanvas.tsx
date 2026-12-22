@@ -19,7 +19,6 @@ export const PdfCanvas = ({ pdfPage, scale }: IPdfCanvasProps) => {
     canvas.current.width = Math.round(viewport.width)
     canvas.current.height = Math.round(viewport.height)
     const rendering = pdfPage.render({ canvas: canvas.current, viewport })
-    // Cancelling rejects the promise, which is expected when the page or zoom changes.
     rendering.promise.catch(() => undefined)
     return () => rendering.cancel()
   }, [pdfPage, scale])

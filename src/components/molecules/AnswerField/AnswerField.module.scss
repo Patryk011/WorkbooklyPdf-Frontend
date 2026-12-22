@@ -52,7 +52,6 @@
   box-shadow: var(--answer-border);
   color: var(--answer-color);
   font-family: var(--typography-pdf-text-bold-font-family);
-  // Fields drawn over small print shrink the text with the box.
   font-size: min(var(--typography-pdf-text-bold-font-size), 62cqh);
   font-weight: var(--typography-pdf-text-bold-font-weight);
 

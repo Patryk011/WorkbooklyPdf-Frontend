@@ -2,7 +2,6 @@ import { getUnitPdf } from '@/api/generated/sdk.gen'
 
 const cacheName = 'unit-pdf'
 
-// The Cache API exists only on HTTPS and localhost.
 const openCache = async () => ('caches' in window ? caches.open(cacheName) : null)
 
 export const loadUnitPdf = async (unitId: string, signal: AbortSignal) => {

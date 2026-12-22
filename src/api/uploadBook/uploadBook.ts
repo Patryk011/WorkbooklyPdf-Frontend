@@ -6,7 +6,6 @@ import type { IUploadBookParams } from './uploadBook.types'
 
 const uploadUrl: CreateBookData['url'] = '/api/books'
 
-// fetch cannot report upload progress, so this one request uses XMLHttpRequest.
 export const uploadBook = ({ config, files, onProgress, signal }: IUploadBookParams) =>
   new Promise<BookSummary>((resolve, reject) => {
     const body = new FormData()
