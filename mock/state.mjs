@@ -1,56 +1,13 @@
-import { randomUUID } from 'node:crypto'
 import { readFileSync } from 'node:fs'
 import { fileURLToPath } from 'node:url'
+
+import { createBook, createUser, minutes } from './book.mjs'
 
 const demoFile = (name) => readFileSync(fileURLToPath(new URL(`../demo/everyday-english/${name}`, import.meta.url)))
 const demoConfig = JSON.parse(demoFile('config.json'))
 const demoFiles = new Map(
   [...demoConfig.units, ...demoConfig.media].map(({ file }) => [file, { name: file, data: demoFile(file) }]),
 )
-
-export const mockPassword = 'mock-password'
-export const mockTotp = '123456'
-export const recoveryCodes = [
-  '7KQ2-M9XD',
-  'P4VN-8RTC',
-  'H6WJ-2BLF',
-  'X3ZE-9QGM',
-  'D8YS-5KUA',
-  'R2CT-7NHP',
-  'M5FB-4VXW',
-  'J9LG-3ESD',
-  'T7UA-6PZK',
-  'B4HR-8YCQ',
-]
-
-const minutes = (count) => new Date(Date.now() + count * 60_000).toISOString()
-
-const user = (username, role, rest) => ({
-  id: randomUUID(),
-  username,
-  role,
-  password: mockPassword,
-  totpEnabled: false,
-  lastLoginAt: null,
-  lockedUntil: null,
-  failures: 0,
-  ...rest,
-})
-
-export const allFields = (config) => config.units.flatMap((unit) => unit.exercises.flatMap(({ fields }) => fields))
-
-export const createBook = ({ config, files, ownerId, answers = new Map(), position = null }) => ({
-  id: randomUUID(),
-  ownerId,
-  versions: [{ version: 1, createdAt: minutes(0), config }],
-  unitIds: new Map(config.units.map(({ number }) => [number, randomUUID()])),
-  mediaIds: new Map(config.media.map(({ id }) => [id, randomUUID()])),
-  files,
-  answers,
-  checks: new Map(),
-  currentChecks: new Map(),
-  position,
-})
 
 const unitTitles = ['Home', 'Habits', 'Journeys', 'Work', 'Food', 'Money', 'Nature', 'Media']
 
@@ -134,11 +91,11 @@ const createDemoBook = (ownerId) => createBook({ config: demoConfig, files: demo
 
 export const createState = () => {
   const users = [
-    user('admin', 'ADMIN', { totpEnabled: true, lastLoginAt: minutes(-60) }),
-    user('ania', 'USER', { lastLoginAt: minutes(-3 * 24 * 60) }),
-    user('tomek', 'USER', { totpEnabled: true, lockedUntil: minutes(15) }),
-    user('new-admin', 'ADMIN'),
-    user('demo', 'DEMO', { password: null, lastLoginAt: minutes(-200) }),
+    createUser('admin', 'ADMIN', { totpEnabled: true, lastLoginAt: minutes(-60) }),
+    createUser('ania', 'USER', { lastLoginAt: minutes(-3 * 24 * 60) }),
+    createUser('tomek', 'USER', { totpEnabled: true, lockedUntil: minutes(15) }),
+    createUser('new-admin', 'ADMIN'),
+    createUser('demo', 'DEMO', { password: null, lastLoginAt: minutes(-200) }),
   ]
   const [admin, , , , demo] = users
   return {
@@ -146,6 +103,7 @@ export const createState = () => {
     pendingUserId: null,
     users,
     books: [createB1Book(admin.id), createB2Book(admin.id), createDemoBook(admin.id), createDemoBook(demo.id)],
+    hasBackups: true,
     links: new Map(),
   }
 }
