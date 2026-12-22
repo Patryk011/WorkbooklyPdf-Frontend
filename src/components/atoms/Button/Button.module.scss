@@ -22,28 +22,28 @@
     @include focus-ring;
   }
 
-  &[data-icon] {
+  &.withIcon {
     padding-left: 11px;
   }
 
-  &[data-full-width] {
+  &.fullWidth {
     width: 100%;
   }
 
-  &[data-variant='primary'] {
+  &.primary {
     background-color: var(--colors-accent-default);
   }
 
-  &[data-variant='danger'] {
+  &.danger {
     background-color: var(--colors-error-default);
   }
 
-  &[data-variant='primary']:hover,
-  &[data-variant='danger']:hover {
+  &.primary:hover,
+  &.danger:hover {
     filter: brightness(1.15);
   }
 
-  &[data-variant='secondary'] {
+  &.secondary {
     border-color: var(--colors-border-default);
     background-color: var(--colors-background-surface);
     color: var(--colors-text-default);
@@ -53,7 +53,7 @@
     }
   }
 
-  &[data-variant='quiet'] {
+  &.quiet {
     color: var(--colors-accent-default);
 
     &:hover {

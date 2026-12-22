@@ -22,14 +22,14 @@
   position: relative;
   height: 12px;
 
-  &[data-tone='accent'] {
+  &.accent {
     --seek-color: var(--colors-accent-default);
     --seek-radius: var(--radii-xs);
     --seek-thumb-size: 12px;
     --seek-track-color: var(--colors-border-default);
   }
 
-  &[data-tone='dark'] {
+  &.dark {
     --seek-color: var(--colors-background-surface);
     --seek-radius: 0;
     --seek-thumb-size: 4px;

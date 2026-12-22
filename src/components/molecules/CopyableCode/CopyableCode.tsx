@@ -1,11 +1,9 @@
-import { joinClassNames } from '@/utils/joinClassNames/joinClassNames'
-import { toDataAttributes } from '@/utils/toDataAttributes/toDataAttributes'
-
 import { useCopy } from '@/hooks/useCopy/useCopy'
 
 import { IconButton } from '@/atoms/IconButton/IconButton'
 import { Typography } from '@/atoms/Typography/Typography'
 
+import { copyableCodeVariants } from './CopyableCode.consts'
 import { copyableCodeMessages } from './CopyableCode.messages'
 import type { ICopyableCodeProps } from './CopyableCode.types'
 
@@ -16,7 +14,7 @@ export const CopyableCode = ({ className, code, copyText = code, isFramed = fals
   const resolvedMessages = { ...copyableCodeMessages, ...messages }
 
   return (
-    <div {...toDataAttributes({ framed: isFramed })} className={joinClassNames(styles.copyableCode, className)}>
+    <div className={copyableCodeVariants({ className, isFramed })}>
       <Typography as="code" className={styles.code} variant="monospace">
         {code}
       </Typography>

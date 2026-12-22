@@ -8,15 +8,15 @@
   border-radius: var(--radii-sm);
   color: var(--colors-background-surface);
 
-  &[data-tone='accent'] {
+  &.accent {
     background-color: var(--colors-accent-default);
   }
 
-  &[data-tone='dark'] {
+  &.dark {
     background-color: var(--colors-text-default);
   }
 
-  &[data-tone='soft'] {
+  &.soft {
     background-color: var(--colors-accent-soft);
     color: var(--colors-accent-default);
   }

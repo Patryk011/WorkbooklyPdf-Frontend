@@ -1,7 +1,6 @@
 import type { CSSProperties } from 'react'
 
-import { toDataAttributes } from '@/utils/toDataAttributes/toDataAttributes'
-
+import { seekBarVariants } from './SeekBar.consts'
 import type { ISeekBarProps } from './SeekBar.types'
 
 import styles from './SeekBar.module.scss'
@@ -10,11 +9,7 @@ export const SeekBar = ({ duration, id, label, onChange, range, tone = 'accent',
   const toPercent = (time: number) => `${duration ? (time / duration) * 100 : 0}%`
 
   return (
-    <div
-      {...toDataAttributes({ tone })}
-      className={styles.seekBar}
-      style={{ '--seek-progress': toPercent(value) } as CSSProperties}
-    >
+    <div className={seekBarVariants({ tone })} style={{ '--seek-progress': toPercent(value) } as CSSProperties}>
       {range && (
         <span
           aria-hidden

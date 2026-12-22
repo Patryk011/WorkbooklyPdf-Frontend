@@ -7,7 +7,7 @@ import { useBoxDrag } from '@/hooks/useBoxDrag/useBoxDrag'
 import { AnswerField } from '@/molecules/AnswerField/AnswerField'
 import { ChoiceField } from '@/molecules/ChoiceField/ChoiceField'
 
-import { corners } from './EditorField.consts'
+import { corners, handleVariants } from './EditorField.consts'
 import type { IEditorFieldProps } from './EditorField.types'
 
 import styles from './EditorField.module.scss'
@@ -62,13 +62,7 @@ export const EditorField = ({ field, isSelected, isToReview, label, onMove, onSe
         />
         {isSelected &&
           corners.map((corner) => (
-            <span
-              key={corner}
-              {...toDragProps(corner)}
-              {...toDataAttributes({ corner })}
-              aria-hidden
-              className={styles.handle}
-            />
+            <span key={corner} {...toDragProps(corner)} aria-hidden className={handleVariants({ corner })} />
           ))}
       </div>
     </>

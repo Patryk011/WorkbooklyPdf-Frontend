@@ -1,8 +1,6 @@
-import { toDataAttributes } from '@/utils/toDataAttributes/toDataAttributes'
-
 import { Icon } from '@/atoms/Icon/Icon'
 
-import { maxAnswerLength } from './AnswerField.consts'
+import { answerFieldVariants, maxAnswerLength } from './AnswerField.consts'
 import { answerFieldMessages } from './AnswerField.messages'
 import type { IAnswerFieldProps } from './AnswerField.types'
 
@@ -23,7 +21,7 @@ export const AnswerField = ({
   const Control = isMultiline ? 'textarea' : 'input'
 
   return (
-    <div {...toDataAttributes({ multiline: isMultiline, result, tone })} className={styles.answerField}>
+    <div className={answerFieldVariants({ isMultiline, result, tone })}>
       <Control
         aria-label={result ? `${label}, ${resolvedMessages[result]}` : label}
         autoCapitalize="none"

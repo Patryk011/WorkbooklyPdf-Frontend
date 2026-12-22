@@ -1,10 +1,10 @@
 import { toBoxStyle } from '@/utils/toBoxStyle/toBoxStyle'
-import { toDataAttributes } from '@/utils/toDataAttributes/toDataAttributes'
 
 import { Typography } from '@/atoms/Typography/Typography'
 
 import { answerFieldMessages } from '@/molecules/AnswerField/AnswerField.messages'
 
+import { optionVariants } from './ChoiceField.consts'
 import type { IChoiceFieldProps } from './ChoiceField.types'
 import { toOptionBox } from './ChoiceField.utils'
 
@@ -34,14 +34,13 @@ export const ChoiceField = ({
         return (
           <label
             key={option.value}
-            {...toDataAttributes({
-              chosen: isChosen,
-              readonly: isReadOnly,
-              result: isChosen ? result : undefined,
-              tint: !option.text,
-            })}
-            className={styles.option}
             style={toBoxStyle(toOptionBox(box, options, index))}
+            className={optionVariants({
+              isChosen,
+              isReadOnly,
+              isTinted: !option.text,
+              result: isChosen ? result : undefined,
+            })}
           >
             <input
               aria-label={[option.value, option.text].filter(Boolean).join(', ')}

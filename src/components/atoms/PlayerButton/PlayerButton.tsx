@@ -1,4 +1,5 @@
-import { joinClassNames } from '@/utils/joinClassNames/joinClassNames'
+import { cx } from 'class-variance-authority'
+
 import { toDataAttributes } from '@/utils/toDataAttributes/toDataAttributes'
 
 import { Typography } from '@/atoms/Typography/Typography'
@@ -13,7 +14,7 @@ export const PlayerButton = ({ children, className, isActive = false, label, ...
     {...props}
     {...toDataAttributes({ active: isActive })}
     aria-label={label}
-    className={joinClassNames(styles.playerButton, className)}
+    className={cx(styles.playerButton, className)}
     type="button"
   >
     <Typography color="inherit" variant="smallStrong">

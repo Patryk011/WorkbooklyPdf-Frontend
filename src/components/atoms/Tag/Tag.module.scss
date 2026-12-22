@@ -7,27 +7,27 @@
   border-radius: var(--radii-sm);
   white-space: nowrap;
 
-  &[data-tone='neutral'] {
+  &.neutral {
     background-color: var(--colors-background-desk);
     color: var(--colors-text-default);
   }
 
-  &[data-tone='good'] {
+  &.good {
     background-color: var(--colors-success-soft);
     color: var(--colors-success-default);
   }
 
-  &[data-tone='bad'] {
+  &.bad {
     background-color: var(--colors-error-soft);
     color: var(--colors-error-default);
   }
 
-  &[data-tone='warn'] {
+  &.warn {
     background-color: var(--colors-warning-soft);
     color: var(--colors-warning-default);
   }
 
-  &[data-tone='info'] {
+  &.info {
     background-color: var(--colors-accent-soft);
     color: var(--colors-accent-default);
   }

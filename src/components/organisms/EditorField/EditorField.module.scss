@@ -56,33 +56,33 @@
     content: '';
   }
 
-  &[data-corner='topLeft'],
-  &[data-corner='topRight'] {
+  &.topLeft,
+  &.topRight {
     top: -5px;
   }
 
-  &[data-corner='bottomLeft'],
-  &[data-corner='bottomRight'] {
+  &.bottomLeft,
+  &.bottomRight {
     bottom: -5px;
   }
 
-  &[data-corner='topLeft'],
-  &[data-corner='bottomLeft'] {
+  &.topLeft,
+  &.bottomLeft {
     left: -5px;
   }
 
-  &[data-corner='topRight'],
-  &[data-corner='bottomRight'] {
+  &.topRight,
+  &.bottomRight {
     right: -5px;
   }
 
-  &[data-corner='topLeft'],
-  &[data-corner='bottomRight'] {
+  &.topLeft,
+  &.bottomRight {
     cursor: nwse-resize;
   }
 
-  &[data-corner='topRight'],
-  &[data-corner='bottomLeft'] {
+  &.topRight,
+  &.bottomLeft {
     cursor: nesw-resize;
   }
 }

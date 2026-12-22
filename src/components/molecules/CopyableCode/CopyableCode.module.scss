@@ -3,7 +3,7 @@
   align-items: center;
   gap: var(--spacing-4);
 
-  &[data-framed] {
+  &.framed {
     align-items: flex-start;
     gap: var(--spacing-8);
     padding: 9px 3px 9px 11px;
@@ -16,7 +16,7 @@
 .code {
   overflow-wrap: anywhere;
 
-  [data-framed] > & {
+  .framed > & {
     flex: 1;
   }
 }

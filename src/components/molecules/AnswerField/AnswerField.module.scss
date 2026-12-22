@@ -10,29 +10,29 @@
   height: 100%;
   container-type: size;
 
-  &[data-multiline] {
+  &.multiline {
     --answer-border: inset 0 0 0 1px var(--colors-accent-border);
   }
 
-  &[data-result='correct'] {
+  &.correct {
     --answer-color: var(--colors-success-default);
     --answer-background: var(--colors-success-soft);
     --answer-border: inset 0 -2px 0 var(--colors-success-default);
   }
 
-  &[data-result='wrong'] {
+  &.wrong {
     --answer-color: var(--colors-error-default);
     --answer-background: var(--colors-error-soft);
     --answer-border: inset 0 -2px 0 var(--colors-error-default);
   }
 
-  &[data-tone='review'] {
+  &.review {
     --answer-color: var(--colors-warning-default);
     --answer-background: var(--colors-warning-soft);
     --answer-border: inset 0 0 0 1px var(--colors-warning-default);
   }
 
-  &[data-tone='selected'] {
+  &.selected {
     --answer-background: var(--colors-background-surface);
     --answer-border: inset 0 0 0 2px var(--colors-accent-default);
   }
@@ -64,11 +64,11 @@
     }
   }
 
-  .answerField[data-result] & {
+  .answerField:is(.correct, .wrong) & {
     padding-right: var(--spacing-24);
   }
 
-  .answerField[data-multiline] & {
+  .answerField.multiline & {
     padding: var(--spacing-14);
     border-radius: var(--radii-sm);
     font-size: var(--typography-pdf-text-font-size);

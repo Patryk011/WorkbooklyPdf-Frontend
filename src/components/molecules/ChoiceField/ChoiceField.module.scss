@@ -24,27 +24,27 @@
     background-color: color-mix(in srgb, var(--colors-accent-default) 8%, transparent);
   }
 
-  &[data-readonly] {
+  &.readOnly {
     background-color: transparent;
     cursor: default;
   }
 
-  &[data-result='correct'] {
+  &.correct {
     --option-color: var(--colors-success-default);
     --option-background: var(--colors-success-soft);
   }
 
-  &[data-result='wrong'] {
+  &.wrong {
     --option-color: var(--colors-error-default);
     --option-background: var(--colors-error-soft);
   }
 
-  &[data-chosen] {
+  &.chosen {
     background-color: var(--option-background);
   }
 
   // The option's printed text stays readable under the tint.
-  &[data-chosen][data-tint] {
+  &.chosen.tinted {
     box-shadow: inset 0 0 0 2px var(--option-color);
     mix-blend-mode: multiply;
   }

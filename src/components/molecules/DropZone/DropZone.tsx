@@ -1,6 +1,7 @@
 import { useState } from 'react'
 
-import { joinClassNames } from '@/utils/joinClassNames/joinClassNames'
+import { cx } from 'class-variance-authority'
+
 import { toDataAttributes } from '@/utils/toDataAttributes/toDataAttributes'
 
 import { Icon } from '@/atoms/Icon/Icon'
@@ -16,7 +17,7 @@ export const DropZone = ({ className, hint, label, onFiles, ...props }: IDropZon
   return (
     <label
       {...toDataAttributes({ 'dragged-over': isDraggedOver })}
-      className={joinClassNames(styles.dropZone, className)}
+      className={cx(styles.dropZone, className)}
       htmlFor={props.id}
       onDragLeave={() => setIsDraggedOver(false)}
       onDragOver={(event) => {

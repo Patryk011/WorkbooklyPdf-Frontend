@@ -4,12 +4,12 @@
   padding: var(--spacing-12);
   border-radius: var(--radii-md);
 
-  &[data-tone='error'] {
+  &.error {
     background-color: var(--colors-error-soft);
     color: var(--colors-error-default);
   }
 
-  &[data-tone='warning'] {
+  &.warning {
     background-color: var(--colors-warning-soft);
     color: var(--colors-warning-default);
   }
