@@ -2,12 +2,13 @@ import { execFileSync } from 'node:child_process'
 import { mkdirSync, readFileSync, writeFileSync } from 'node:fs'
 import { fileURLToPath } from 'node:url'
 
-// Builds demo/everyday-english from content.mjs: node scripts/demo-book/build.mjs (needs ffmpeg with flite)
+// Builds demo/<name> from <name>.mjs: node scripts/demo-book/build.mjs <name> (needs ffmpeg with flite)
 import { chromium } from '@playwright/test'
 
-import { book, units } from './content.mjs'
+const name = process.argv[2] ?? 'everyday-english'
+const { book, units } = await import(`./${name}.mjs`)
 
-const out = fileURLToPath(new URL('../../demo/everyday-english/', import.meta.url))
+const out = fileURLToPath(new URL(`../../demo/${name}/`, import.meta.url))
 const asset = (path) => readFileSync(fileURLToPath(new URL(`../../src/assets/${path}`, import.meta.url)))
 const page = { width: 760, height: 1075 }
 const firstPage = 4
@@ -142,11 +143,11 @@ const ffmpeg = (...args) => execFileSync('ffmpeg', ['-hide_banner', '-loglevel',
 const speechSource = (text) => `flite=voice=slt:text='${text.replaceAll(',', '\\,')}'`
 const recordAudio = (file, { speech }) =>
   ffmpeg('-f', 'lavfi', '-i', speechSource(speech), '-ac', '1', '-b:a', '48k', `${out}${file}`)
-const recordVideo = async (browser, file, { speech }) => {
+const recordVideo = async (browser, file, { speech, title }) => {
   const poster = `${out}poster.png`
   const sheet = await browser.newPage({ viewport: { width: 640, height: 360 } })
   await sheet.setContent(
-    `<style>${css}body{display:flex;align-items:center;justify-content:center;height:360px;background:#16202e;color:#fff;font:700 40px Book}</style>Maja's story`,
+    `<style>${css}body{display:flex;align-items:center;justify-content:center;height:360px;background:#16202e;color:#fff;font:700 40px Book}</style>${title}`,
   )
   await sheet.screenshot({ path: poster })
   await sheet.close()

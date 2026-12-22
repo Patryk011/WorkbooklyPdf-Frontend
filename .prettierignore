@@ -1,4 +1,5 @@
 dist
+dist-demo
 pnpm-lock.yaml
 src/api/generated
 src/router/routeTree.gen.ts
