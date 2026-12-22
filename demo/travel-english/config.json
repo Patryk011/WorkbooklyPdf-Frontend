@@ -1,0 +1,348 @@
+{
+  "schemaVersion": 1,
+  "book": {
+    "title": "Travel English",
+    "edition": "1st edition"
+  },
+  "media": [
+    {
+      "id": "audio-1-03",
+      "type": "audio",
+      "label": "1.03",
+      "file": "audio-1-03.mp3"
+    },
+    {
+      "id": "video-1-1",
+      "type": "video",
+      "label": "1.1",
+      "file": "video-1-1.mp4"
+    }
+  ],
+  "units": [
+    {
+      "number": 1,
+      "title": "On the road",
+      "file": "unit-01.pdf",
+      "pageFrom": 4,
+      "pageTo": 5,
+      "exercises": [
+        {
+          "id": "u1-p4-ex1",
+          "page": 1,
+          "label": "1",
+          "instruction": "Complete the sentences with the past simple of the verbs.",
+          "explanation": "Past simple opisuje zakończone wydarzenia. W przeczeniach: didn’t i podstawowa forma czasownika.",
+          "y": 0.1153,
+          "fields": [
+            {
+              "id": "u1-p4-ex1-q1",
+              "type": "text",
+              "box": {
+                "x": 0.1724,
+                "y": 0.1535,
+                "w": 0.1447,
+                "h": 0.0242
+              },
+              "answers": ["flew"],
+              "explanation": "„Fly” jest nieregularne: fly, flew, flown."
+            },
+            {
+              "id": "u1-p4-ex1-q2",
+              "type": "text",
+              "box": {
+                "x": 0.225,
+                "y": 0.187,
+                "w": 0.1447,
+                "h": 0.0242
+              },
+              "answers": ["left"],
+              "explanation": "„Leave” jest nieregularne: leave, left, left."
+            },
+            {
+              "id": "u1-p4-ex1-q3",
+              "type": "text",
+              "box": {
+                "x": 0.15,
+                "y": 0.2205,
+                "w": 0.1974,
+                "h": 0.0242
+              },
+              "answers": ["didn't take", "did not take"],
+              "explanation": "Po „didn’t” jest „take”, a nie „took”."
+            },
+            {
+              "id": "u1-p4-ex1-q4",
+              "type": "text",
+              "box": {
+                "x": 0.1882,
+                "y": 0.254,
+                "w": 0.1447,
+                "h": 0.0242
+              },
+              "answers": ["stayed"],
+              "explanation": "„Stay” jest regularne: stayed."
+            }
+          ]
+        },
+        {
+          "id": "u1-p4-ex2",
+          "page": 1,
+          "label": "2",
+          "instruction": "Choose the correct option.",
+          "y": 0.2977,
+          "fields": [
+            {
+              "id": "u1-p4-ex2-q1",
+              "type": "choice",
+              "box": {
+                "x": 0.1316,
+                "y": 0.3647,
+                "w": 0.771,
+                "h": 0.0279
+              },
+              "options": [
+                {
+                  "value": "a",
+                  "text": "luggage",
+                  "box": {
+                    "x": 0.1316,
+                    "y": 0.3647,
+                    "w": 0.25,
+                    "h": 0.0279
+                  }
+                },
+                {
+                  "value": "b",
+                  "text": "boarding pass",
+                  "box": {
+                    "x": 0.3921,
+                    "y": 0.3647,
+                    "w": 0.25,
+                    "h": 0.0279
+                  }
+                },
+                {
+                  "value": "c",
+                  "text": "runway",
+                  "box": {
+                    "x": 0.6526,
+                    "y": 0.3647,
+                    "w": 0.25,
+                    "h": 0.0279
+                  }
+                }
+              ],
+              "answers": ["b"],
+              "explanation": "Boarding pass to karta pokładowa."
+            },
+            {
+              "id": "u1-p4-ex2-q2",
+              "type": "choice",
+              "box": {
+                "x": 0.1316,
+                "y": 0.4316,
+                "w": 0.771,
+                "h": 0.0279
+              },
+              "options": [
+                {
+                  "value": "a",
+                  "text": "took",
+                  "box": {
+                    "x": 0.1316,
+                    "y": 0.4316,
+                    "w": 0.25,
+                    "h": 0.0279
+                  }
+                },
+                {
+                  "value": "b",
+                  "text": "got",
+                  "box": {
+                    "x": 0.3921,
+                    "y": 0.4316,
+                    "w": 0.25,
+                    "h": 0.0279
+                  }
+                },
+                {
+                  "value": "c",
+                  "text": "put",
+                  "box": {
+                    "x": 0.6526,
+                    "y": 0.4316,
+                    "w": 0.25,
+                    "h": 0.0279
+                  }
+                }
+              ],
+              "answers": ["a"],
+              "explanation": "„Take off” to startować."
+            },
+            {
+              "id": "u1-p4-ex2-q3",
+              "type": "choice",
+              "box": {
+                "x": 0.1316,
+                "y": 0.4986,
+                "w": 0.771,
+                "h": 0.0279
+              },
+              "options": [
+                {
+                  "value": "a",
+                  "text": "to",
+                  "box": {
+                    "x": 0.1316,
+                    "y": 0.4986,
+                    "w": 0.25,
+                    "h": 0.0279
+                  }
+                },
+                {
+                  "value": "b",
+                  "text": "in",
+                  "box": {
+                    "x": 0.3921,
+                    "y": 0.4986,
+                    "w": 0.25,
+                    "h": 0.0279
+                  }
+                },
+                {
+                  "value": "c",
+                  "text": "at",
+                  "box": {
+                    "x": 0.6526,
+                    "y": 0.4986,
+                    "w": 0.25,
+                    "h": 0.0279
+                  }
+                }
+              ],
+              "answers": ["c"],
+              "explanation": "„Arrive at” z budynkiem, „arrive in” z miastem lub krajem."
+            }
+          ]
+        },
+        {
+          "id": "u1-p5-ex3",
+          "page": 2,
+          "label": "3",
+          "instruction": "Listen. Are the sentences true (T) or false (F)?",
+          "mediaIds": ["audio-1-03"],
+          "y": 0.1153,
+          "fields": [
+            {
+              "id": "u1-p5-ex3-q1",
+              "type": "match",
+              "box": {
+                "x": 0.8789,
+                "y": 0.1535,
+                "w": 0.0632,
+                "h": 0.0242
+              },
+              "answers": ["T"]
+            },
+            {
+              "id": "u1-p5-ex3-q2",
+              "type": "match",
+              "box": {
+                "x": 0.8789,
+                "y": 0.187,
+                "w": 0.0632,
+                "h": 0.0242
+              },
+              "answers": ["F"]
+            },
+            {
+              "id": "u1-p5-ex3-q3",
+              "type": "match",
+              "box": {
+                "x": 0.8789,
+                "y": 0.2205,
+                "w": 0.0632,
+                "h": 0.0242
+              },
+              "answers": ["T"]
+            },
+            {
+              "id": "u1-p5-ex3-q4",
+              "type": "match",
+              "box": {
+                "x": 0.8789,
+                "y": 0.254,
+                "w": 0.0632,
+                "h": 0.0242
+              },
+              "answers": ["F"]
+            }
+          ]
+        },
+        {
+          "id": "u1-p5-ex4",
+          "page": 2,
+          "label": "4",
+          "instruction": "Watch the video. Write one word in each gap.",
+          "mediaIds": ["video-1-1"],
+          "y": 0.3423,
+          "fields": [
+            {
+              "id": "u1-p5-ex4-q1",
+              "type": "text",
+              "box": {
+                "x": 0.3697,
+                "y": 0.3805,
+                "w": 0.1579,
+                "h": 0.0242
+              },
+              "answers": ["brother"]
+            },
+            {
+              "id": "u1-p5-ex4-q2",
+              "type": "text",
+              "box": {
+                "x": 0.2197,
+                "y": 0.414,
+                "w": 0.1579,
+                "h": 0.0242
+              },
+              "answers": ["fish"]
+            },
+            {
+              "id": "u1-p5-ex4-q3",
+              "type": "text",
+              "box": {
+                "x": 0.3697,
+                "y": 0.4474,
+                "w": 0.1579,
+                "h": 0.0242
+              },
+              "answers": ["museum"]
+            }
+          ]
+        },
+        {
+          "id": "u1-p5-ex5",
+          "page": 2,
+          "label": "5",
+          "instruction": "Write a postcard (30–50 words) from your last trip.",
+          "explanation": "Napisz, gdzie jesteś, co już widziałeś i jaka jest pogoda. Zacznij od „Dear …” i podpisz się na końcu.",
+          "y": 0.4912,
+          "fields": [
+            {
+              "id": "u1-p5-ex5-q1",
+              "type": "open",
+              "box": {
+                "x": 0.1026,
+                "y": 0.5284,
+                "w": 0.8395,
+                "h": 0.2326
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
