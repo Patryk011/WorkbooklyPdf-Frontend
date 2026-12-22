@@ -1,0 +1,22 @@
+.copyableCode {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-4);
+
+  &.framed {
+    align-items: flex-start;
+    gap: var(--spacing-8);
+    padding: 9px 3px 9px 11px;
+    border: 1px solid var(--colors-border-default);
+    border-radius: var(--radii-md);
+    background-color: var(--colors-background-surface);
+  }
+}
+
+.code {
+  overflow-wrap: anywhere;
+
+  .framed > & {
+    flex: 1;
+  }
+}

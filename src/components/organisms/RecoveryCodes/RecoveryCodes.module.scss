@@ -1,0 +1,27 @@
+.heading {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-8);
+}
+
+.codes {
+  display: grid;
+  grid-template-rows: repeat(5, auto);
+  grid-auto-flow: column;
+  justify-content: start;
+  gap: var(--spacing-12) var(--spacing-64);
+  padding: 23px;
+  border: 1px solid var(--colors-border-default);
+  border-radius: var(--radii-lg);
+  background-color: var(--colors-background-surface);
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--spacing-12);
+}
+
+.done {
+  align-self: flex-start;
+}

@@ -1,1 +1,2 @@
-export const dropdownGap = 8
+export const dropdownGap = 20
+export const viewportMargin = 8

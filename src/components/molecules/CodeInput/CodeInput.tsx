@@ -27,6 +27,8 @@ export const CodeInput = ({ error, id, isLabelVisible = false, label, onChange, 
           className={styles.input}
           id={id}
           inputMode="numeric"
+          minLength={codeLength}
+          required
           value={value}
           onChange={(event) => onChange(event.target.value.replace(/\D/g, '').slice(0, codeLength))}
         />

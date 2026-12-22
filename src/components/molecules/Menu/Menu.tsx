@@ -2,14 +2,14 @@ import type { KeyboardEvent } from 'react'
 import { useEffect } from 'react'
 import { createPortal } from 'react-dom'
 
-import { joinClassNames } from '@/utils/joinClassNames/joinClassNames'
-import { toDataAttributes } from '@/utils/toDataAttributes/toDataAttributes'
+import { cx } from 'class-variance-authority'
 
 import { useDropdown } from '@/hooks/useDropdown/useDropdown'
 
 import { Icon } from '@/atoms/Icon/Icon'
 import { Typography } from '@/atoms/Typography/Typography'
 
+import { menuItemVariants } from './Menu.consts'
 import type { IMenuProps } from './Menu.types'
 import { nextMenuIndex } from './Menu.utils'
 
@@ -58,7 +58,7 @@ export const Menu = ({ className, id, items, label, renderTrigger }: IMenuProps)
           <div
             ref={panel}
             aria-label={label}
-            className={joinClassNames(styles.menu, className)}
+            className={cx(styles.menu, className)}
             id={id}
             role="menu"
             style={position ?? undefined}
@@ -67,8 +67,7 @@ export const Menu = ({ className, id, items, label, renderTrigger }: IMenuProps)
             {items.map((item) => (
               <button
                 key={item.label}
-                className={styles.item}
-                {...toDataAttributes({ danger: item.isDanger })}
+                className={menuItemVariants({ isDanger: item.isDanger })}
                 role="menuitem"
                 tabIndex={-1}
                 type="button"

@@ -1,0 +1,36 @@
+@use '@/theme/mixins' as *;
+
+.page {
+  white-space: nowrap;
+
+  @media (width < 768px) {
+    @include visually-hidden;
+  }
+}
+
+.title {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+
+  @media (width < 768px) {
+    @include visually-hidden;
+  }
+}
+
+.line {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.zoom {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-8);
+  margin-left: var(--spacing-24);
+
+  @media (width < 768px) {
+    display: none;
+  }
+}

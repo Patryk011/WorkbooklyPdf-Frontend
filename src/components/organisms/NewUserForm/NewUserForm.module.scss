@@ -1,0 +1,11 @@
+.newUserForm {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-18);
+  width: 100%;
+  max-width: 360px;
+  padding: 23px;
+  border: 1px solid var(--colors-border-default);
+  border-radius: var(--radii-lg);
+  background-color: var(--colors-background-surface);
+}

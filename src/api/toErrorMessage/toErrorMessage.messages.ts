@@ -1,4 +1,4 @@
-import type { ProblemCode } from '@/api/generated/model'
+import type { ProblemCode } from '@/api/generated/types.gen'
 
 export const problemMessages: Record<ProblemCode, string> = {
   ACCOUNT_LOCKED: 'Konto jest zablokowane po zbyt wielu próbach. Spróbuj później.',

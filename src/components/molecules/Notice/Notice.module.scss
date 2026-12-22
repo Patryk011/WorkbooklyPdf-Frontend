@@ -1,0 +1,20 @@
+.notice {
+  display: flex;
+  gap: var(--spacing-10);
+  padding: var(--spacing-12);
+  border-radius: var(--radii-md);
+
+  &.error {
+    background-color: var(--colors-error-soft);
+    color: var(--colors-error-default);
+  }
+
+  &.warning {
+    background-color: var(--colors-warning-soft);
+    color: var(--colors-warning-default);
+  }
+}
+
+.icon {
+  margin: var(--spacing-2) 0;
+}

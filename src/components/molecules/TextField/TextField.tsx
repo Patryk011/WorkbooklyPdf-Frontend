@@ -1,4 +1,4 @@
-import { joinClassNames } from '@/utils/joinClassNames/joinClassNames'
+import { cx } from 'class-variance-authority'
 
 import { Typography } from '@/atoms/Typography/Typography'
 
@@ -10,7 +10,7 @@ export const TextField = ({ className, error, label, ...props }: ITextFieldProps
   const errorId = `${props.id}-error`
 
   return (
-    <div className={joinClassNames(styles.textField, className)}>
+    <div className={cx(styles.textField, className)}>
       <Typography as="label" htmlFor={props.id} variant="smallStrong">
         {label}
       </Typography>

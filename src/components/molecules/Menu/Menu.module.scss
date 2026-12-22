@@ -37,7 +37,7 @@
     outline-offset: -2px;
   }
 
-  &[data-danger] {
+  &.danger {
     color: var(--colors-error-default);
   }
 }

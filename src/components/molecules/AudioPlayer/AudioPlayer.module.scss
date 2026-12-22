@@ -1,0 +1,63 @@
+.audioPlayer {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-10);
+  padding: 11px;
+  border: 1px solid var(--colors-border-default);
+  border-radius: var(--radii-lg);
+  background-color: var(--colors-background-page);
+}
+
+.row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.title {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-8);
+}
+
+.icon {
+  color: var(--colors-accent-default);
+}
+
+.buttons {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-4);
+}
+
+.skip {
+  width: 40px;
+  height: 36px;
+}
+
+.play {
+  width: 40px;
+  height: 40px;
+  border-radius: var(--radii-full);
+  background-color: var(--colors-accent-default);
+  color: var(--colors-background-surface);
+}
+
+.rate {
+  min-width: 30px;
+  height: 32px;
+  padding: 0 7px;
+  border: 1px solid var(--colors-border-default);
+  background-color: var(--colors-background-surface);
+}
+
+.repeat {
+  width: 36px;
+  height: 36px;
+  color: var(--colors-text-muted);
+
+  &[data-active] {
+    background-color: var(--colors-accent-soft);
+    color: var(--colors-accent-default);
+  }
+}

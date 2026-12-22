@@ -1,0 +1,87 @@
+@use '@/theme/mixins' as *;
+
+.answerField {
+  --answer-color: var(--colors-accent-default);
+  --answer-background: var(--colors-accent-soft);
+  --answer-border: inset 0 -1px 0 var(--colors-accent-border);
+
+  position: relative;
+  width: 100%;
+  height: 100%;
+  container-type: size;
+
+  &.multiline {
+    --answer-border: inset 0 0 0 1px var(--colors-accent-border);
+  }
+
+  &.correct {
+    --answer-color: var(--colors-success-default);
+    --answer-background: var(--colors-success-soft);
+    --answer-border: inset 0 -2px 0 var(--colors-success-default);
+  }
+
+  &.wrong {
+    --answer-color: var(--colors-error-default);
+    --answer-background: var(--colors-error-soft);
+    --answer-border: inset 0 -2px 0 var(--colors-error-default);
+  }
+
+  &.review {
+    --answer-color: var(--colors-warning-default);
+    --answer-background: var(--colors-warning-soft);
+    --answer-border: inset 0 0 0 1px var(--colors-warning-default);
+  }
+
+  &.selected {
+    --answer-background: var(--colors-background-surface);
+    --answer-border: inset 0 0 0 2px var(--colors-accent-default);
+  }
+}
+
+.control {
+  @include transition(background-color, box-shadow);
+
+  display: block;
+  width: 100%;
+  height: 100%;
+  padding: 0 var(--spacing-8);
+  border: 0;
+  border-radius: var(--radii-xs);
+  outline: 0;
+  background-color: var(--answer-background);
+  box-shadow: var(--answer-border);
+  color: var(--answer-color);
+  font-family: var(--typography-pdf-text-bold-font-family);
+  // Fields drawn over small print shrink the text with the box.
+  font-size: min(var(--typography-pdf-text-bold-font-size), 62cqh);
+  font-weight: var(--typography-pdf-text-bold-font-weight);
+
+  &:focus {
+    box-shadow: inset 0 0 0 2px var(--answer-color);
+
+    &:not(:read-only) {
+      background-color: var(--colors-background-surface);
+    }
+  }
+
+  .answerField:is(.correct, .wrong) & {
+    padding-right: var(--spacing-24);
+  }
+
+  .answerField.multiline & {
+    padding: var(--spacing-14);
+    border-radius: var(--radii-sm);
+    font-size: var(--typography-pdf-text-font-size);
+    font-weight: var(--typography-pdf-text-font-weight);
+    line-height: var(--typography-pdf-text-line-height);
+    resize: none;
+  }
+}
+
+.icon {
+  position: absolute;
+  top: calc(50% - 7px);
+  right: var(--spacing-6);
+  color: var(--answer-color);
+  pointer-events: none;
+}

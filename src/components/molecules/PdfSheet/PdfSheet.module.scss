@@ -1,0 +1,18 @@
+.pdfSheet {
+  position: relative;
+  flex-shrink: 0;
+  background-color: var(--colors-background-surface);
+  box-shadow: var(--shadows-page);
+}
+
+.fields {
+  position: absolute;
+  top: 0;
+  left: 0;
+  // Lets clicks between the fields reach the page text.
+  pointer-events: none;
+
+  > * {
+    pointer-events: auto;
+  }
+}

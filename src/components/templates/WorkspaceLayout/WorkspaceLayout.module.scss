@@ -1,0 +1,37 @@
+.layout {
+  display: flex;
+  flex-direction: column;
+  height: 100dvh;
+}
+
+.workspace {
+  display: flex;
+  flex: 1;
+  min-height: 0;
+}
+
+.sidebar {
+  flex-shrink: 0;
+  width: 272px;
+  overflow-y: auto;
+  border-right: 1px solid var(--colors-border-default);
+  background-color: var(--colors-background-surface);
+
+  @media (width < 1280px) {
+    display: none;
+  }
+}
+
+.main {
+  flex: 1;
+  min-width: 0;
+  background-color: var(--colors-background-desk);
+}
+
+.inspector {
+  flex-shrink: 0;
+  width: 320px;
+  overflow-y: auto;
+  border-left: 1px solid var(--colors-border-default);
+  background-color: var(--colors-background-surface);
+}

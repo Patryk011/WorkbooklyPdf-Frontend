@@ -1,0 +1,22 @@
+.textAreaField {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-6);
+  width: 100%;
+}
+
+.input {
+  min-height: 88px;
+  padding: var(--spacing-8) var(--spacing-12);
+  border: 0;
+  border-radius: var(--radii-md);
+  outline: 0;
+  background-color: var(--colors-background-surface);
+  box-shadow: inset 0 0 0 1px var(--colors-border-default);
+  field-sizing: content;
+  resize: vertical;
+
+  &:focus {
+    box-shadow: inset 0 0 0 2px var(--colors-accent-default);
+  }
+}

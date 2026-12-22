@@ -1,0 +1,878 @@
+{
+  "openapi": "3.1.0",
+  "info": { "title": "Workbookly API", "version": "0.1.0" },
+  "servers": [{ "url": "/" }],
+  "paths": {
+    "/api/admin/users": {
+      "get": {
+        "operationId": "getUsers",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": { "schema": { "type": "array", "items": { "$ref": "#/components/schemas/User" } } }
+            },
+            "description": "OK"
+          },
+          "default": {
+            "content": { "application/problem+json": { "schema": { "$ref": "#/components/schemas/Problem" } } },
+            "description": "RFC 9457 problem"
+          }
+        },
+        "tags": ["admin"]
+      },
+      "post": {
+        "operationId": "createUser",
+        "requestBody": {
+          "content": { "application/json": { "schema": { "$ref": "#/components/schemas/CreateUserRequest" } } },
+          "required": true
+        },
+        "responses": {
+          "201": {
+            "content": { "application/json": { "schema": { "$ref": "#/components/schemas/User" } } },
+            "description": "Created"
+          },
+          "default": {
+            "content": { "application/problem+json": { "schema": { "$ref": "#/components/schemas/Problem" } } },
+            "description": "RFC 9457 problem"
+          }
+        },
+        "tags": ["admin"]
+      }
+    },
+    "/api/auth/demo": {
+      "post": {
+        "operationId": "loginDemo",
+        "responses": {
+          "204": { "description": "No Content" },
+          "default": {
+            "content": { "application/problem+json": { "schema": { "$ref": "#/components/schemas/Problem" } } },
+            "description": "RFC 9457 problem"
+          }
+        },
+        "tags": ["auth"]
+      }
+    },
+    "/api/auth/login": {
+      "post": {
+        "operationId": "login",
+        "requestBody": {
+          "content": { "application/json": { "schema": { "$ref": "#/components/schemas/LoginRequest" } } },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": { "application/json": { "schema": { "$ref": "#/components/schemas/LoginResponse" } } },
+            "description": "OK"
+          },
+          "default": {
+            "content": { "application/problem+json": { "schema": { "$ref": "#/components/schemas/Problem" } } },
+            "description": "RFC 9457 problem"
+          }
+        },
+        "tags": ["auth"]
+      }
+    },
+    "/api/auth/logout": {
+      "post": {
+        "operationId": "logout",
+        "responses": {
+          "204": { "description": "No Content" },
+          "default": {
+            "content": { "application/problem+json": { "schema": { "$ref": "#/components/schemas/Problem" } } },
+            "description": "RFC 9457 problem"
+          }
+        },
+        "tags": ["auth"]
+      }
+    },
+    "/api/auth/totp": {
+      "post": {
+        "operationId": "verifyTotp",
+        "requestBody": {
+          "content": { "application/json": { "schema": { "$ref": "#/components/schemas/VerifyTotpRequest" } } },
+          "required": true
+        },
+        "responses": {
+          "204": { "description": "No Content" },
+          "default": {
+            "content": { "application/problem+json": { "schema": { "$ref": "#/components/schemas/Problem" } } },
+            "description": "RFC 9457 problem"
+          }
+        },
+        "tags": ["auth"]
+      }
+    },
+    "/api/backups/latest": {
+      "get": {
+        "operationId": "getLatestBackup",
+        "responses": {
+          "200": {
+            "content": { "application/json": { "schema": { "$ref": "#/components/schemas/LatestBackup" } } },
+            "description": "OK"
+          },
+          "default": {
+            "content": { "application/problem+json": { "schema": { "$ref": "#/components/schemas/Problem" } } },
+            "description": "RFC 9457 problem"
+          }
+        },
+        "tags": ["books"]
+      }
+    },
+    "/api/books": {
+      "get": {
+        "operationId": "getBooks",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": { "type": "array", "items": { "$ref": "#/components/schemas/BookSummary" } }
+              }
+            },
+            "description": "OK"
+          },
+          "default": {
+            "content": { "application/problem+json": { "schema": { "$ref": "#/components/schemas/Problem" } } },
+            "description": "RFC 9457 problem"
+          }
+        },
+        "tags": ["books"]
+      },
+      "post": {
+        "operationId": "createBook",
+        "requestBody": {
+          "content": {
+            "multipart/form-data": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "config": { "type": "string", "format": "binary" },
+                  "files": { "type": "array", "items": { "type": "string", "format": "binary" } }
+                },
+                "required": ["config", "files"]
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "content": { "application/json": { "schema": { "$ref": "#/components/schemas/BookSummary" } } },
+            "description": "Created"
+          },
+          "default": {
+            "content": { "application/problem+json": { "schema": { "$ref": "#/components/schemas/Problem" } } },
+            "description": "RFC 9457 problem"
+          }
+        },
+        "tags": ["books"]
+      }
+    },
+    "/api/books/{bookId}": {
+      "delete": {
+        "operationId": "deleteBook",
+        "parameters": [
+          { "in": "path", "name": "bookId", "required": true, "schema": { "type": "string", "format": "uuid" } }
+        ],
+        "responses": {
+          "204": { "description": "No Content" },
+          "default": {
+            "content": { "application/problem+json": { "schema": { "$ref": "#/components/schemas/Problem" } } },
+            "description": "RFC 9457 problem"
+          }
+        },
+        "tags": ["books"]
+      }
+    },
+    "/api/books/{bookId}/answers": {
+      "get": {
+        "operationId": "getAnswers",
+        "parameters": [
+          { "in": "path", "name": "bookId", "required": true, "schema": { "type": "string", "format": "uuid" } },
+          {
+            "in": "query",
+            "name": "unit",
+            "required": true,
+            "schema": { "type": "integer", "format": "int32", "minimum": 1 }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": { "application/json": { "schema": { "$ref": "#/components/schemas/UnitAnswers" } } },
+            "description": "OK"
+          },
+          "default": {
+            "content": { "application/problem+json": { "schema": { "$ref": "#/components/schemas/Problem" } } },
+            "description": "RFC 9457 problem"
+          }
+        },
+        "tags": ["exercises"]
+      },
+      "put": {
+        "operationId": "saveAnswers",
+        "parameters": [
+          { "in": "path", "name": "bookId", "required": true, "schema": { "type": "string", "format": "uuid" } }
+        ],
+        "requestBody": {
+          "content": { "application/json": { "schema": { "$ref": "#/components/schemas/SaveAnswersRequest" } } },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": { "application/json": { "schema": { "$ref": "#/components/schemas/SaveAnswersResponse" } } },
+            "description": "OK"
+          },
+          "default": {
+            "content": { "application/problem+json": { "schema": { "$ref": "#/components/schemas/Problem" } } },
+            "description": "RFC 9457 problem"
+          }
+        },
+        "tags": ["exercises"]
+      }
+    },
+    "/api/books/{bookId}/config": {
+      "get": {
+        "operationId": "getBookConfig",
+        "parameters": [
+          { "in": "path", "name": "bookId", "required": true, "schema": { "type": "string", "format": "uuid" } }
+        ],
+        "responses": {
+          "200": {
+            "content": { "application/json": { "schema": { "$ref": "#/components/schemas/BookConfigResponse" } } },
+            "description": "OK"
+          },
+          "default": {
+            "content": { "application/problem+json": { "schema": { "$ref": "#/components/schemas/Problem" } } },
+            "description": "RFC 9457 problem"
+          }
+        },
+        "tags": ["books"]
+      },
+      "put": {
+        "operationId": "saveBookConfig",
+        "parameters": [
+          { "in": "path", "name": "bookId", "required": true, "schema": { "type": "string", "format": "uuid" } }
+        ],
+        "requestBody": {
+          "content": { "application/json": { "schema": { "$ref": "#/components/schemas/SaveBookConfigRequest" } } },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": { "application/json": { "schema": { "$ref": "#/components/schemas/ConfigVersion" } } },
+            "description": "OK"
+          },
+          "default": {
+            "content": { "application/problem+json": { "schema": { "$ref": "#/components/schemas/Problem" } } },
+            "description": "RFC 9457 problem"
+          }
+        },
+        "tags": ["books"]
+      }
+    },
+    "/api/books/{bookId}/config/full": {
+      "get": {
+        "operationId": "getFullBookConfig",
+        "parameters": [
+          { "in": "path", "name": "bookId", "required": true, "schema": { "type": "string", "format": "uuid" } },
+          { "in": "query", "name": "version", "required": false, "schema": { "type": "integer", "format": "int32" } }
+        ],
+        "responses": {
+          "200": {
+            "content": { "application/json": { "schema": { "$ref": "#/components/schemas/BookConfigResponse" } } },
+            "description": "OK"
+          },
+          "default": {
+            "content": { "application/problem+json": { "schema": { "$ref": "#/components/schemas/Problem" } } },
+            "description": "RFC 9457 problem"
+          }
+        },
+        "tags": ["books"]
+      }
+    },
+    "/api/books/{bookId}/config/versions": {
+      "get": {
+        "operationId": "getConfigVersions",
+        "parameters": [
+          { "in": "path", "name": "bookId", "required": true, "schema": { "type": "string", "format": "uuid" } }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": { "type": "array", "items": { "$ref": "#/components/schemas/ConfigVersion" } }
+              }
+            },
+            "description": "OK"
+          },
+          "default": {
+            "content": { "application/problem+json": { "schema": { "$ref": "#/components/schemas/Problem" } } },
+            "description": "RFC 9457 problem"
+          }
+        },
+        "tags": ["books"]
+      }
+    },
+    "/api/books/{bookId}/exercises/{exerciseId}/check": {
+      "post": {
+        "operationId": "checkExercise",
+        "parameters": [
+          { "in": "path", "name": "bookId", "required": true, "schema": { "type": "string", "format": "uuid" } },
+          { "in": "path", "name": "exerciseId", "required": true, "schema": { "type": "string" } }
+        ],
+        "responses": {
+          "200": {
+            "content": { "application/json": { "schema": { "$ref": "#/components/schemas/ExerciseCheck" } } },
+            "description": "OK"
+          },
+          "default": {
+            "content": { "application/problem+json": { "schema": { "$ref": "#/components/schemas/Problem" } } },
+            "description": "RFC 9457 problem"
+          }
+        },
+        "tags": ["exercises"]
+      }
+    },
+    "/api/books/{bookId}/exercises/{exerciseId}/explanations": {
+      "get": {
+        "operationId": "getExplanations",
+        "parameters": [
+          { "in": "path", "name": "bookId", "required": true, "schema": { "type": "string", "format": "uuid" } },
+          { "in": "path", "name": "exerciseId", "required": true, "schema": { "type": "string" } }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": { "type": "array", "items": { "$ref": "#/components/schemas/FieldExplanation" } }
+              }
+            },
+            "description": "OK"
+          },
+          "default": {
+            "content": { "application/problem+json": { "schema": { "$ref": "#/components/schemas/Problem" } } },
+            "description": "RFC 9457 problem"
+          }
+        },
+        "tags": ["exercises"]
+      }
+    },
+    "/api/books/{bookId}/export": {
+      "get": {
+        "operationId": "exportAnswers",
+        "parameters": [
+          { "in": "path", "name": "bookId", "required": true, "schema": { "type": "string", "format": "uuid" } }
+        ],
+        "responses": {
+          "200": {
+            "content": { "application/json": { "schema": { "$ref": "#/components/schemas/AnswersBackup" } } },
+            "description": "OK"
+          },
+          "default": {
+            "content": { "application/problem+json": { "schema": { "$ref": "#/components/schemas/Problem" } } },
+            "description": "RFC 9457 problem"
+          }
+        },
+        "tags": ["books"]
+      }
+    },
+    "/api/books/{bookId}/import": {
+      "post": {
+        "operationId": "importAnswers",
+        "parameters": [
+          { "in": "path", "name": "bookId", "required": true, "schema": { "type": "string", "format": "uuid" } }
+        ],
+        "requestBody": {
+          "content": { "application/json": { "schema": { "$ref": "#/components/schemas/AnswersBackup" } } },
+          "required": true
+        },
+        "responses": {
+          "204": { "description": "No Content" },
+          "default": {
+            "content": { "application/problem+json": { "schema": { "$ref": "#/components/schemas/Problem" } } },
+            "description": "RFC 9457 problem"
+          }
+        },
+        "tags": ["books"]
+      }
+    },
+    "/api/books/{bookId}/position": {
+      "put": {
+        "operationId": "saveBookPosition",
+        "parameters": [
+          { "in": "path", "name": "bookId", "required": true, "schema": { "type": "string", "format": "uuid" } }
+        ],
+        "requestBody": {
+          "content": { "application/json": { "schema": { "$ref": "#/components/schemas/BookPosition" } } },
+          "required": true
+        },
+        "responses": {
+          "204": { "description": "No Content" },
+          "default": {
+            "content": { "application/problem+json": { "schema": { "$ref": "#/components/schemas/Problem" } } },
+            "description": "RFC 9457 problem"
+          }
+        },
+        "tags": ["books"]
+      }
+    },
+    "/api/books/{bookId}/progress": {
+      "get": {
+        "operationId": "getBookProgress",
+        "parameters": [
+          { "in": "path", "name": "bookId", "required": true, "schema": { "type": "string", "format": "uuid" } }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": { "type": "array", "items": { "$ref": "#/components/schemas/UnitProgress" } }
+              }
+            },
+            "description": "OK"
+          },
+          "default": {
+            "content": { "application/problem+json": { "schema": { "$ref": "#/components/schemas/Problem" } } },
+            "description": "RFC 9457 problem"
+          }
+        },
+        "tags": ["books"]
+      }
+    },
+    "/api/me": {
+      "get": {
+        "operationId": "getMe",
+        "responses": {
+          "200": {
+            "content": { "application/json": { "schema": { "$ref": "#/components/schemas/Me" } } },
+            "description": "OK"
+          },
+          "default": {
+            "content": { "application/problem+json": { "schema": { "$ref": "#/components/schemas/Problem" } } },
+            "description": "RFC 9457 problem"
+          }
+        },
+        "tags": ["me"]
+      }
+    },
+    "/api/me/totp/confirm": {
+      "post": {
+        "operationId": "confirmTotp",
+        "requestBody": {
+          "content": { "application/json": { "schema": { "$ref": "#/components/schemas/ConfirmTotpRequest" } } },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": { "application/json": { "schema": { "$ref": "#/components/schemas/RecoveryCodes" } } },
+            "description": "OK"
+          },
+          "default": {
+            "content": { "application/problem+json": { "schema": { "$ref": "#/components/schemas/Problem" } } },
+            "description": "RFC 9457 problem"
+          }
+        },
+        "tags": ["me"]
+      }
+    },
+    "/api/me/totp/setup": {
+      "post": {
+        "operationId": "setupTotp",
+        "responses": {
+          "200": {
+            "content": { "application/json": { "schema": { "$ref": "#/components/schemas/TotpSetup" } } },
+            "description": "OK"
+          },
+          "default": {
+            "content": { "application/problem+json": { "schema": { "$ref": "#/components/schemas/Problem" } } },
+            "description": "RFC 9457 problem"
+          }
+        },
+        "tags": ["me"]
+      }
+    },
+    "/api/media/{mediaId}": {
+      "get": {
+        "operationId": "getMedia",
+        "parameters": [
+          { "in": "path", "name": "mediaId", "required": true, "schema": { "type": "string", "format": "uuid" } }
+        ],
+        "responses": {
+          "200": {
+            "content": { "application/json": { "schema": { "$ref": "#/components/schemas/SignedUrl" } } },
+            "description": "OK"
+          },
+          "default": {
+            "content": { "application/problem+json": { "schema": { "$ref": "#/components/schemas/Problem" } } },
+            "description": "RFC 9457 problem"
+          }
+        },
+        "tags": ["books"]
+      }
+    },
+    "/api/units/{unitId}/pdf": {
+      "get": {
+        "operationId": "getUnitPdf",
+        "parameters": [
+          { "in": "path", "name": "unitId", "required": true, "schema": { "type": "string", "format": "uuid" } }
+        ],
+        "responses": {
+          "200": {
+            "content": { "application/json": { "schema": { "$ref": "#/components/schemas/SignedUrl" } } },
+            "description": "OK"
+          },
+          "default": {
+            "content": { "application/problem+json": { "schema": { "$ref": "#/components/schemas/Problem" } } },
+            "description": "RFC 9457 problem"
+          }
+        },
+        "tags": ["books"]
+      }
+    }
+  },
+  "components": {
+    "schemas": {
+      "Answer": {
+        "type": "object",
+        "properties": {
+          "fieldId": { "type": "string", "minLength": 1 },
+          "isCorrect": { "type": ["boolean", "null"] },
+          "value": { "type": "string", "maxLength": 10000, "minLength": 0 }
+        },
+        "required": ["fieldId", "isCorrect", "value"]
+      },
+      "AnswerInput": {
+        "type": "object",
+        "properties": {
+          "fieldId": { "type": "string", "minLength": 1 },
+          "value": { "type": "string", "maxLength": 10000, "minLength": 0 }
+        },
+        "required": ["fieldId", "value"]
+      },
+      "AnswersBackup": {
+        "type": "object",
+        "properties": {
+          "answers": { "type": "array", "items": { "$ref": "#/components/schemas/Answer" } },
+          "bookTitle": { "type": "string" },
+          "checks": { "type": "array", "items": { "$ref": "#/components/schemas/CheckScore" } },
+          "exportedAt": { "type": "string", "format": "date-time" },
+          "schemaVersion": { "type": "integer", "format": "int32" }
+        },
+        "required": ["answers", "bookTitle", "checks", "exportedAt", "schemaVersion"]
+      },
+      "BookConfig": {
+        "type": "object",
+        "properties": {
+          "book": { "$ref": "#/components/schemas/BookMeta" },
+          "media": { "type": "array", "items": { "$ref": "#/components/schemas/ConfigMedia" } },
+          "schemaVersion": { "type": "integer", "format": "int32", "maximum": 1, "minimum": 1 },
+          "units": { "type": "array", "items": { "$ref": "#/components/schemas/ConfigUnit" }, "minItems": 1 }
+        },
+        "required": ["book", "media", "schemaVersion", "units"]
+      },
+      "BookConfigResponse": {
+        "type": "object",
+        "properties": {
+          "config": { "$ref": "#/components/schemas/BookConfig" },
+          "mediaFiles": { "type": "array", "items": { "$ref": "#/components/schemas/MediaFileRef" } },
+          "unitFiles": { "type": "array", "items": { "$ref": "#/components/schemas/UnitFileRef" } },
+          "version": { "type": "integer", "format": "int32" }
+        },
+        "required": ["config", "mediaFiles", "unitFiles", "version"]
+      },
+      "BookMeta": {
+        "type": "object",
+        "properties": {
+          "demo": { "type": "boolean" },
+          "edition": { "type": "string" },
+          "title": { "type": "string", "minLength": 1 }
+        },
+        "required": ["title"]
+      },
+      "BookPosition": {
+        "type": "object",
+        "properties": {
+          "page": { "type": "integer", "format": "int32", "minimum": 1 },
+          "unitNumber": { "type": "integer", "format": "int32", "minimum": 1 }
+        },
+        "required": ["page", "unitNumber"]
+      },
+      "BookSummary": {
+        "type": "object",
+        "properties": {
+          "demo": { "type": "boolean" },
+          "edition": { "type": ["string", "null"] },
+          "exerciseCount": { "type": "integer", "format": "int32" },
+          "id": { "type": "string", "format": "uuid" },
+          "lastPosition": { "oneOf": [{ "$ref": "#/components/schemas/BookPosition" }, { "type": "null" }] },
+          "title": { "type": "string" },
+          "units": { "type": "array", "items": { "$ref": "#/components/schemas/UnitProgress" } }
+        },
+        "required": ["demo", "edition", "exerciseCount", "id", "lastPosition", "title", "units"]
+      },
+      "Box": {
+        "type": "object",
+        "properties": {
+          "h": { "type": "number", "format": "double", "maximum": 1.0, "minimum": 0.0 },
+          "w": { "type": "number", "format": "double", "maximum": 1.0, "minimum": 0.0 },
+          "x": { "type": "number", "format": "double", "maximum": 1.0, "minimum": 0.0 },
+          "y": { "type": "number", "format": "double", "maximum": 1.0, "minimum": 0.0 }
+        },
+        "required": ["h", "w", "x", "y"]
+      },
+      "CheckScore": {
+        "type": "object",
+        "properties": {
+          "checkedAt": { "type": "string", "format": "date-time" },
+          "exerciseId": { "type": "string", "minLength": 1 },
+          "maxScore": { "type": "integer", "format": "int32", "minimum": 0 },
+          "score": { "type": "integer", "format": "int32", "minimum": 0 }
+        },
+        "required": ["checkedAt", "exerciseId", "maxScore", "score"]
+      },
+      "ConfigExercise": {
+        "type": "object",
+        "properties": {
+          "explanation": { "type": "string" },
+          "explanationNeedsReview": { "type": "boolean" },
+          "fields": { "type": "array", "items": { "$ref": "#/components/schemas/ConfigField" } },
+          "id": { "type": "string", "minLength": 1 },
+          "instruction": { "type": "string" },
+          "label": { "type": "string", "minLength": 1 },
+          "mediaIds": { "type": "array", "items": { "type": "string" } },
+          "page": { "type": "integer", "format": "int32", "minimum": 1 },
+          "y": { "type": "number", "format": "double", "maximum": 1.0, "minimum": 0.0 }
+        },
+        "required": ["fields", "id", "instruction", "label", "page"]
+      },
+      "ConfigField": {
+        "type": "object",
+        "properties": {
+          "answers": { "type": "array", "items": { "type": "string" } },
+          "box": { "$ref": "#/components/schemas/Box" },
+          "caseSensitive": { "type": "boolean" },
+          "explanation": { "type": "string" },
+          "explanationNeedsReview": { "type": "boolean" },
+          "id": { "type": "string", "minLength": 1 },
+          "needsReview": { "type": "boolean" },
+          "options": { "type": "array", "items": { "$ref": "#/components/schemas/FieldOption" } },
+          "type": { "$ref": "#/components/schemas/FieldType" }
+        },
+        "required": ["box", "id", "type"]
+      },
+      "ConfigMedia": {
+        "type": "object",
+        "properties": {
+          "file": { "type": "string", "minLength": 1 },
+          "id": { "type": "string", "minLength": 1 },
+          "label": { "type": "string", "minLength": 1 },
+          "type": { "type": "string", "enum": ["audio", "video"], "minLength": 1, "pattern": "^(audio|video)$" }
+        },
+        "required": ["file", "id", "label", "type"]
+      },
+      "ConfigUnit": {
+        "type": "object",
+        "properties": {
+          "exercises": { "type": "array", "items": { "$ref": "#/components/schemas/ConfigExercise" } },
+          "file": { "type": "string", "minLength": 1 },
+          "number": { "type": "integer", "format": "int32", "minimum": 1 },
+          "pageFrom": { "type": "integer", "format": "int32", "minimum": 1 },
+          "pageTo": { "type": "integer", "format": "int32", "minimum": 1 },
+          "title": { "type": "string", "minLength": 1 }
+        },
+        "required": ["exercises", "file", "number", "pageFrom", "pageTo", "title"]
+      },
+      "ConfigVersion": {
+        "type": "object",
+        "properties": {
+          "createdAt": { "type": "string", "format": "date-time" },
+          "version": { "type": "integer", "format": "int32" }
+        },
+        "required": ["createdAt", "version"]
+      },
+      "ConfirmTotpRequest": {
+        "type": "object",
+        "properties": { "code": { "type": "string", "minLength": 1, "pattern": "^\\d{6}$" } },
+        "required": ["code"]
+      },
+      "CreateUserRequest": {
+        "type": "object",
+        "properties": {
+          "password": { "type": "string", "maxLength": 256, "minLength": 12 },
+          "role": { "$ref": "#/components/schemas/Role" },
+          "username": { "type": "string", "maxLength": 64, "minLength": 3, "pattern": "^[A-Za-z0-9._-]+$" }
+        },
+        "required": ["password", "role", "username"]
+      },
+      "ExerciseCheck": {
+        "type": "object",
+        "properties": {
+          "checkedAt": { "type": "string", "format": "date-time" },
+          "exerciseId": { "type": "string" },
+          "maxScore": { "type": "integer", "format": "int32" },
+          "previous": { "oneOf": [{ "$ref": "#/components/schemas/CheckScore" }, { "type": "null" }] },
+          "results": { "type": "array", "items": { "$ref": "#/components/schemas/Answer" } },
+          "score": { "type": "integer", "format": "int32" }
+        },
+        "required": ["checkedAt", "exerciseId", "maxScore", "previous", "results", "score"]
+      },
+      "FieldExplanation": {
+        "type": "object",
+        "properties": {
+          "answers": { "type": "array", "items": { "type": "string" } },
+          "explanation": { "type": ["string", "null"] },
+          "fieldId": { "type": "string" }
+        },
+        "required": ["answers", "explanation", "fieldId"]
+      },
+      "FieldOption": {
+        "type": "object",
+        "properties": {
+          "box": { "$ref": "#/components/schemas/Box" },
+          "text": { "type": "string" },
+          "value": { "type": "string", "minLength": 1 }
+        },
+        "required": ["value"]
+      },
+      "FieldType": { "type": "string", "enum": ["text", "choice", "alternative", "match", "open"] },
+      "LatestBackup": {
+        "type": "object",
+        "properties": { "createdAt": { "type": ["string", "null"], "format": "date-time" } },
+        "required": ["createdAt"]
+      },
+      "LoginRequest": {
+        "type": "object",
+        "properties": {
+          "password": { "type": "string", "maxLength": 256, "minLength": 1 },
+          "username": { "type": "string", "maxLength": 64, "minLength": 1 }
+        },
+        "required": ["password", "username"]
+      },
+      "LoginResponse": {
+        "type": "object",
+        "properties": { "totpRequired": { "type": "boolean" } },
+        "required": ["totpRequired"]
+      },
+      "Me": {
+        "type": "object",
+        "properties": {
+          "id": { "type": "string", "format": "uuid" },
+          "role": { "$ref": "#/components/schemas/Role" },
+          "totpEnabled": { "type": "boolean" },
+          "totpSetupRequired": { "type": "boolean" },
+          "username": { "type": "string" }
+        },
+        "required": ["id", "role", "totpEnabled", "totpSetupRequired", "username"]
+      },
+      "MediaFileRef": {
+        "type": "object",
+        "properties": { "key": { "type": "string" }, "mediaId": { "type": "string", "format": "uuid" } },
+        "required": ["key", "mediaId"]
+      },
+      "Problem": {
+        "type": "object",
+        "properties": {
+          "code": { "$ref": "#/components/schemas/ProblemCode" },
+          "detail": { "type": "string" },
+          "instance": { "type": "string" },
+          "lockedUntil": { "type": "string", "format": "date-time" },
+          "status": { "type": "integer", "format": "int32" },
+          "title": { "type": "string" },
+          "type": { "type": "string" }
+        },
+        "required": ["status"]
+      },
+      "ProblemCode": {
+        "type": "string",
+        "enum": [
+          "INVALID_CREDENTIALS",
+          "ACCOUNT_LOCKED",
+          "TOO_MANY_REQUESTS",
+          "INVALID_CODE",
+          "UNAUTHENTICATED",
+          "FORBIDDEN",
+          "NOT_FOUND",
+          "VALIDATION",
+          "USERNAME_TAKEN",
+          "NOT_CHECKED",
+          "VERSION_CONFLICT"
+        ]
+      },
+      "RecoveryCodes": {
+        "type": "object",
+        "properties": { "codes": { "type": "array", "items": { "type": "string" } } },
+        "required": ["codes"]
+      },
+      "Role": { "type": "string", "enum": ["ADMIN", "USER", "DEMO"] },
+      "SaveAnswersRequest": {
+        "type": "object",
+        "properties": { "answers": { "type": "array", "items": { "$ref": "#/components/schemas/AnswerInput" } } },
+        "required": ["answers"]
+      },
+      "SaveAnswersResponse": {
+        "type": "object",
+        "properties": { "savedAt": { "type": "string", "format": "date-time" } },
+        "required": ["savedAt"]
+      },
+      "SaveBookConfigRequest": {
+        "type": "object",
+        "properties": {
+          "baseVersion": { "type": "integer", "format": "int32", "minimum": 1 },
+          "config": { "$ref": "#/components/schemas/BookConfig" }
+        },
+        "required": ["baseVersion", "config"]
+      },
+      "SignedUrl": {
+        "type": "object",
+        "properties": { "expiresAt": { "type": "string", "format": "date-time" }, "url": { "type": "string" } },
+        "required": ["expiresAt", "url"]
+      },
+      "TotpSetup": {
+        "type": "object",
+        "properties": { "qrCode": { "type": "string" }, "secret": { "type": "string" } },
+        "required": ["qrCode", "secret"]
+      },
+      "UnitAnswers": {
+        "type": "object",
+        "properties": {
+          "answers": { "type": "array", "items": { "$ref": "#/components/schemas/Answer" } },
+          "checks": { "type": "array", "items": { "$ref": "#/components/schemas/ExerciseCheck" } }
+        },
+        "required": ["answers", "checks"]
+      },
+      "UnitFileRef": {
+        "type": "object",
+        "properties": {
+          "number": { "type": "integer", "format": "int32" },
+          "unitId": { "type": "string", "format": "uuid" }
+        },
+        "required": ["number", "unitId"]
+      },
+      "UnitProgress": {
+        "type": "object",
+        "properties": {
+          "answered": { "type": "integer", "format": "int32" },
+          "number": { "type": "integer", "format": "int32" },
+          "title": { "type": "string" },
+          "total": { "type": "integer", "format": "int32" }
+        },
+        "required": ["answered", "number", "title", "total"]
+      },
+      "User": {
+        "type": "object",
+        "properties": {
+          "id": { "type": "string", "format": "uuid" },
+          "lastLoginAt": { "type": ["string", "null"], "format": "date-time" },
+          "lockedUntil": { "type": ["string", "null"], "format": "date-time" },
+          "role": { "$ref": "#/components/schemas/Role" },
+          "totpEnabled": { "type": "boolean" },
+          "username": { "type": "string" }
+        },
+        "required": ["id", "lastLoginAt", "lockedUntil", "role", "totpEnabled", "username"]
+      },
+      "VerifyTotpRequest": {
+        "type": "object",
+        "properties": { "code": { "type": "string", "maxLength": 9, "minLength": 6 } },
+        "required": ["code"]
+      }
+    }
+  }
+}

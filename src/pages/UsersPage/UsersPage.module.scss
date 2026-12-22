@@ -1,0 +1,18 @@
+.usersPage {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--spacing-48);
+
+  @media (width < 1024px) {
+    flex-direction: column;
+  }
+}
+
+.users {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: var(--spacing-16);
+  width: 100%;
+  min-width: 0;
+}

@@ -1,0 +1,29 @@
+.exerciseMistake {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-10);
+  padding: 9px 0 var(--spacing-10);
+  border-top: 1px solid var(--colors-border-default);
+
+  &[data-revealed] {
+    align-items: flex-start;
+  }
+}
+
+.number {
+  flex-shrink: 0;
+  min-width: 12px;
+}
+
+.text {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: var(--spacing-2);
+  min-width: 0;
+}
+
+.answer {
+  overflow-wrap: anywhere;
+  white-space: pre-wrap;
+}

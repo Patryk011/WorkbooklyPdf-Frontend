@@ -1,12 +1,8 @@
-import { joinClassNames } from '@/utils/joinClassNames/joinClassNames'
-import { toDataAttributes } from '@/utils/toDataAttributes/toDataAttributes'
-
 import { Icon } from '@/atoms/Icon/Icon'
 import { Typography } from '@/atoms/Typography/Typography'
 
+import { buttonVariants } from './Button.consts'
 import type { IButtonProps } from './Button.types'
-
-import styles from './Button.module.scss'
 
 export const Button = ({
   children,
@@ -17,12 +13,7 @@ export const Button = ({
   variant = 'primary',
   ...props
 }: IButtonProps) => (
-  <button
-    {...props}
-    {...toDataAttributes({ 'full-width': isFullWidth, variant })}
-    className={joinClassNames(styles.button, className)}
-    type={type}
-  >
+  <button {...props} className={buttonVariants({ className, hasIcon: !!icon, isFullWidth, variant })} type={type}>
     {icon && <Icon name={icon} />}
     <Typography color="inherit" variant="bodyMedium">
       {children}

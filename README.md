@@ -20,8 +20,10 @@ another address.
 `demo/everyday-english` holds a sample book with our own exercises. `node scripts/demo-book/build.mjs` rebuilds it from
 `scripts/demo-book/content.mjs` (needs ffmpeg with flite; `CHROMIUM_PATH` picks another Chromium than Playwright's).
 
-| Command          | What it does                                                     |
-| ---------------- | ---------------------------------------------------------------- |
-| `pnpm api:gen`   | Generates the API client and Zod schemas from `api/openapi.yaml` |
-| `pnpm lint`      | Lints and sorts the code                                         |
-| `pnpm check:all` | Format, lint, types, unit tests and build                        |
+| Command          | What it does                                                                                       |
+| ---------------- | -------------------------------------------------------------------------------------------------- |
+| `pnpm api:pull`  | Downloads `api/openapi.json` from the Swagger document of the running backend, then runs `api:gen` |
+| `pnpm api:gen`   | Generates the types, API client and Zod schemas from `api/openapi.json` with openapi-ts            |
+| `pnpm lint`      | Lints and sorts the code                                                                           |
+| `pnpm check:all` | Format, lint, types, unit tests and build                                                          |
+| `pnpm test:e2e`  | Builds the app and runs Playwright against it and the mock API                                     |

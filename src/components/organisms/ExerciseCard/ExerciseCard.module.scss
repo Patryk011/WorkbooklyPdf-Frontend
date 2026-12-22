@@ -1,0 +1,33 @@
+.exerciseCard {
+  position: absolute;
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-12);
+  width: 100%;
+  padding: 15px;
+  border: 1px solid var(--colors-border-default);
+  border-radius: var(--radii-lg);
+  background-color: var(--colors-background-surface);
+  scroll-margin-top: var(--spacing-32);
+
+  @media (width < 1024px) {
+    position: static;
+  }
+}
+
+.header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.score {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-14);
+}
+
+.scoreText {
+  display: flex;
+  flex-direction: column;
+}
