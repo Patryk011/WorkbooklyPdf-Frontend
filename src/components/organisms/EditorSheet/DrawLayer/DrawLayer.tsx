@@ -1,23 +1,17 @@
-import type { PointerEvent } from 'react'
 import { useState } from 'react'
 
 import { toBoxStyle } from '@/utils/toBoxStyle/toBoxStyle'
 
 import { minBoxSize } from '@/hooks/useBoxDrag/useBoxDrag.consts'
-import type { IPoint } from '@/hooks/useBoxDrag/useBoxDrag.types'
 import { toBoxBetween } from '@/hooks/useBoxDrag/useBoxDrag.utils'
 
-import type { IDrawLayerProps } from './DrawLayer.types'
+import type { IDrawLayerProps, IDrawnPoints } from './DrawLayer.types'
+import { toPoint } from './DrawLayer.utils'
 
 import styles from './DrawLayer.module.scss'
 
-const toPoint = ({ clientX, clientY, currentTarget }: PointerEvent<HTMLElement>): IPoint => {
-  const { height, left, top, width } = currentTarget.getBoundingClientRect()
-  return { x: (clientX - left) / width, y: (clientY - top) / height }
-}
-
 export const DrawLayer = ({ onDraw }: IDrawLayerProps) => {
-  const [points, setPoints] = useState<null | { end: IPoint; start: IPoint }>(null)
+  const [points, setPoints] = useState<IDrawnPoints | null>(null)
   const box = points && toBoxBetween(points.start, points.end)
 
   return (

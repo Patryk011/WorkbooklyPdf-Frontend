@@ -12,11 +12,10 @@ import { Typography } from '@/atoms/Typography/Typography'
 import { Explanation } from '@/molecules/Explanation/Explanation'
 import { Notice } from '@/molecules/Notice/Notice'
 
-import { ExerciseMedia } from '@/organisms/ExerciseMedia/ExerciseMedia'
-
 import { exerciseCardMessages as messages } from './ExerciseCard.messages'
 import type { IExerciseCardProps } from './ExerciseCard.types'
 import { toCardStatus, toPreviousScore } from './ExerciseCard.utils'
+import { ExerciseMedia } from './ExerciseMedia/ExerciseMedia'
 import { ExerciseMistake } from './ExerciseMistake/ExerciseMistake'
 
 import styles from './ExerciseCard.module.scss'

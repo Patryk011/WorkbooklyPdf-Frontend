@@ -3,16 +3,8 @@ import { useRef } from 'react'
 
 import type { Box } from '@/api/generated/types.gen'
 
-import type { IPoint, TDragMode } from './useBoxDrag.types'
+import type { IDrag, TDragMode } from './useBoxDrag.types'
 import { dragBox } from './useBoxDrag.utils'
-
-interface IDrag {
-  box: Box
-  mode: TDragMode
-  pageHeight: number
-  pageWidth: number
-  start: IPoint
-}
 
 export const useBoxDrag = (box: Box, onChange: (box: Box) => void) => {
   const element = useRef<HTMLDivElement>(null)

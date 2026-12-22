@@ -2,7 +2,10 @@ import { useState } from 'react'
 
 import { useBlocker, useLocation, useNavigate } from '@tanstack/react-router'
 
-import { addField, assignMedia, moveField, toSavedConfig, updateField } from '@/utils/editConfig/editConfig'
+import { findUnit } from '@/utils/findUnit/findUnit'
+import { moveField } from '@/utils/moveField/moveField'
+import { toPageInUnit } from '@/utils/toPageInUnit/toPageInUnit'
+import { updateField } from '@/utils/updateField/updateField'
 
 import type { Box } from '@/api/generated/types.gen'
 import { toErrorMessage } from '@/api/toErrorMessage/toErrorMessage'
@@ -27,10 +30,9 @@ import { UnsavedChangesDialog } from '@/organisms/UnsavedChangesDialog/UnsavedCh
 
 import { WorkspaceLayout } from '@/templates/WorkspaceLayout/WorkspaceLayout'
 
-import { findUnit, toPageInUnit } from '@/pages/UnitPage/UnitPage.utils'
-
 import { editorPageMessages as messages } from './EditorPage.messages'
 import type { IEditorPageProps } from './EditorPage.types'
+import { addField, assignMedia, toSavedConfig } from './EditorPage.utils'
 
 import styles from './EditorPage.module.scss'
 

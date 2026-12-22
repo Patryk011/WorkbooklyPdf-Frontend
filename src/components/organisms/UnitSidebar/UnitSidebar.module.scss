@@ -19,7 +19,7 @@
 }
 
 .unitSidebar {
-  padding: var(--spacing-16) 7px var(--spacing-16) var(--spacing-8);
+  padding: var(--spacing-16) calc(var(--spacing-8) - 1px) var(--spacing-16) var(--spacing-8);
 }
 
 .list {

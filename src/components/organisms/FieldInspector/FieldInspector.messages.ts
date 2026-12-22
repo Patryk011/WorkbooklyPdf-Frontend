@@ -8,8 +8,10 @@ export const fieldInspectorMessages = {
   caseSensitive: 'Rozróżniaj wielkość liter',
   explanation: 'Wyjaśnienie po polsku',
   height: 'Wysokość',
+  heightPrefix: 'wys.',
   isCorrect: 'Opcja {letter} jest poprawna',
   left: 'Od lewej krawędzi',
+  leftPrefix: 'x',
   needsReview: 'Oznacz do sprawdzenia',
   options: 'Opcje, zaznacz poprawną',
   optionText: 'Tekst opcji {letter}',
@@ -19,8 +21,10 @@ export const fieldInspectorMessages = {
   removeOption: 'Usuń opcję {letter}',
   title: 'Pole {number}',
   top: 'Od górnej krawędzi',
+  topPrefix: 'y',
   type: 'Typ pola',
   width: 'Szerokość',
+  widthPrefix: 'szer.',
 }
 
 export const fieldTypeNames: Record<FieldType, string> = {

@@ -1,4 +1,4 @@
-import { isDemoSite } from '@/utils/demoSite/demoSite'
+import { isDemoSite } from '@/utils/isDemoSite/isDemoSite'
 
 import { useBooks } from '@/hooks/api/books/useBooks/useBooks'
 import { useMe } from '@/hooks/api/me/useMe/useMe'

@@ -1,5 +1,6 @@
 import { useNavigate } from '@tanstack/react-router'
 
+import { findNeighbours } from '@/utils/findNeighbours/findNeighbours'
 import { formatMessage } from '@/utils/formatMessage/formatMessage'
 
 import { IconButton } from '@/atoms/IconButton/IconButton'
@@ -13,7 +14,6 @@ import { UserMenu } from '@/organisms/UserMenu/UserMenu'
 
 import { unitHeaderMessages as messages } from './UnitHeader.messages'
 import type { IUnitHeaderProps } from './UnitHeader.types'
-import { findNeighbours } from './UnitHeader.utils'
 
 import styles from './UnitHeader.module.scss'
 

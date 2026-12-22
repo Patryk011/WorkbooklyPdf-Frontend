@@ -16,6 +16,8 @@ export const readCookie = (cookies: string, name: string) =>
     .find((cookie) => cookie.startsWith(`${name}=`))
     ?.slice(name.length + 1)
 
+export const csrfToken = () => decodeURIComponent(readCookie(document.cookie, 'XSRF-TOKEN') ?? '')
+
 export const toApiError = (status: number, body: string) => {
   try {
     return new CApiError({ ...(JSON.parse(body) as TProblem), status })

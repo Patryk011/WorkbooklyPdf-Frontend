@@ -7,8 +7,6 @@ import { meQuery } from '@/hooks/api/me/useMe/useMe.consts'
 
 import { LoginPage } from '@/pages/LoginPage/LoginPage'
 
-const localPath = z.string().refine(isLocalPath)
-
 const LoginRoute = () => {
   const { redirect: redirectPath = '/books' } = Route.useSearch()
   const router = useRouter()
@@ -23,5 +21,5 @@ export const Route = createFileRoute('/login')({
     }
   },
   component: LoginRoute,
-  validateSearch: z.object({ redirect: localPath.optional().catch(undefined) }),
+  validateSearch: z.object({ redirect: z.string().refine(isLocalPath).optional().catch(undefined) }),
 })

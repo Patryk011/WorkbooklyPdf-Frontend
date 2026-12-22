@@ -2,7 +2,7 @@
   display: flex;
   align-items: center;
   gap: var(--spacing-24);
-  padding: var(--spacing-24) 0 23px;
+  padding: var(--spacing-24) 0 calc(var(--spacing-24) - 1px);
   border-bottom: 1px solid var(--colors-border-default);
 
   @media (width < 1024px) {

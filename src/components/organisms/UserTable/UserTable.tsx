@@ -1,10 +1,13 @@
-import { formatDateTime, formatTime } from '@/utils/formatDate/formatDate'
+import { roleNames } from '@/locales/roleNames/roleNames.messages'
+
+import { formatDateTime } from '@/utils/formatDateTime/formatDateTime'
 import { formatMessage } from '@/utils/formatMessage/formatMessage'
+import { formatTime } from '@/utils/formatTime/formatTime'
 
 import { Tag } from '@/atoms/Tag/Tag'
 import { Typography } from '@/atoms/Typography/Typography'
 
-import { userTableMessages as messages, roleNames } from './UserTable.messages'
+import { userTableMessages as messages } from './UserTable.messages'
 import type { IUserTableProps } from './UserTable.types'
 import { isLocked } from './UserTable.utils'
 

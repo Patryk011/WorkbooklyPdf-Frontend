@@ -1,6 +1,6 @@
 import type { Box } from '@/api/generated/types.gen'
 
-const toPercent = (fraction: number) => `${fraction * 100}%`
+import { toPercent } from './toBoxStyle.utils'
 
 export const toBoxStyle = ({ h, w, x, y }: Box) => ({
   height: toPercent(h),

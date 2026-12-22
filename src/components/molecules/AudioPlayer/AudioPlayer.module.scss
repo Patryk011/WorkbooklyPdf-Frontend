@@ -2,7 +2,7 @@
   display: flex;
   flex-direction: column;
   gap: var(--spacing-10);
-  padding: 11px;
+  padding: calc(var(--spacing-12) - 1px);
   border: 1px solid var(--colors-border-default);
   border-radius: var(--radii-lg);
   background-color: var(--colors-background-page);
@@ -46,7 +46,7 @@
 .rate {
   min-width: 30px;
   height: 32px;
-  padding: 0 7px;
+  padding: 0 calc(var(--spacing-8) - 1px);
   border: 1px solid var(--colors-border-default);
   background-color: var(--colors-background-surface);
 }

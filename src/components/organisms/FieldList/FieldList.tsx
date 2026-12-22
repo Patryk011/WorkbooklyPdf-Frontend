@@ -2,9 +2,9 @@ import { useState } from 'react'
 
 import { Link } from '@tanstack/react-router'
 
-import { findUnassignedMedia } from '@/utils/editConfig/editConfig'
-import { isToReview } from '@/utils/fieldReview/fieldReview'
+import { findUnassignedMedia } from '@/utils/findUnassignedMedia/findUnassignedMedia'
 import { formatMessage } from '@/utils/formatMessage/formatMessage'
+import { isToReview } from '@/utils/isToReview/isToReview'
 import { toDataAttributes } from '@/utils/toDataAttributes/toDataAttributes'
 
 import { Button } from '@/atoms/Button/Button'

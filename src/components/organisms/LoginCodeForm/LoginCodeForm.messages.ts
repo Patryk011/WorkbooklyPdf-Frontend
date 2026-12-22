@@ -6,7 +6,7 @@ export const loginCodeFormMessages = {
   recoveryHint: 'Wpisz jeden z kodów zapisanych przy włączaniu logowania dwuskładnikowego. Każdy działa raz.',
   recoveryTitle: 'Wpisz kod zapasowy',
   submit: 'Zaloguj się',
+  switchToApp: 'Użyj kodu z aplikacji',
+  switchToRecovery: 'Użyj kodu zapasowego',
   title: 'Wpisz kod z aplikacji',
-  useApp: 'Użyj kodu z aplikacji',
-  useRecovery: 'Użyj kodu zapasowego',
 }

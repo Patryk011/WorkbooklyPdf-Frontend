@@ -1,10 +1,7 @@
 import type { CreateClientConfig } from '@/api/generated/client.gen'
 
-import { readCookie, toApiError } from './request.utils'
-
-export const csrfHeader = 'X-XSRF-TOKEN'
-
-export const csrfToken = () => decodeURIComponent(readCookie(document.cookie, 'XSRF-TOKEN') ?? '')
+import { csrfHeader } from './request.consts'
+import { csrfToken, toApiError } from './request.utils'
 
 const apiFetch: typeof fetch = async (input, init) => {
   const request = new Request(input, init)

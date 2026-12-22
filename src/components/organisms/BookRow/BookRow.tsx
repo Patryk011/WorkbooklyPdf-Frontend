@@ -17,12 +17,11 @@ import { BookCover } from '@/molecules/BookCover/BookCover'
 import { Menu } from '@/molecules/Menu/Menu'
 import { UnitProgress } from '@/molecules/UnitProgress/UnitProgress'
 
-import { DeleteBookDialog } from '@/organisms/DeleteBookDialog/DeleteBookDialog'
-import { RestoreAnswersDialog } from '@/organisms/RestoreAnswersDialog/RestoreAnswersDialog'
-
 import { bookRowForms as forms, bookRowMessages as messages } from './BookRow.messages'
 import type { IBookRowProps } from './BookRow.types'
 import { summarizeAnswers, toCoverLabel } from './BookRow.utils'
+import { DeleteBookDialog } from './DeleteBookDialog/DeleteBookDialog'
+import { RestoreAnswersDialog } from './RestoreAnswersDialog/RestoreAnswersDialog'
 
 import styles from './BookRow.module.scss'
 

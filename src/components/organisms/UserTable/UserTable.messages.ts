@@ -1,5 +1,3 @@
-import type { Role } from '@/api/generated/types.gen'
-
 export const userTableMessages = {
   lastLogin: 'Ostatnie logowanie',
   locked: 'Zablokowane do {time}',
@@ -10,10 +8,4 @@ export const userTableMessages = {
   totpOff: 'Wyłączone',
   totpOn: 'Włączone',
   username: 'Login',
-}
-
-export const roleNames: Record<Role, string> = {
-  ADMIN: 'Admin',
-  DEMO: 'Demo',
-  USER: 'Użytkownik',
 }

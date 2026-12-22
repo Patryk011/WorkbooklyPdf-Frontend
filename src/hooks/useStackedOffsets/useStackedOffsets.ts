@@ -1,8 +1,7 @@
 import { useLayoutEffect, useRef, useState } from 'react'
 
+import { stackGap } from './useStackedOffsets.consts'
 import { stackOffsets } from './useStackedOffsets.utils'
-
-const gap = 16
 
 export const useStackedOffsets = (tops: ReadonlyArray<number>) => {
   const container = useRef<HTMLDivElement>(null)
@@ -15,5 +14,5 @@ export const useStackedOffsets = (tops: ReadonlyArray<number>) => {
     return () => observer.disconnect()
   }, [tops.length])
 
-  return { container, offsets: stackOffsets(tops, heights, gap) }
+  return { container, offsets: stackOffsets(tops, heights, stackGap) }
 }

@@ -6,7 +6,7 @@
   left: 0;
   max-height: calc(100dvh - var(--spacing-16));
   overflow-y: auto;
-  padding: 5px;
+  padding: calc(var(--spacing-6) - 1px);
   border: 1px solid var(--colors-border-default);
   border-radius: var(--radii-lg);
   background-color: var(--colors-background-surface);

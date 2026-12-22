@@ -1,6 +1,5 @@
 import { playbackRates } from './useMediaPlayer.consts'
-import { mediaPlayerMessages as messages } from './useMediaPlayer.messages'
-import type { IRepeat } from './useMediaPlayer.types'
+import type { IRepeat, TMediaPlayerMessageTexts } from './useMediaPlayer.types'
 
 export const nextRate = (rate: number) => playbackRates[(playbackRates.indexOf(rate) + 1) % playbackRates.length] ?? 1
 
@@ -21,7 +20,7 @@ export const formatPlayTime = (seconds: number) => {
 
 export const formatRate = (rate: number) => rate.toLocaleString('pl')
 
-export const toRepeatLabel = (repeat: IRepeat | null) => {
+export const toRepeatLabel = (repeat: IRepeat | null, messages: TMediaPlayerMessageTexts) => {
   if (!repeat) {
     return messages.repeatStart
   }

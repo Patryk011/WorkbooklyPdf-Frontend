@@ -2,6 +2,10 @@ import { useEffect } from 'react'
 
 import { useLocation, useNavigate } from '@tanstack/react-router'
 
+import { findUnit } from '@/utils/findUnit/findUnit'
+import { toPageInUnit } from '@/utils/toPageInUnit/toPageInUnit'
+import { toPageSize } from '@/utils/toPageSize/toPageSize'
+
 import { useBookConfig } from '@/hooks/api/books/useBookConfig/useBookConfig'
 import { useSavePosition } from '@/hooks/api/books/useSavePosition/useSavePosition'
 import { useStackedOffsets } from '@/hooks/useStackedOffsets/useStackedOffsets'
@@ -9,7 +13,6 @@ import { useUnitExercises } from '@/hooks/useUnitExercises/useUnitExercises'
 import { useUnitPdfPage } from '@/hooks/useUnitPdfPage/useUnitPdfPage'
 
 import { PdfSheet } from '@/molecules/PdfSheet/PdfSheet'
-import { toPageSize } from '@/molecules/PdfSheet/PdfSheet.utils'
 
 import { ExerciseCard } from '@/organisms/ExerciseCard/ExerciseCard'
 import { ExerciseSheet } from '@/organisms/ExerciseSheet/ExerciseSheet'
@@ -20,7 +23,6 @@ import { UnitSidebar } from '@/organisms/UnitSidebar/UnitSidebar'
 import { WorkspaceLayout } from '@/templates/WorkspaceLayout/WorkspaceLayout'
 
 import type { IUnitPageProps } from './UnitPage.types'
-import { findUnit, toPageInUnit } from './UnitPage.utils'
 
 import styles from './UnitPage.module.scss'
 
@@ -45,10 +47,6 @@ export const UnitPage = ({ bookId, page: requestedPage, unitNumber, zoom }: IUni
     exercises.map(({ fields, y }) => (y ?? fields[0]?.box.y ?? 0) * height),
   )
 
-  useEffect(() => {
-    savePosition({ page, unitNumber })
-  }, [page, savePosition, unitNumber])
-
   const activate = (exerciseId: string) => {
     if (exerciseId !== activeExercise?.id) {
       void navigate({
@@ -61,6 +59,10 @@ export const UnitPage = ({ bookId, page: requestedPage, unitNumber, zoom }: IUni
       })
     }
   }
+
+  useEffect(() => {
+    savePosition({ page, unitNumber })
+  }, [page, savePosition, unitNumber])
 
   return (
     <WorkspaceLayout

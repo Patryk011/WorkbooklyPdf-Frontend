@@ -1,6 +1,6 @@
 import { useNavigate } from '@tanstack/react-router'
 
-import { isDemoSite } from '@/utils/demoSite/demoSite'
+import { isDemoSite } from '@/utils/isDemoSite/isDemoSite'
 
 import { useLogout } from '@/hooks/api/auth/useLogout/useLogout'
 import { useMe } from '@/hooks/api/me/useMe/useMe'

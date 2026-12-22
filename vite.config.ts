@@ -98,6 +98,7 @@ export default defineConfig({
       '@/assets': fromRoot('./src/assets'),
       '@/atoms': fromRoot('./src/components/atoms'),
       '@/hooks': fromRoot('./src/hooks'),
+      '@/locales': fromRoot('./src/locales'),
       '@/molecules': fromRoot('./src/components/molecules'),
       '@/organisms': fromRoot('./src/components/organisms'),
       '@/pages': fromRoot('./src/pages'),

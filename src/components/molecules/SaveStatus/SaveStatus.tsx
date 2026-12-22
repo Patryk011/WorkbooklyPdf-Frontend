@@ -1,5 +1,5 @@
-import { formatTime } from '@/utils/formatDate/formatDate'
 import { formatMessage } from '@/utils/formatMessage/formatMessage'
+import { formatTime } from '@/utils/formatTime/formatTime'
 
 import { Icon } from '@/atoms/Icon/Icon'
 import { Typography } from '@/atoms/Typography/Typography'

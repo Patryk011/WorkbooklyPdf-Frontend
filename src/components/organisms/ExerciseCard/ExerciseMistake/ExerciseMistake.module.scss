@@ -2,7 +2,7 @@
   display: flex;
   align-items: center;
   gap: var(--spacing-10);
-  padding: 9px 0 var(--spacing-10);
+  padding: calc(var(--spacing-10) - 1px) 0 var(--spacing-10);
   border-top: 1px solid var(--colors-border-default);
 
   &[data-revealed] {
