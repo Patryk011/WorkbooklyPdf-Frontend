@@ -88,10 +88,11 @@ Accounts of the mock API: `admin` (with 2FA), `ania`, `tomek` (locked) and `new-
 ### Demo site
 
 GitHub Actions publishes the demo to GitHub Pages after every push to `main` ([`demo.yml`](.github/workflows/demo.yml)).
+In the repository settings, Pages must use "GitHub Actions" as its source.
 `mock/browser.mjs` runs the mock API in the page and keeps its state in IndexedDB.
 
 ### Sample books
 
 `demo` holds two books with our own exercises. `node scripts/demo-book/build.mjs travel-english` rebuilds one of them from
 `scripts/demo-book/travel-english.mjs` (needs ffmpeg with flite; `CHROMIUM_PATH` picks another Chromium than
-Playwright's).
+Playwright's). In the book files `{answer|width|variant}` marks a gap and `*` marks the correct option.

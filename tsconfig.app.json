@@ -16,6 +16,7 @@
       "@/api/*": ["./src/api/*"],
       "@/assets/*": ["./src/assets/*"],
       "@/hooks/*": ["./src/hooks/*"],
+      "@/locales/*": ["./src/locales/*"],
       "@/pages/*": ["./src/pages/*"],
       "@/providers/*": ["./src/providers/*"],
       "@/router/*": ["./src/router/*"],

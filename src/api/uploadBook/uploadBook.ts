@@ -1,12 +1,10 @@
-import type { BookSummary, CreateBookData } from '@/api/generated/types.gen'
-import { csrfHeader, csrfToken } from '@/api/request/request'
-import { toApiError } from '@/api/request/request.utils'
+import type { BookSummary } from '@/api/generated/types.gen'
+import { csrfHeader } from '@/api/request/request.consts'
+import { csrfToken, toApiError } from '@/api/request/request.utils'
 
+import { uploadUrl } from './uploadBook.consts'
 import type { IUploadBookParams } from './uploadBook.types'
 
-const uploadUrl: CreateBookData['url'] = '/api/books'
-
-// fetch cannot report upload progress, so this one request uses XMLHttpRequest.
 export const uploadBook = ({ config, files, onProgress, signal }: IUploadBookParams) =>
   new Promise<BookSummary>((resolve, reject) => {
     const body = new FormData()

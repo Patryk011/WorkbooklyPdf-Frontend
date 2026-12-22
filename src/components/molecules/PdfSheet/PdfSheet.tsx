@@ -1,8 +1,8 @@
-import { PdfCanvas } from '@/molecules/PdfCanvas/PdfCanvas'
+import { toPageSize } from '@/utils/toPageSize/toPageSize'
 
+import { PdfCanvas } from './PdfCanvas/PdfCanvas'
 import { designZoom } from './PdfSheet.consts'
 import type { IPdfSheetProps } from './PdfSheet.types'
-import { toPageSize } from './PdfSheet.utils'
 
 import styles from './PdfSheet.module.scss'
 

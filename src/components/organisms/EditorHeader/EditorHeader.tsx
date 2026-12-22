@@ -1,6 +1,7 @@
 import { useNavigate } from '@tanstack/react-router'
 
-import { formatDateTime } from '@/utils/formatDate/formatDate'
+import { findNeighbours } from '@/utils/findNeighbours/findNeighbours'
+import { formatDateTime } from '@/utils/formatDateTime/formatDateTime'
 import { formatMessage } from '@/utils/formatMessage/formatMessage'
 
 import { useConfigVersions } from '@/hooks/api/books/useConfigVersions/useConfigVersions'
@@ -12,8 +13,6 @@ import { Typography } from '@/atoms/Typography/Typography'
 import { Menu } from '@/molecules/Menu/Menu'
 import { TopBar } from '@/molecules/TopBar/TopBar'
 import { ZoomControl } from '@/molecules/ZoomControl/ZoomControl'
-
-import { findNeighbours } from '@/organisms/UnitHeader/UnitHeader.utils'
 
 import { editorHeaderMessages as messages } from './EditorHeader.messages'
 import type { IEditorHeaderProps } from './EditorHeader.types'

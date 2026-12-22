@@ -22,7 +22,7 @@
       {
         "type": "natural",
         "internalPattern": [
-          "^@/(theme|assets|utils|api|hooks|providers|atoms|molecules|organisms|templates|pages|router)/"
+          "^@/(theme|assets|locales|utils|api|hooks|providers|atoms|molecules|organisms|templates|pages|router)/"
         ],
         "customGroups": [
           {
@@ -45,6 +45,10 @@
           {
             "groupName": "assets",
             "elementNamePattern": "^@/assets/"
+          },
+          {
+            "groupName": "locales",
+            "elementNamePattern": "^@/locales/"
           },
           {
             "groupName": "utils",
@@ -95,6 +99,7 @@
           "external",
           "theme",
           "assets",
+          "locales",
           "utils",
           "api",
           "hooks",

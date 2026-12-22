@@ -1,4 +1,4 @@
-import { formatDay } from '@/utils/formatDate/formatDate'
+import { formatDay } from '@/utils/formatDay/formatDay'
 import { formatMessage } from '@/utils/formatMessage/formatMessage'
 import { isChoiceField } from '@/utils/isChoiceField/isChoiceField'
 import { pluralize } from '@/utils/pluralize/pluralize'

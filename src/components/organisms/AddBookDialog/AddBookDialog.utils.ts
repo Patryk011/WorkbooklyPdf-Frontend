@@ -1,3 +1,5 @@
+import { findUnassignedMedia } from '@/utils/findUnassignedMedia/findUnassignedMedia'
+
 import type { BookConfig } from '@/api/generated/types.gen'
 import { zBookConfig } from '@/api/generated/zod.gen'
 
@@ -48,14 +50,11 @@ export const compareWithConfig = (config: BookConfig, { media, units }: IAddBook
   const mediaNames = new Set(config.media.map(({ file }) => baseName(file)))
   const uploadedUnits = new Set(units.map(({ name }) => name))
   const uploadedMedia = new Set(media.map(({ name }) => name))
-  const usedMediaIds = new Set(
-    config.units.flatMap(({ exercises }) => exercises.flatMap(({ mediaIds = [] }) => mediaIds)),
-  )
 
   return {
     missingMedia: [...mediaNames].filter((name) => !uploadedMedia.has(name)),
     missingUnits: [...unitNames].filter((name) => !uploadedUnits.has(name)),
-    unassignedMedia: config.media.filter(({ id }) => !usedMediaIds.has(id)).length,
+    unassignedMedia: findUnassignedMedia(config).length,
     unknownFiles: [
       ...units.filter(({ name }) => !unitNames.has(name)),
       ...media.filter(({ name }) => !mediaNames.has(name)),

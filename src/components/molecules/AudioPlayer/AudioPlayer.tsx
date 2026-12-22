@@ -1,7 +1,8 @@
 import { formatMessage } from '@/utils/formatMessage/formatMessage'
 
 import { useMediaPlayer } from '@/hooks/useMediaPlayer/useMediaPlayer'
-import { mediaPlayerMessages as messages } from '@/hooks/useMediaPlayer/useMediaPlayer.messages'
+import { mediaPlayerMessages } from '@/hooks/useMediaPlayer/useMediaPlayer.messages'
+import type { IMediaPlayerProps } from '@/hooks/useMediaPlayer/useMediaPlayer.types'
 import { formatPlayTime, formatRate, toRepeatLabel } from '@/hooks/useMediaPlayer/useMediaPlayer.utils'
 
 import { Icon } from '@/atoms/Icon/Icon'
@@ -9,12 +10,12 @@ import { PlayerButton } from '@/atoms/PlayerButton/PlayerButton'
 import { SeekBar } from '@/atoms/SeekBar/SeekBar'
 import { Typography } from '@/atoms/Typography/Typography'
 
-import type { IMediaPlayerProps } from './AudioPlayer.types'
-
 import styles from './AudioPlayer.module.scss'
 
-export const AudioPlayer = ({ id, onError, src, title }: IMediaPlayerProps) => {
+export const AudioPlayer = ({ id, messages, onError, src, title }: IMediaPlayerProps) => {
   const player = useMediaPlayer<HTMLAudioElement>()
+  const resolvedMessages = { ...mediaPlayerMessages, ...messages }
+  const rate = formatRate(player.rate)
   const time = `${formatPlayTime(player.currentTime)} / ${formatPlayTime(player.duration)}`
 
   return (
@@ -32,7 +33,7 @@ export const AudioPlayer = ({ id, onError, src, title }: IMediaPlayerProps) => {
       <SeekBar
         duration={player.duration}
         id={`${id}-seek`}
-        label={messages.seek}
+        label={resolvedMessages.seek}
         range={player.repeat}
         value={player.currentTime}
         valueText={time}
@@ -40,32 +41,32 @@ export const AudioPlayer = ({ id, onError, src, title }: IMediaPlayerProps) => {
       />
       <div className={styles.row}>
         <div className={styles.buttons}>
-          <PlayerButton className={styles.skip} label={messages.backward} onClick={player.seekBackward}>
-            −5 s
+          <PlayerButton className={styles.skip} label={resolvedMessages.backward} onClick={player.seekBackward}>
+            {resolvedMessages.backwardShort}
           </PlayerButton>
           <PlayerButton
             className={styles.play}
-            label={player.isPlaying ? messages.pause : messages.play}
+            label={player.isPlaying ? resolvedMessages.pause : resolvedMessages.play}
             onClick={player.togglePlay}
           >
             <Icon name={player.isPlaying ? 'pause' : 'play'} />
           </PlayerButton>
-          <PlayerButton className={styles.skip} label={messages.forward} onClick={player.seekForward}>
-            +5 s
+          <PlayerButton className={styles.skip} label={resolvedMessages.forward} onClick={player.seekForward}>
+            {resolvedMessages.forwardShort}
           </PlayerButton>
         </div>
         <div className={styles.buttons}>
           <PlayerButton
             className={styles.rate}
-            label={formatMessage(messages.rate, { rate: formatRate(player.rate) })}
+            label={formatMessage(resolvedMessages.rate, { rate })}
             onClick={player.changeRate}
           >
-            {formatRate(player.rate)}×
+            {formatMessage(resolvedMessages.rateShort, { rate })}
           </PlayerButton>
           <PlayerButton
             className={styles.repeat}
             isActive={!!player.repeat}
-            label={toRepeatLabel(player.repeat)}
+            label={toRepeatLabel(player.repeat, resolvedMessages)}
             onClick={player.changeRepeat}
           >
             <Icon name="repeat" />

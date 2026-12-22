@@ -12,7 +12,6 @@ import type { IAnswerListProps } from './AnswerList.types'
 import styles from './AnswerList.module.scss'
 
 export const AnswerList = ({ answers, onChange }: IAnswerListProps) => {
-  // An empty field still shows one row to type the first answer in.
   const rows = answers.length ? answers : ['']
 
   return (

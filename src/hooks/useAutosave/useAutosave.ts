@@ -15,7 +15,6 @@ export const useAutosave = (bookId: string, unitNumber: number) => {
     mutationFn: (answers: Map<string, string>) =>
       saveAnswers({
         body: { answers: [...answers].map(([fieldId, value]) => ({ fieldId, value })) },
-        // Lets the last save finish while the tab is closing.
         keepalive: true,
         path: { bookId },
       }),

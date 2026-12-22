@@ -1,4 +1,3 @@
-// {answer|width|answer variant} marks a gap, * marks the correct option.
 export const book = { title: 'Everyday English', edition: '1st edition', demo: true }
 
 export const units = [

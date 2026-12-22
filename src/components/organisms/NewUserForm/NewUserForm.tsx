@@ -1,5 +1,7 @@
 import { useState } from 'react'
 
+import { roleNames } from '@/locales/roleNames/roleNames.messages'
+
 import { formatMessage } from '@/utils/formatMessage/formatMessage'
 
 import type { Role } from '@/api/generated/types.gen'
@@ -15,9 +17,7 @@ import { Notice } from '@/molecules/Notice/Notice'
 import { SelectField } from '@/molecules/SelectField/SelectField'
 import { TextField } from '@/molecules/TextField/TextField'
 
-import { roleNames } from '@/organisms/UserTable/UserTable.messages'
-
-import { emptyUser } from './NewUserForm.consts'
+import { emptyUser, selectableRoles } from './NewUserForm.consts'
 import { newUserFormMessages as messages } from './NewUserForm.messages'
 import { validateUser } from './NewUserForm.utils'
 
@@ -78,7 +78,7 @@ export const NewUserForm = () => {
       <SelectField
         id="new-user-role"
         label={messages.role}
-        options={(['USER', 'ADMIN'] as const).map((value) => ({ label: roleNames[value], value }))}
+        options={selectableRoles.map((value) => ({ label: roleNames[value], value }))}
         value={user.role}
         onChange={(event) => change({ role: event.target.value as Role })}
       />

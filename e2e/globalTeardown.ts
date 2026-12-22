@@ -10,7 +10,6 @@ const listFolders = async (path: string) => {
 
 const globalTeardown = async () => {
   const testFolders = await Promise.all((await listFolders(root)).map(listFolders))
-  // rmdir removes only empty folders, so the ones with traces stay.
   await Promise.all(testFolders.flat().map((folder) => rmdir(folder).catch(() => undefined)))
 }
 

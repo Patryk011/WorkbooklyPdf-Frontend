@@ -16,7 +16,6 @@ const EditorRoute = () => {
   const { data: book } = useFullBookConfig(bookId, version)
 
   return (
-    // Another version starts a new draft.
     <EditorPage
       key={`${bookId}/${book.version}`}
       bookId={bookId}
@@ -29,7 +28,6 @@ const EditorRoute = () => {
 }
 
 export const Route = createFileRoute('/_auth/books_/$bookId/edit/$unitNumber')({
-  // The router infers the types of each option from the ones above it.
   validateSearch: z.object({
     page: z.int().min(1).optional().catch(undefined),
     version: z.int().min(1).optional().catch(undefined),

@@ -9,7 +9,6 @@ export const useImportAnswers = (bookId: string) => {
   return useMutation({
     mutationFn: (backup: AnswersBackup) => importAnswers({ body: backup, path: { bookId } }),
     onSuccess: () => {
-      // Opened units keep their answers in the cache, so they have to load the restored ones.
       queryClient.removeQueries({ queryKey: ['answers', bookId] })
       return queryClient.invalidateQueries({ queryKey: ['books'] })
     },

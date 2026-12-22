@@ -10,7 +10,7 @@
   grid-auto-flow: column;
   justify-content: start;
   gap: var(--spacing-12) var(--spacing-64);
-  padding: 23px;
+  padding: calc(var(--spacing-24) - 1px);
   border: 1px solid var(--colors-border-default);
   border-radius: var(--radii-lg);
   background-color: var(--colors-background-surface);

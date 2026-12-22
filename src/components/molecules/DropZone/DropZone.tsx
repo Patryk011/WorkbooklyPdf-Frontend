@@ -39,7 +39,6 @@ export const DropZone = ({ className, hint, label, onFiles, ...props }: IDropZon
         onChange={(event) => {
           const input = event.target
           onFiles([...(input.files ?? [])])
-          // Clearing the value lets the same file be picked again after it was removed from the list.
           input.value = ''
         }}
       />

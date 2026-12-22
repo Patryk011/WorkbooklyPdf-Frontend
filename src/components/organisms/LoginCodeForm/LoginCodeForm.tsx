@@ -70,7 +70,7 @@ export const LoginCodeForm = ({ id, onBack, onSignedIn }: ILoginCodeFormProps) =
             setIsRecovery(!isRecovery)
           }}
         >
-          {isRecovery ? messages.useApp : messages.useRecovery}
+          {isRecovery ? messages.switchToApp : messages.switchToRecovery}
         </Button>
         <Button variant="quiet" onClick={onBack}>
           {messages.back}

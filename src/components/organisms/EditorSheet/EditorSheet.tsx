@@ -1,9 +1,8 @@
-import { isToReview } from '@/utils/fieldReview/fieldReview'
 import { formatMessage } from '@/utils/formatMessage/formatMessage'
-
-import { EditorField } from '@/organisms/EditorField/EditorField'
+import { isToReview } from '@/utils/isToReview/isToReview'
 
 import { DrawLayer } from './DrawLayer/DrawLayer'
+import { EditorField } from './EditorField/EditorField'
 import { editorSheetMessages as messages } from './EditorSheet.messages'
 import type { IEditorSheetProps } from './EditorSheet.types'
 

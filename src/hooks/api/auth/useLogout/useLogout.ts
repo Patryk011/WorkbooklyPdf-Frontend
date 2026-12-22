@@ -9,6 +9,5 @@ export const useLogout = () =>
       await logout()
       await clearPdfCache()
     },
-    // A full page load drops everything the signed-in user had in memory.
     onSuccess: () => window.location.assign('/login'),
   })

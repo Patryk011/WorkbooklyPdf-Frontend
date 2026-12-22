@@ -1,10 +1,8 @@
 import { defineConfig, devices } from '@playwright/test'
 
 const port = 4174
-// The demo lives in a subfolder of github.io, so it is tested in one too.
 const url = `http://localhost:${port}${process.env.DEMO_BASE ?? '/demo-site/'}`
 
-// Needs pnpm demo:build with the same base.
 export default defineConfig({
   testDir: 'e2e-demo',
   outputDir: 'test-results/demo',

@@ -6,7 +6,8 @@
   &.framed {
     align-items: flex-start;
     gap: var(--spacing-8);
-    padding: 9px 3px 9px 11px;
+    padding: calc(var(--spacing-10) - 1px) calc(var(--spacing-4) - 1px) calc(var(--spacing-10) - 1px)
+      calc(var(--spacing-12) - 1px);
     border: 1px solid var(--colors-border-default);
     border-radius: var(--radii-md);
     background-color: var(--colors-background-surface);

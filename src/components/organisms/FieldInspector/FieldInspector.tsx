@@ -1,7 +1,9 @@
-import { changeFieldType, moveField, removeField, updateExercise, updateField } from '@/utils/editConfig/editConfig'
-import { isToReview } from '@/utils/fieldReview/fieldReview'
 import { formatMessage } from '@/utils/formatMessage/formatMessage'
 import { isChoiceField } from '@/utils/isChoiceField/isChoiceField'
+import { isToReview } from '@/utils/isToReview/isToReview'
+import { moveField } from '@/utils/moveField/moveField'
+import { updateExercise } from '@/utils/updateExercise/updateExercise'
+import { updateField } from '@/utils/updateField/updateField'
 
 import type { Box, FieldType } from '@/api/generated/types.gen'
 
@@ -18,6 +20,7 @@ import { TextAreaField } from '@/molecules/TextAreaField/TextAreaField'
 import { AnswerList } from './AnswerList/AnswerList'
 import { fieldTypeNames, fieldInspectorMessages as messages } from './FieldInspector.messages'
 import type { IFieldInspectorProps } from './FieldInspector.types'
+import { changeFieldType, removeField } from './FieldInspector.utils'
 import { OptionList } from './OptionList/OptionList'
 
 import styles from './FieldInspector.module.scss'
@@ -57,10 +60,10 @@ export const FieldInspector = ({ config, exercise, field, onChange }: IFieldInsp
       : change({ explanation })
 
   const positions = [
-    { key: 'x', label: messages.left, prefix: 'x' },
-    { key: 'y', label: messages.top, prefix: 'y' },
-    { key: 'w', label: messages.width, prefix: 'szer.' },
-    { key: 'h', label: messages.height, prefix: 'wys.' },
+    { key: 'x', label: messages.left, prefix: messages.leftPrefix },
+    { key: 'y', label: messages.top, prefix: messages.topPrefix },
+    { key: 'w', label: messages.width, prefix: messages.widthPrefix },
+    { key: 'h', label: messages.height, prefix: messages.heightPrefix },
   ] as const
 
   return (

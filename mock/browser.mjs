@@ -1,5 +1,3 @@
-// The API of the demo site (vite --mode demo): it runs in the page and keeps its state in IndexedDB.
-// Everyone is signed in as "demo", and uploaded files never leave the browser.
 import config from '../demo/everyday-english/config.json'
 import { CProblem, handleRequest } from './api.mjs'
 import { createBook, createUser } from './book.mjs'
@@ -20,7 +18,6 @@ const openStore = async (name, mode) => {
 }
 
 const createDemoState = () => {
-  // A regular account: the DEMO role of the real app cannot add or edit books.
   const user = createUser('demo', 'USER')
   const files = [...config.units, ...config.media].map(({ file }) => [
     file,
@@ -30,7 +27,6 @@ const createDemoState = () => {
   return { userId: user.id, pendingUserId: null, users: [user], books: [book] }
 }
 
-// Without IndexedDB the demo still works until the page is reloaded.
 const loadState = async () => {
   const saved = await openStore('state', 'readonly')
     .then((store) => toPromise(store.get('current')))
@@ -38,8 +34,6 @@ const loadState = async () => {
   return saved ?? createDemoState()
 }
 
-// Files are stored once and apart from the state, which is saved after every answer.
-// They are buffers, because private windows of Safari cannot store a File.
 const storeFile = async (files, { data, name }) => {
   const key = crypto.randomUUID()
   const buffer = await data.arrayBuffer()
@@ -54,7 +48,6 @@ const deleteUnusedFiles = async (usedKeys) => {
   await Promise.all(keys.filter((key) => !usedKeys.has(key)).map((key) => toPromise(store.delete(key))))
 }
 
-// shortcut: two open tabs overwrite each other's changes, fine for a demo.
 const saveState = async (state, method) => {
   try {
     const stored = state.books.flatMap(({ files }) => [...files.values()].map((file) => ({ file, files })))
@@ -114,7 +107,6 @@ window.fetch = async (input, init) => {
   return isApi ? respond(new Request(input, init), url) : networkFetch(input, init)
 }
 
-// uploadBook is the only user of XMLHttpRequest.
 window.XMLHttpRequest = class CDemoUpload extends EventTarget {
   upload = new EventTarget()
   status = 0

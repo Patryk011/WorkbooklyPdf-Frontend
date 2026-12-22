@@ -2,7 +2,8 @@ import { formatMessage } from '@/utils/formatMessage/formatMessage'
 import { toDataAttributes } from '@/utils/toDataAttributes/toDataAttributes'
 
 import { useMediaPlayer } from '@/hooks/useMediaPlayer/useMediaPlayer'
-import { mediaPlayerMessages as messages } from '@/hooks/useMediaPlayer/useMediaPlayer.messages'
+import { mediaPlayerMessages } from '@/hooks/useMediaPlayer/useMediaPlayer.messages'
+import type { IMediaPlayerProps } from '@/hooks/useMediaPlayer/useMediaPlayer.types'
 import { formatPlayTime, formatRate, toRepeatLabel } from '@/hooks/useMediaPlayer/useMediaPlayer.utils'
 
 import { Icon } from '@/atoms/Icon/Icon'
@@ -10,12 +11,12 @@ import { PlayerButton } from '@/atoms/PlayerButton/PlayerButton'
 import { SeekBar } from '@/atoms/SeekBar/SeekBar'
 import { Typography } from '@/atoms/Typography/Typography'
 
-import type { IMediaPlayerProps } from '@/molecules/AudioPlayer/AudioPlayer.types'
-
 import styles from './VideoPlayer.module.scss'
 
-export const VideoPlayer = ({ id, onError, src, title }: IMediaPlayerProps) => {
+export const VideoPlayer = ({ id, messages, onError, src, title }: IMediaPlayerProps) => {
   const player = useMediaPlayer<HTMLVideoElement>()
+  const resolvedMessages = { ...mediaPlayerMessages, ...messages }
+  const rate = formatRate(player.rate)
   const time = `${formatPlayTime(player.currentTime)} / ${formatPlayTime(player.duration)}`
 
   return (
@@ -33,7 +34,7 @@ export const VideoPlayer = ({ id, onError, src, title }: IMediaPlayerProps) => {
           />
           <PlayerButton
             className={styles.play}
-            label={player.isPlaying ? messages.pause : messages.play}
+            label={player.isPlaying ? resolvedMessages.pause : resolvedMessages.play}
             onClick={player.togglePlay}
           >
             <Icon name={player.isPlaying ? 'pause' : 'play'} size={24} />
@@ -42,7 +43,7 @@ export const VideoPlayer = ({ id, onError, src, title }: IMediaPlayerProps) => {
         <SeekBar
           duration={player.duration}
           id={`${id}-seek`}
-          label={messages.seek}
+          label={resolvedMessages.seek}
           range={player.repeat}
           tone="dark"
           value={player.currentTime}
@@ -51,11 +52,11 @@ export const VideoPlayer = ({ id, onError, src, title }: IMediaPlayerProps) => {
         />
         <div className={styles.controls}>
           <div className={styles.buttons}>
-            <PlayerButton className={styles.button} label={messages.backward} onClick={player.seekBackward}>
-              −5 s
+            <PlayerButton className={styles.button} label={resolvedMessages.backward} onClick={player.seekBackward}>
+              {resolvedMessages.backwardShort}
             </PlayerButton>
-            <PlayerButton className={styles.button} label={messages.forward} onClick={player.seekForward}>
-              +5 s
+            <PlayerButton className={styles.button} label={resolvedMessages.forward} onClick={player.seekForward}>
+              {resolvedMessages.forwardShort}
             </PlayerButton>
             <Typography color="inherit" variant="small">
               {time}
@@ -64,15 +65,15 @@ export const VideoPlayer = ({ id, onError, src, title }: IMediaPlayerProps) => {
           <div className={styles.buttons}>
             <PlayerButton
               className={styles.button}
-              label={formatMessage(messages.rate, { rate: formatRate(player.rate) })}
+              label={formatMessage(resolvedMessages.rate, { rate })}
               onClick={player.changeRate}
             >
-              {formatRate(player.rate)}×
+              {formatMessage(resolvedMessages.rateShort, { rate })}
             </PlayerButton>
             <PlayerButton
               className={styles.button}
               isActive={!!player.repeat}
-              label={toRepeatLabel(player.repeat)}
+              label={toRepeatLabel(player.repeat, resolvedMessages)}
               onClick={player.changeRepeat}
             >
               <Icon name="repeat" />

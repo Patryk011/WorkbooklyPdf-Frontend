@@ -1,6 +1,5 @@
 name: Demo
 
-# Publishes the demo site to GitHub Pages. In the repository settings, Pages must use "GitHub Actions" as its source.
 on:
   push:
     branches: [main]
