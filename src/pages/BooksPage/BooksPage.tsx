@@ -1,3 +1,5 @@
+import { isDemoSite } from '@/utils/demoSite/demoSite'
+
 import { useBooks } from '@/hooks/api/books/useBooks/useBooks'
 import { useMe } from '@/hooks/api/me/useMe/useMe'
 import { useModal } from '@/hooks/useModal/useModal'
@@ -7,6 +9,7 @@ import { Typography } from '@/atoms/Typography/Typography'
 
 import { AddBookDialog } from '@/organisms/AddBookDialog/AddBookDialog'
 import { BookRow } from '@/organisms/BookRow/BookRow'
+import { DemoGuide } from '@/organisms/DemoGuide/DemoGuide'
 
 import { booksPageMessages as messages } from './BooksPage.messages'
 import { toCoverTones } from './BooksPage.utils'
@@ -27,6 +30,7 @@ export const BooksPage = () => {
 
   return (
     <>
+      {isDemoSite && <DemoGuide />}
       {books.length ? (
         <>
           <div className={styles.header}>

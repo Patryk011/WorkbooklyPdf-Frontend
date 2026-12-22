@@ -1,4 +1,5 @@
-import { readdir, readFile, writeFile } from 'node:fs/promises'
+import { execFileSync } from 'node:child_process'
+import { copyFile, cp, readdir, readFile, writeFile } from 'node:fs/promises'
 import { join } from 'node:path'
 import { fileURLToPath } from 'node:url'
 
@@ -51,12 +52,39 @@ const pdfAssets = (): Plugin => {
   }
 }
 
+// The public demo: mock/browser.mjs replaces the backend, and the sample books are plain files next to the app.
+const demoSite = (): Plugin => {
+  let outDir = ''
+
+  return {
+    name: 'demo-site',
+    apply: (_, { mode }) => mode === 'demo',
+    configResolved: (config) => {
+      outDir = fromRoot(config.build.outDir)
+    },
+    transformIndexHtml: {
+      order: 'pre',
+      handler: (html) =>
+        html.replace('<script', '<script type="module" src="/mock/browser.mjs"></script>\n    <script'),
+    },
+    async closeBundle() {
+      await cp(fromRoot('./demo/everyday-english'), join(outDir, 'demo/everyday-english'), { recursive: true })
+      execFileSync('zip', ['-qr', join(outDir, 'demo/travel-english.zip'), 'travel-english'], {
+        cwd: fromRoot('./demo'),
+      })
+      // GitHub Pages serves 404.html for unknown paths, which lets the router open deep links.
+      await copyFile(join(outDir, 'index.html'), join(outDir, '404.html'))
+    },
+  }
+}
+
 const apiProxy = { '/api': process.env.API_URL ?? 'http://localhost:8080' }
 
 export default defineConfig({
   plugins: [
     themeCss(),
     pdfAssets(),
+    demoSite(),
     tanstackRouter({
       autoCodeSplitting: true,
       generatedRouteTree: './src/router/routeTree.gen.ts',

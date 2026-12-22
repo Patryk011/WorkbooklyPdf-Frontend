@@ -1,9 +1,12 @@
 import { useNavigate } from '@tanstack/react-router'
 
+import { isDemoSite } from '@/utils/demoSite/demoSite'
+
 import { useLogout } from '@/hooks/api/auth/useLogout/useLogout'
 import { useMe } from '@/hooks/api/me/useMe/useMe'
 
 import { Icon } from '@/atoms/Icon/Icon'
+import { Tag } from '@/atoms/Tag/Tag'
 import { Typography } from '@/atoms/Typography/Typography'
 
 import { Menu } from '@/molecules/Menu/Menu'
@@ -19,6 +22,9 @@ export const UserMenu = () => {
 
   if (!me) {
     return null
+  }
+  if (isDemoSite) {
+    return <Tag tone="info">{userMenuMessages.demo}</Tag>
   }
 
   const totpItem = { label: userMenuMessages.totp, onSelect: () => void navigate({ to: '/account/totp' }) }

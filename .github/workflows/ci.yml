@@ -6,6 +6,7 @@ on:
       - api/**
       - demo/**
       - e2e/**
+      - e2e-demo/**
       - mock/**
       - public/**
       - scripts/**

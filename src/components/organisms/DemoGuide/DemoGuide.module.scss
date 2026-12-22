@@ -1,0 +1,19 @@
+.demoGuide {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-12);
+  margin-bottom: var(--spacing-24);
+  padding: var(--spacing-20);
+  border: 1px solid var(--colors-border-default);
+  border-radius: var(--radii-lg);
+  background-color: var(--colors-background-surface);
+}
+
+.steps {
+  padding-left: var(--spacing-20);
+  list-style: decimal;
+}
+
+.download {
+  align-self: flex-start;
+}
