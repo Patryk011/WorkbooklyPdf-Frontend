@@ -449,8 +449,8 @@ export type GetBooksResponse = GetBooksResponses[keyof GetBooksResponses];
 
 export type CreateBookData = {
     body?: {
-        config?: Blob | File;
-        files?: Array<Blob | File>;
+        config: Blob | File;
+        files: Array<Blob | File>;
     };
     path?: never;
     query?: never;

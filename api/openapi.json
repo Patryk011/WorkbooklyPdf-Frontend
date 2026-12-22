@@ -147,7 +147,8 @@
                 "properties": {
                   "config": { "type": "string", "format": "binary" },
                   "files": { "type": "array", "items": { "type": "string", "format": "binary" } }
-                }
+                },
+                "required": ["config", "files"]
               }
             }
           }
