@@ -4,40 +4,16 @@
  * Workbookly API
  * OpenAPI spec version: 0.1.0
  */
-import {
-  useMutation,
-  useQuery
-} from '@tanstack/react-query';
-import type {
-  DataTag,
-  DefinedInitialDataOptions,
-  DefinedUseQueryResult,
-  MutationFunction,
-  QueryClient,
-  QueryFunction,
-  QueryKey,
-  UndefinedInitialDataOptions,
-  UseMutationOptions,
-  UseMutationResult,
-  UseQueryOptions,
-  UseQueryResult
-} from '@tanstack/react-query';
-
 import type {
   ExerciseCheck,
   FieldExplanation,
   GetAnswersParams,
-  ProblemResponse,
   SaveAnswersRequest,
   SaveAnswersResponse,
   UnitAnswers
 } from '../model';
 
 import { request } from '../../request/request';
-
-
-type SecondParameter<T extends (...args: never) => unknown> = Parameters<T>[1];
-
 
 const getHeaders = (...sources: (RequestInit['headers'] | Record<string, string | number | boolean | bigint | readonly string[] | undefined>)[]) => {
   const seen = new Set<string>();
@@ -57,22 +33,6 @@ const getHeaders = (...sources: (RequestInit['headers'] | Record<string, string 
     layers.push(layer);
   }
   return Object.fromEntries(layers.reverse().flat()) as Extract<RequestInit['headers'], Record<string, unknown>>;
-};
-
-
-const withQueryKey = <T extends object, K>(query: T, queryKey: K): T & { queryKey: K } => {
-  const result = { queryKey } as T & { queryKey: K };
-  for (const key of Object.keys(query)) {
-    // The explicit queryKey always wins, matching the previous
-    // `{ ...query, queryKey }` spread where it was set last.
-    if (key === 'queryKey') continue;
-    Object.defineProperty(result, key, {
-      enumerable: true,
-      configurable: true,
-      get: () => (query as Record<string, unknown>)[key],
-    });
-  }
-  return result;
 };
 
 export const getGetAnswersUrl = (bookId: string,
@@ -104,86 +64,6 @@ export const getAnswers = async (bookId: string,
 );}
 
 
-
-
-
-export const getGetAnswersQueryKey = (bookId: string,
-    params?: GetAnswersParams,) => {
-    const queryKey = [
-    `/api/books/${bookId}/answers`, ...(params ? [params] : [])
-    ] as const;
-    return queryKey as DataTag<typeof queryKey, Awaited<ReturnType<typeof getAnswers>>, ProblemResponse>;
-    }
-
-
-export const getGetAnswersQueryOptions = <TData = Awaited<ReturnType<typeof getAnswers>>, TError = ProblemResponse>(bookId: string,
-    params: GetAnswersParams, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof getAnswers>>, TError, TData>>, request?: SecondParameter<typeof request>}
-) => {
-
-const {query: queryOptions, request: requestOptions} = options ?? {};
-
-  const queryKey =  queryOptions?.queryKey ?? getGetAnswersQueryKey(bookId,params);
-
-
-
-    const queryFn: QueryFunction<Awaited<ReturnType<typeof getAnswers>>> = ({ signal }) => getAnswers(bookId,params, { signal, ...requestOptions });
-
-
-
-
-
-   return  { queryKey, queryFn, enabled: bookId !== null && bookId !== undefined, ...queryOptions} as UseQueryOptions<Awaited<ReturnType<typeof getAnswers>>, TError, TData> & { queryKey: DataTag<QueryKey, Awaited<ReturnType<typeof getAnswers>>, TError> }
-}
-
-export type GetAnswersQueryResult = NonNullable<Awaited<ReturnType<typeof getAnswers>>>
-export type GetAnswersQueryError = ProblemResponse
-
-
-export function useGetAnswers<TData = Awaited<ReturnType<typeof getAnswers>>, TError = ProblemResponse>(
- bookId: string,
-    params: GetAnswersParams, options: { query:Partial<UseQueryOptions<Awaited<ReturnType<typeof getAnswers>>, TError, TData>> & Pick<
-        DefinedInitialDataOptions<
-          Awaited<ReturnType<typeof getAnswers>>,
-          TError,
-          Awaited<ReturnType<typeof getAnswers>>
-        > , 'initialData'
-      >, request?: SecondParameter<typeof request>}
- , queryClient?: QueryClient
-  ):  DefinedUseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, Awaited<ReturnType<typeof getAnswers>>, TError> }
-export function useGetAnswers<TData = Awaited<ReturnType<typeof getAnswers>>, TError = ProblemResponse>(
- bookId: string,
-    params: GetAnswersParams, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof getAnswers>>, TError, TData>> & Pick<
-        UndefinedInitialDataOptions<
-          Awaited<ReturnType<typeof getAnswers>>,
-          TError,
-          Awaited<ReturnType<typeof getAnswers>>
-        > , 'initialData'
-      >, request?: SecondParameter<typeof request>}
- , queryClient?: QueryClient
-  ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, Awaited<ReturnType<typeof getAnswers>>, TError> }
-export function useGetAnswers<TData = Awaited<ReturnType<typeof getAnswers>>, TError = ProblemResponse>(
- bookId: string,
-    params: GetAnswersParams, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof getAnswers>>, TError, TData>>, request?: SecondParameter<typeof request>}
- , queryClient?: QueryClient
-  ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, Awaited<ReturnType<typeof getAnswers>>, TError> }
-export function useGetAnswers<TData = Awaited<ReturnType<typeof getAnswers>>, TError = ProblemResponse>(
- bookId: string,
-    params: GetAnswersParams, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof getAnswers>>, TError, TData>>, request?: SecondParameter<typeof request>}
- , queryClient?: QueryClient
- ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, Awaited<ReturnType<typeof getAnswers>>, TError> } {
-
-  const queryOptions = getGetAnswersQueryOptions(bookId,params,options)
-
-  const query = useQuery(queryOptions, queryClient) as  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, Awaited<ReturnType<typeof getAnswers>>, TError> };
-
-  return withQueryKey(query, queryOptions.queryKey);
-}
-
-
-
-
-
-
 export const getSaveAnswersUrl = (bookId: string,) => {
 
 
@@ -208,55 +88,7 @@ export const saveAnswers = async (bookId: string,
 );}
 
 
-
-
-
-export const getSaveAnswersMutationKey = () => ['saveAnswers'] as const;
-
-export const getSaveAnswersMutationOptions = <TError = ProblemResponse,
-    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof saveAnswers>>, TError,SaveAnswersMutationVariables, TContext>, request?: SecondParameter<typeof request>}
-): UseMutationOptions<Awaited<ReturnType<typeof saveAnswers>>, TError,SaveAnswersMutationVariables, TContext> => {
-
-const mutationKey = getSaveAnswersMutationKey();
-const {mutation: mutationOptions, request: requestOptions} = options ?
-      options.mutation && 'mutationKey' in options.mutation && options.mutation.mutationKey ?
-      options
-      : {...options, mutation: {...options.mutation, mutationKey}}
-      : {mutation: { mutationKey, }, request: undefined};
-
-
-
-
-      const mutationFn: MutationFunction<Awaited<ReturnType<typeof saveAnswers>>, SaveAnswersMutationVariables> = (props) => {
-          const {bookId,data} = props ?? {};
-
-          return  saveAnswers(bookId,data,requestOptions)
-        }
-
-
-
-
-
-
-  return  { mutationFn, ...mutationOptions }}
-
-    export type SaveAnswersMutationResult = NonNullable<Awaited<ReturnType<typeof saveAnswers>>>
-    export type SaveAnswersMutationBody = SaveAnswersRequest
-    export type SaveAnswersMutationError = ProblemResponse
-    export type SaveAnswersMutationVariables = {bookId: string;data: SaveAnswersRequest}
-
-    /** Upserts the listed fields only. Changing a value resets its isCorrect to null. */
-export const useSaveAnswers = <TError = ProblemResponse,
-    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof saveAnswers>>, TError,SaveAnswersMutationVariables, TContext>, request?: SecondParameter<typeof request>}
- , queryClient?: QueryClient): UseMutationResult<
-        Awaited<ReturnType<typeof saveAnswers>>,
-        TError,
-        SaveAnswersMutationVariables,
-        TContext
-      > => {
-      return useMutation(getSaveAnswersMutationOptions(options), queryClient);
-    }
-    export const getCheckExerciseUrl = (bookId: string,
+export const getCheckExerciseUrl = (bookId: string,
     exerciseId: string,) => {
 
 
@@ -278,54 +110,7 @@ export const checkExercise = async (bookId: string,
 );}
 
 
-
-
-
-export const getCheckExerciseMutationKey = () => ['checkExercise'] as const;
-
-export const getCheckExerciseMutationOptions = <TError = ProblemResponse,
-    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof checkExercise>>, TError,CheckExerciseMutationVariables, TContext>, request?: SecondParameter<typeof request>}
-): UseMutationOptions<Awaited<ReturnType<typeof checkExercise>>, TError,CheckExerciseMutationVariables, TContext> => {
-
-const mutationKey = getCheckExerciseMutationKey();
-const {mutation: mutationOptions, request: requestOptions} = options ?
-      options.mutation && 'mutationKey' in options.mutation && options.mutation.mutationKey ?
-      options
-      : {...options, mutation: {...options.mutation, mutationKey}}
-      : {mutation: { mutationKey, }, request: undefined};
-
-
-
-
-      const mutationFn: MutationFunction<Awaited<ReturnType<typeof checkExercise>>, CheckExerciseMutationVariables> = (props) => {
-          const {bookId,exerciseId} = props ?? {};
-
-          return  checkExercise(bookId,exerciseId,requestOptions)
-        }
-
-
-
-
-
-
-  return  { mutationFn, ...mutationOptions }}
-
-    export type CheckExerciseMutationResult = NonNullable<Awaited<ReturnType<typeof checkExercise>>>
-
-    export type CheckExerciseMutationError = ProblemResponse
-    export type CheckExerciseMutationVariables = {bookId: string;exerciseId: string}
-
-    export const useCheckExercise = <TError = ProblemResponse,
-    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof checkExercise>>, TError,CheckExerciseMutationVariables, TContext>, request?: SecondParameter<typeof request>}
- , queryClient?: QueryClient): UseMutationResult<
-        Awaited<ReturnType<typeof checkExercise>>,
-        TError,
-        CheckExerciseMutationVariables,
-        TContext
-      > => {
-      return useMutation(getCheckExerciseMutationOptions(options), queryClient);
-    }
-    export const getGetExplanationsUrl = (bookId: string,
+export const getGetExplanationsUrl = (bookId: string,
     exerciseId: string,) => {
 
 
@@ -348,89 +133,5 @@ export const getExplanations = async (bookId: string,
 
   }
 );}
-
-
-
-
-
-export const getGetExplanationsQueryKey = (bookId: string,
-    exerciseId: string,) => {
-    const queryKey = [
-    `/api/books/${bookId}/exercises/${exerciseId}/explanations`
-    ] as const;
-    return queryKey as DataTag<typeof queryKey, Awaited<ReturnType<typeof getExplanations>>, ProblemResponse>;
-    }
-
-
-export const getGetExplanationsQueryOptions = <TData = Awaited<ReturnType<typeof getExplanations>>, TError = ProblemResponse>(bookId: string,
-    exerciseId: string, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof getExplanations>>, TError, TData>>, request?: SecondParameter<typeof request>}
-) => {
-
-const {query: queryOptions, request: requestOptions} = options ?? {};
-
-  const queryKey =  queryOptions?.queryKey ?? getGetExplanationsQueryKey(bookId,exerciseId);
-
-
-
-    const queryFn: QueryFunction<Awaited<ReturnType<typeof getExplanations>>> = ({ signal }) => getExplanations(bookId,exerciseId, { signal, ...requestOptions });
-
-
-
-
-
-   return  { queryKey, queryFn, enabled: bookId !== null && bookId !== undefined && exerciseId !== null && exerciseId !== undefined, ...queryOptions} as UseQueryOptions<Awaited<ReturnType<typeof getExplanations>>, TError, TData> & { queryKey: DataTag<QueryKey, Awaited<ReturnType<typeof getExplanations>>, TError> }
-}
-
-export type GetExplanationsQueryResult = NonNullable<Awaited<ReturnType<typeof getExplanations>>>
-export type GetExplanationsQueryError = ProblemResponse
-
-
-/** Correct answers and explanations. 409 NOT_CHECKED before the first check. */
-export function useGetExplanations<TData = Awaited<ReturnType<typeof getExplanations>>, TError = ProblemResponse>(
- bookId: string,
-    exerciseId: string, options: { query:Partial<UseQueryOptions<Awaited<ReturnType<typeof getExplanations>>, TError, TData>> & Pick<
-        DefinedInitialDataOptions<
-          Awaited<ReturnType<typeof getExplanations>>,
-          TError,
-          Awaited<ReturnType<typeof getExplanations>>
-        > , 'initialData'
-      >, request?: SecondParameter<typeof request>}
- , queryClient?: QueryClient
-  ):  DefinedUseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, Awaited<ReturnType<typeof getExplanations>>, TError> }
-/** Correct answers and explanations. 409 NOT_CHECKED before the first check. */
-export function useGetExplanations<TData = Awaited<ReturnType<typeof getExplanations>>, TError = ProblemResponse>(
- bookId: string,
-    exerciseId: string, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof getExplanations>>, TError, TData>> & Pick<
-        UndefinedInitialDataOptions<
-          Awaited<ReturnType<typeof getExplanations>>,
-          TError,
-          Awaited<ReturnType<typeof getExplanations>>
-        > , 'initialData'
-      >, request?: SecondParameter<typeof request>}
- , queryClient?: QueryClient
-  ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, Awaited<ReturnType<typeof getExplanations>>, TError> }
-/** Correct answers and explanations. 409 NOT_CHECKED before the first check. */
-export function useGetExplanations<TData = Awaited<ReturnType<typeof getExplanations>>, TError = ProblemResponse>(
- bookId: string,
-    exerciseId: string, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof getExplanations>>, TError, TData>>, request?: SecondParameter<typeof request>}
- , queryClient?: QueryClient
-  ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, Awaited<ReturnType<typeof getExplanations>>, TError> }
-/** Correct answers and explanations. 409 NOT_CHECKED before the first check. */
-export function useGetExplanations<TData = Awaited<ReturnType<typeof getExplanations>>, TError = ProblemResponse>(
- bookId: string,
-    exerciseId: string, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof getExplanations>>, TError, TData>>, request?: SecondParameter<typeof request>}
- , queryClient?: QueryClient
- ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, Awaited<ReturnType<typeof getExplanations>>, TError> } {
-
-  const queryOptions = getGetExplanationsQueryOptions(bookId,exerciseId,options)
-
-  const query = useQuery(queryOptions, queryClient) as  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, Awaited<ReturnType<typeof getExplanations>>, TError> };
-
-  return withQueryKey(query, queryOptions.queryKey);
-}
-
-
-
-
 
 

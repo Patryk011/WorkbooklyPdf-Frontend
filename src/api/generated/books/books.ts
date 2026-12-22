@@ -4,25 +4,6 @@
  * Workbookly API
  * OpenAPI spec version: 0.1.0
  */
-import {
-  useMutation,
-  useQuery
-} from '@tanstack/react-query';
-import type {
-  DataTag,
-  DefinedInitialDataOptions,
-  DefinedUseQueryResult,
-  MutationFunction,
-  QueryClient,
-  QueryFunction,
-  QueryKey,
-  UndefinedInitialDataOptions,
-  UseMutationOptions,
-  UseMutationResult,
-  UseQueryOptions,
-  UseQueryResult
-} from '@tanstack/react-query';
-
 import type {
   AnswersBackup,
   BookConfigResponse,
@@ -32,17 +13,12 @@ import type {
   CreateBookBody,
   GetFullBookConfigParams,
   LatestBackup,
-  ProblemResponse,
   SaveBookConfigRequest,
   SignedUrl,
   UnitProgress
 } from '../model';
 
 import { request } from '../../request/request';
-
-
-type SecondParameter<T extends (...args: never) => unknown> = Parameters<T>[1];
-
 
 const getHeaders = (...sources: (RequestInit['headers'] | Record<string, string | number | boolean | bigint | readonly string[] | undefined>)[]) => {
   const seen = new Set<string>();
@@ -64,21 +40,11 @@ const getHeaders = (...sources: (RequestInit['headers'] | Record<string, string 
   return Object.fromEntries(layers.reverse().flat()) as Extract<RequestInit['headers'], Record<string, unknown>>;
 };
 
-
-const withQueryKey = <T extends object, K>(query: T, queryKey: K): T & { queryKey: K } => {
-  const result = { queryKey } as T & { queryKey: K };
-  for (const key of Object.keys(query)) {
-    // The explicit queryKey always wins, matching the previous
-    // `{ ...query, queryKey }` spread where it was set last.
-    if (key === 'queryKey') continue;
-    Object.defineProperty(result, key, {
-      enumerable: true,
-      configurable: true,
-      get: () => (query as Record<string, unknown>)[key],
-    });
-  }
-  return result;
-};
+const jsonRequestOptions = <Method extends string>(method: Method, body: unknown, headers: globalThis.Parameters<typeof getHeaders>[number]) => ({
+  method,
+  headers: getHeaders({ 'Content-Type': 'application/json' }, headers),
+  body: JSON.stringify(body),
+});
 
 export const getGetBooksUrl = () => {
 
@@ -98,80 +64,6 @@ export const getBooks = async ( options?: Parameters<typeof request>[1]): Promis
 
   }
 );}
-
-
-
-
-
-export const getGetBooksQueryKey = () => {
-    const queryKey = [
-    `/api/books`
-    ] as const;
-    return queryKey as DataTag<typeof queryKey, Awaited<ReturnType<typeof getBooks>>, ProblemResponse>;
-    }
-
-
-export const getGetBooksQueryOptions = <TData = Awaited<ReturnType<typeof getBooks>>, TError = ProblemResponse>( options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof getBooks>>, TError, TData>>, request?: SecondParameter<typeof request>}
-) => {
-
-const {query: queryOptions, request: requestOptions} = options ?? {};
-
-  const queryKey =  queryOptions?.queryKey ?? getGetBooksQueryKey();
-
-
-
-    const queryFn: QueryFunction<Awaited<ReturnType<typeof getBooks>>> = ({ signal }) => getBooks({ signal, ...requestOptions });
-
-
-
-
-
-   return  { queryKey, queryFn, ...queryOptions} as UseQueryOptions<Awaited<ReturnType<typeof getBooks>>, TError, TData> & { queryKey: DataTag<QueryKey, Awaited<ReturnType<typeof getBooks>>, TError> }
-}
-
-export type GetBooksQueryResult = NonNullable<Awaited<ReturnType<typeof getBooks>>>
-export type GetBooksQueryError = ProblemResponse
-
-
-export function useGetBooks<TData = Awaited<ReturnType<typeof getBooks>>, TError = ProblemResponse>(
-  options: { query:Partial<UseQueryOptions<Awaited<ReturnType<typeof getBooks>>, TError, TData>> & Pick<
-        DefinedInitialDataOptions<
-          Awaited<ReturnType<typeof getBooks>>,
-          TError,
-          Awaited<ReturnType<typeof getBooks>>
-        > , 'initialData'
-      >, request?: SecondParameter<typeof request>}
- , queryClient?: QueryClient
-  ):  DefinedUseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, Awaited<ReturnType<typeof getBooks>>, TError> }
-export function useGetBooks<TData = Awaited<ReturnType<typeof getBooks>>, TError = ProblemResponse>(
-  options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof getBooks>>, TError, TData>> & Pick<
-        UndefinedInitialDataOptions<
-          Awaited<ReturnType<typeof getBooks>>,
-          TError,
-          Awaited<ReturnType<typeof getBooks>>
-        > , 'initialData'
-      >, request?: SecondParameter<typeof request>}
- , queryClient?: QueryClient
-  ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, Awaited<ReturnType<typeof getBooks>>, TError> }
-export function useGetBooks<TData = Awaited<ReturnType<typeof getBooks>>, TError = ProblemResponse>(
-  options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof getBooks>>, TError, TData>>, request?: SecondParameter<typeof request>}
- , queryClient?: QueryClient
-  ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, Awaited<ReturnType<typeof getBooks>>, TError> }
-export function useGetBooks<TData = Awaited<ReturnType<typeof getBooks>>, TError = ProblemResponse>(
-  options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof getBooks>>, TError, TData>>, request?: SecondParameter<typeof request>}
- , queryClient?: QueryClient
- ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, Awaited<ReturnType<typeof getBooks>>, TError> } {
-
-  const queryOptions = getGetBooksQueryOptions(options)
-
-  const query = useQuery(queryOptions, queryClient) as  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, Awaited<ReturnType<typeof getBooks>>, TError> };
-
-  return withQueryKey(query, queryOptions.queryKey);
-}
-
-
-
-
 
 
 export const getCreateBookUrl = () => {
@@ -197,54 +89,7 @@ createBookBody.files.forEach(value => formData.append(`files`, value));
 );}
 
 
-
-
-
-export const getCreateBookMutationKey = () => ['createBook'] as const;
-
-export const getCreateBookMutationOptions = <TError = ProblemResponse,
-    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof createBook>>, TError,CreateBookMutationVariables, TContext>, request?: SecondParameter<typeof request>}
-): UseMutationOptions<Awaited<ReturnType<typeof createBook>>, TError,CreateBookMutationVariables, TContext> => {
-
-const mutationKey = getCreateBookMutationKey();
-const {mutation: mutationOptions, request: requestOptions} = options ?
-      options.mutation && 'mutationKey' in options.mutation && options.mutation.mutationKey ?
-      options
-      : {...options, mutation: {...options.mutation, mutationKey}}
-      : {mutation: { mutationKey, }, request: undefined};
-
-
-
-
-      const mutationFn: MutationFunction<Awaited<ReturnType<typeof createBook>>, CreateBookMutationVariables> = (props) => {
-          const {data} = props ?? {};
-
-          return  createBook(data,requestOptions)
-        }
-
-
-
-
-
-
-  return  { mutationFn, ...mutationOptions }}
-
-    export type CreateBookMutationResult = NonNullable<Awaited<ReturnType<typeof createBook>>>
-    export type CreateBookMutationBody = CreateBookBody
-    export type CreateBookMutationError = ProblemResponse
-    export type CreateBookMutationVariables = {data: CreateBookBody}
-
-    export const useCreateBook = <TError = ProblemResponse,
-    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof createBook>>, TError,CreateBookMutationVariables, TContext>, request?: SecondParameter<typeof request>}
- , queryClient?: QueryClient): UseMutationResult<
-        Awaited<ReturnType<typeof createBook>>,
-        TError,
-        CreateBookMutationVariables,
-        TContext
-      > => {
-      return useMutation(getCreateBookMutationOptions(options), queryClient);
-    }
-    export const getDeleteBookUrl = (bookId: string,) => {
+export const getDeleteBookUrl = (bookId: string,) => {
 
 
 
@@ -264,54 +109,7 @@ export const deleteBook = async (bookId: string, options?: Parameters<typeof req
 );}
 
 
-
-
-
-export const getDeleteBookMutationKey = () => ['deleteBook'] as const;
-
-export const getDeleteBookMutationOptions = <TError = ProblemResponse,
-    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof deleteBook>>, TError,DeleteBookMutationVariables, TContext>, request?: SecondParameter<typeof request>}
-): UseMutationOptions<Awaited<ReturnType<typeof deleteBook>>, TError,DeleteBookMutationVariables, TContext> => {
-
-const mutationKey = getDeleteBookMutationKey();
-const {mutation: mutationOptions, request: requestOptions} = options ?
-      options.mutation && 'mutationKey' in options.mutation && options.mutation.mutationKey ?
-      options
-      : {...options, mutation: {...options.mutation, mutationKey}}
-      : {mutation: { mutationKey, }, request: undefined};
-
-
-
-
-      const mutationFn: MutationFunction<Awaited<ReturnType<typeof deleteBook>>, DeleteBookMutationVariables> = (props) => {
-          const {bookId} = props ?? {};
-
-          return  deleteBook(bookId,requestOptions)
-        }
-
-
-
-
-
-
-  return  { mutationFn, ...mutationOptions }}
-
-    export type DeleteBookMutationResult = NonNullable<Awaited<ReturnType<typeof deleteBook>>>
-
-    export type DeleteBookMutationError = ProblemResponse
-    export type DeleteBookMutationVariables = {bookId: string}
-
-    export const useDeleteBook = <TError = ProblemResponse,
-    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof deleteBook>>, TError,DeleteBookMutationVariables, TContext>, request?: SecondParameter<typeof request>}
- , queryClient?: QueryClient): UseMutationResult<
-        Awaited<ReturnType<typeof deleteBook>>,
-        TError,
-        DeleteBookMutationVariables,
-        TContext
-      > => {
-      return useMutation(getDeleteBookMutationOptions(options), queryClient);
-    }
-    export const getExportAnswersUrl = (bookId: string,) => {
+export const getExportAnswersUrl = (bookId: string,) => {
 
 
 
@@ -331,80 +129,6 @@ export const exportAnswers = async (bookId: string, options?: Parameters<typeof 
 );}
 
 
-
-
-
-export const getExportAnswersQueryKey = (bookId: string,) => {
-    const queryKey = [
-    `/api/books/${bookId}/export`
-    ] as const;
-    return queryKey as DataTag<typeof queryKey, Awaited<ReturnType<typeof exportAnswers>>, ProblemResponse>;
-    }
-
-
-export const getExportAnswersQueryOptions = <TData = Awaited<ReturnType<typeof exportAnswers>>, TError = ProblemResponse>(bookId: string, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof exportAnswers>>, TError, TData>>, request?: SecondParameter<typeof request>}
-) => {
-
-const {query: queryOptions, request: requestOptions} = options ?? {};
-
-  const queryKey =  queryOptions?.queryKey ?? getExportAnswersQueryKey(bookId);
-
-
-
-    const queryFn: QueryFunction<Awaited<ReturnType<typeof exportAnswers>>> = ({ signal }) => exportAnswers(bookId, { signal, ...requestOptions });
-
-
-
-
-
-   return  { queryKey, queryFn, enabled: bookId !== null && bookId !== undefined, ...queryOptions} as UseQueryOptions<Awaited<ReturnType<typeof exportAnswers>>, TError, TData> & { queryKey: DataTag<QueryKey, Awaited<ReturnType<typeof exportAnswers>>, TError> }
-}
-
-export type ExportAnswersQueryResult = NonNullable<Awaited<ReturnType<typeof exportAnswers>>>
-export type ExportAnswersQueryError = ProblemResponse
-
-
-export function useExportAnswers<TData = Awaited<ReturnType<typeof exportAnswers>>, TError = ProblemResponse>(
- bookId: string, options: { query:Partial<UseQueryOptions<Awaited<ReturnType<typeof exportAnswers>>, TError, TData>> & Pick<
-        DefinedInitialDataOptions<
-          Awaited<ReturnType<typeof exportAnswers>>,
-          TError,
-          Awaited<ReturnType<typeof exportAnswers>>
-        > , 'initialData'
-      >, request?: SecondParameter<typeof request>}
- , queryClient?: QueryClient
-  ):  DefinedUseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, Awaited<ReturnType<typeof exportAnswers>>, TError> }
-export function useExportAnswers<TData = Awaited<ReturnType<typeof exportAnswers>>, TError = ProblemResponse>(
- bookId: string, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof exportAnswers>>, TError, TData>> & Pick<
-        UndefinedInitialDataOptions<
-          Awaited<ReturnType<typeof exportAnswers>>,
-          TError,
-          Awaited<ReturnType<typeof exportAnswers>>
-        > , 'initialData'
-      >, request?: SecondParameter<typeof request>}
- , queryClient?: QueryClient
-  ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, Awaited<ReturnType<typeof exportAnswers>>, TError> }
-export function useExportAnswers<TData = Awaited<ReturnType<typeof exportAnswers>>, TError = ProblemResponse>(
- bookId: string, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof exportAnswers>>, TError, TData>>, request?: SecondParameter<typeof request>}
- , queryClient?: QueryClient
-  ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, Awaited<ReturnType<typeof exportAnswers>>, TError> }
-export function useExportAnswers<TData = Awaited<ReturnType<typeof exportAnswers>>, TError = ProblemResponse>(
- bookId: string, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof exportAnswers>>, TError, TData>>, request?: SecondParameter<typeof request>}
- , queryClient?: QueryClient
- ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, Awaited<ReturnType<typeof exportAnswers>>, TError> } {
-
-  const queryOptions = getExportAnswersQueryOptions(bookId,options)
-
-  const query = useQuery(queryOptions, queryClient) as  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, Awaited<ReturnType<typeof exportAnswers>>, TError> };
-
-  return withQueryKey(query, queryOptions.queryKey);
-}
-
-
-
-
-
-
 export const getImportAnswersUrl = (bookId: string,) => {
 
 
@@ -419,61 +143,12 @@ export const importAnswers = async (bookId: string,
   return request<void>(getImportAnswersUrl(bookId),
   {
     ...options,
-    method: 'POST',
-    headers: getHeaders({ 'Content-Type': 'application/json' }, options?.headers),
-    body: JSON.stringify(answersBackup)
+    ...jsonRequestOptions('POST', answersBackup, options?.headers)
   }
 );}
 
 
-
-
-
-export const getImportAnswersMutationKey = () => ['importAnswers'] as const;
-
-export const getImportAnswersMutationOptions = <TError = ProblemResponse,
-    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof importAnswers>>, TError,ImportAnswersMutationVariables, TContext>, request?: SecondParameter<typeof request>}
-): UseMutationOptions<Awaited<ReturnType<typeof importAnswers>>, TError,ImportAnswersMutationVariables, TContext> => {
-
-const mutationKey = getImportAnswersMutationKey();
-const {mutation: mutationOptions, request: requestOptions} = options ?
-      options.mutation && 'mutationKey' in options.mutation && options.mutation.mutationKey ?
-      options
-      : {...options, mutation: {...options.mutation, mutationKey}}
-      : {mutation: { mutationKey, }, request: undefined};
-
-
-
-
-      const mutationFn: MutationFunction<Awaited<ReturnType<typeof importAnswers>>, ImportAnswersMutationVariables> = (props) => {
-          const {bookId,data} = props ?? {};
-
-          return  importAnswers(bookId,data,requestOptions)
-        }
-
-
-
-
-
-
-  return  { mutationFn, ...mutationOptions }}
-
-    export type ImportAnswersMutationResult = NonNullable<Awaited<ReturnType<typeof importAnswers>>>
-    export type ImportAnswersMutationBody = AnswersBackup
-    export type ImportAnswersMutationError = ProblemResponse
-    export type ImportAnswersMutationVariables = {bookId: string;data: AnswersBackup}
-
-    export const useImportAnswers = <TError = ProblemResponse,
-    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof importAnswers>>, TError,ImportAnswersMutationVariables, TContext>, request?: SecondParameter<typeof request>}
- , queryClient?: QueryClient): UseMutationResult<
-        Awaited<ReturnType<typeof importAnswers>>,
-        TError,
-        ImportAnswersMutationVariables,
-        TContext
-      > => {
-      return useMutation(getImportAnswersMutationOptions(options), queryClient);
-    }
-    export const getGetBookConfigUrl = (bookId: string,) => {
+export const getGetBookConfigUrl = (bookId: string,) => {
 
 
 
@@ -496,84 +171,6 @@ export const getBookConfig = async (bookId: string, options?: Parameters<typeof 
 );}
 
 
-
-
-
-export const getGetBookConfigQueryKey = (bookId: string,) => {
-    const queryKey = [
-    `/api/books/${bookId}/config`
-    ] as const;
-    return queryKey as DataTag<typeof queryKey, Awaited<ReturnType<typeof getBookConfig>>, ProblemResponse>;
-    }
-
-
-export const getGetBookConfigQueryOptions = <TData = Awaited<ReturnType<typeof getBookConfig>>, TError = ProblemResponse>(bookId: string, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof getBookConfig>>, TError, TData>>, request?: SecondParameter<typeof request>}
-) => {
-
-const {query: queryOptions, request: requestOptions} = options ?? {};
-
-  const queryKey =  queryOptions?.queryKey ?? getGetBookConfigQueryKey(bookId);
-
-
-
-    const queryFn: QueryFunction<Awaited<ReturnType<typeof getBookConfig>>> = ({ signal }) => getBookConfig(bookId, { signal, ...requestOptions });
-
-
-
-
-
-   return  { queryKey, queryFn, enabled: bookId !== null && bookId !== undefined, ...queryOptions} as UseQueryOptions<Awaited<ReturnType<typeof getBookConfig>>, TError, TData> & { queryKey: DataTag<QueryKey, Awaited<ReturnType<typeof getBookConfig>>, TError> }
-}
-
-export type GetBookConfigQueryResult = NonNullable<Awaited<ReturnType<typeof getBookConfig>>>
-export type GetBookConfigQueryError = ProblemResponse
-
-
-/** Config without answers and field explanations. */
-export function useGetBookConfig<TData = Awaited<ReturnType<typeof getBookConfig>>, TError = ProblemResponse>(
- bookId: string, options: { query:Partial<UseQueryOptions<Awaited<ReturnType<typeof getBookConfig>>, TError, TData>> & Pick<
-        DefinedInitialDataOptions<
-          Awaited<ReturnType<typeof getBookConfig>>,
-          TError,
-          Awaited<ReturnType<typeof getBookConfig>>
-        > , 'initialData'
-      >, request?: SecondParameter<typeof request>}
- , queryClient?: QueryClient
-  ):  DefinedUseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, Awaited<ReturnType<typeof getBookConfig>>, TError> }
-/** Config without answers and field explanations. */
-export function useGetBookConfig<TData = Awaited<ReturnType<typeof getBookConfig>>, TError = ProblemResponse>(
- bookId: string, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof getBookConfig>>, TError, TData>> & Pick<
-        UndefinedInitialDataOptions<
-          Awaited<ReturnType<typeof getBookConfig>>,
-          TError,
-          Awaited<ReturnType<typeof getBookConfig>>
-        > , 'initialData'
-      >, request?: SecondParameter<typeof request>}
- , queryClient?: QueryClient
-  ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, Awaited<ReturnType<typeof getBookConfig>>, TError> }
-/** Config without answers and field explanations. */
-export function useGetBookConfig<TData = Awaited<ReturnType<typeof getBookConfig>>, TError = ProblemResponse>(
- bookId: string, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof getBookConfig>>, TError, TData>>, request?: SecondParameter<typeof request>}
- , queryClient?: QueryClient
-  ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, Awaited<ReturnType<typeof getBookConfig>>, TError> }
-/** Config without answers and field explanations. */
-export function useGetBookConfig<TData = Awaited<ReturnType<typeof getBookConfig>>, TError = ProblemResponse>(
- bookId: string, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof getBookConfig>>, TError, TData>>, request?: SecondParameter<typeof request>}
- , queryClient?: QueryClient
- ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, Awaited<ReturnType<typeof getBookConfig>>, TError> } {
-
-  const queryOptions = getGetBookConfigQueryOptions(bookId,options)
-
-  const query = useQuery(queryOptions, queryClient) as  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, Awaited<ReturnType<typeof getBookConfig>>, TError> };
-
-  return withQueryKey(query, queryOptions.queryKey);
-}
-
-
-
-
-
-
 export const getSaveBookConfigUrl = (bookId: string,) => {
 
 
@@ -588,61 +185,12 @@ export const saveBookConfig = async (bookId: string,
   return request<ConfigVersion>(getSaveBookConfigUrl(bookId),
   {
     ...options,
-    method: 'PUT',
-    headers: getHeaders({ 'Content-Type': 'application/json' }, options?.headers),
-    body: JSON.stringify(saveBookConfigRequest)
+    ...jsonRequestOptions('PUT', saveBookConfigRequest, options?.headers)
   }
 );}
 
 
-
-
-
-export const getSaveBookConfigMutationKey = () => ['saveBookConfig'] as const;
-
-export const getSaveBookConfigMutationOptions = <TError = ProblemResponse,
-    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof saveBookConfig>>, TError,SaveBookConfigMutationVariables, TContext>, request?: SecondParameter<typeof request>}
-): UseMutationOptions<Awaited<ReturnType<typeof saveBookConfig>>, TError,SaveBookConfigMutationVariables, TContext> => {
-
-const mutationKey = getSaveBookConfigMutationKey();
-const {mutation: mutationOptions, request: requestOptions} = options ?
-      options.mutation && 'mutationKey' in options.mutation && options.mutation.mutationKey ?
-      options
-      : {...options, mutation: {...options.mutation, mutationKey}}
-      : {mutation: { mutationKey, }, request: undefined};
-
-
-
-
-      const mutationFn: MutationFunction<Awaited<ReturnType<typeof saveBookConfig>>, SaveBookConfigMutationVariables> = (props) => {
-          const {bookId,data} = props ?? {};
-
-          return  saveBookConfig(bookId,data,requestOptions)
-        }
-
-
-
-
-
-
-  return  { mutationFn, ...mutationOptions }}
-
-    export type SaveBookConfigMutationResult = NonNullable<Awaited<ReturnType<typeof saveBookConfig>>>
-    export type SaveBookConfigMutationBody = SaveBookConfigRequest
-    export type SaveBookConfigMutationError = ProblemResponse
-    export type SaveBookConfigMutationVariables = {bookId: string;data: SaveBookConfigRequest}
-
-    export const useSaveBookConfig = <TError = ProblemResponse,
-    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof saveBookConfig>>, TError,SaveBookConfigMutationVariables, TContext>, request?: SecondParameter<typeof request>}
- , queryClient?: QueryClient): UseMutationResult<
-        Awaited<ReturnType<typeof saveBookConfig>>,
-        TError,
-        SaveBookConfigMutationVariables,
-        TContext
-      > => {
-      return useMutation(getSaveBookConfigMutationOptions(options), queryClient);
-    }
-    export const getGetFullBookConfigUrl = (bookId: string,
+export const getGetFullBookConfigUrl = (bookId: string,
     params?: GetFullBookConfigParams,) => {
   const normalizedParams = new URLSearchParams();
 
@@ -674,90 +222,6 @@ export const getFullBookConfig = async (bookId: string,
 );}
 
 
-
-
-
-export const getGetFullBookConfigQueryKey = (bookId: string,
-    params?: GetFullBookConfigParams,) => {
-    const queryKey = [
-    `/api/books/${bookId}/config/full`, ...(params ? [params] : [])
-    ] as const;
-    return queryKey as DataTag<typeof queryKey, Awaited<ReturnType<typeof getFullBookConfig>>, ProblemResponse>;
-    }
-
-
-export const getGetFullBookConfigQueryOptions = <TData = Awaited<ReturnType<typeof getFullBookConfig>>, TError = ProblemResponse>(bookId: string,
-    params?: GetFullBookConfigParams, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof getFullBookConfig>>, TError, TData>>, request?: SecondParameter<typeof request>}
-) => {
-
-const {query: queryOptions, request: requestOptions} = options ?? {};
-
-  const queryKey =  queryOptions?.queryKey ?? getGetFullBookConfigQueryKey(bookId,params);
-
-
-
-    const queryFn: QueryFunction<Awaited<ReturnType<typeof getFullBookConfig>>> = ({ signal }) => getFullBookConfig(bookId,params, { signal, ...requestOptions });
-
-
-
-
-
-   return  { queryKey, queryFn, enabled: bookId !== null && bookId !== undefined, ...queryOptions} as UseQueryOptions<Awaited<ReturnType<typeof getFullBookConfig>>, TError, TData> & { queryKey: DataTag<QueryKey, Awaited<ReturnType<typeof getFullBookConfig>>, TError> }
-}
-
-export type GetFullBookConfigQueryResult = NonNullable<Awaited<ReturnType<typeof getFullBookConfig>>>
-export type GetFullBookConfigQueryError = ProblemResponse
-
-
-/** Config with answers, owner only. Without `version` returns the active one. */
-export function useGetFullBookConfig<TData = Awaited<ReturnType<typeof getFullBookConfig>>, TError = ProblemResponse>(
- bookId: string,
-    params: undefined |  GetFullBookConfigParams, options: { query:Partial<UseQueryOptions<Awaited<ReturnType<typeof getFullBookConfig>>, TError, TData>> & Pick<
-        DefinedInitialDataOptions<
-          Awaited<ReturnType<typeof getFullBookConfig>>,
-          TError,
-          Awaited<ReturnType<typeof getFullBookConfig>>
-        > , 'initialData'
-      >, request?: SecondParameter<typeof request>}
- , queryClient?: QueryClient
-  ):  DefinedUseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, Awaited<ReturnType<typeof getFullBookConfig>>, TError> }
-/** Config with answers, owner only. Without `version` returns the active one. */
-export function useGetFullBookConfig<TData = Awaited<ReturnType<typeof getFullBookConfig>>, TError = ProblemResponse>(
- bookId: string,
-    params?: GetFullBookConfigParams, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof getFullBookConfig>>, TError, TData>> & Pick<
-        UndefinedInitialDataOptions<
-          Awaited<ReturnType<typeof getFullBookConfig>>,
-          TError,
-          Awaited<ReturnType<typeof getFullBookConfig>>
-        > , 'initialData'
-      >, request?: SecondParameter<typeof request>}
- , queryClient?: QueryClient
-  ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, Awaited<ReturnType<typeof getFullBookConfig>>, TError> }
-/** Config with answers, owner only. Without `version` returns the active one. */
-export function useGetFullBookConfig<TData = Awaited<ReturnType<typeof getFullBookConfig>>, TError = ProblemResponse>(
- bookId: string,
-    params?: GetFullBookConfigParams, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof getFullBookConfig>>, TError, TData>>, request?: SecondParameter<typeof request>}
- , queryClient?: QueryClient
-  ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, Awaited<ReturnType<typeof getFullBookConfig>>, TError> }
-/** Config with answers, owner only. Without `version` returns the active one. */
-export function useGetFullBookConfig<TData = Awaited<ReturnType<typeof getFullBookConfig>>, TError = ProblemResponse>(
- bookId: string,
-    params?: GetFullBookConfigParams, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof getFullBookConfig>>, TError, TData>>, request?: SecondParameter<typeof request>}
- , queryClient?: QueryClient
- ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, Awaited<ReturnType<typeof getFullBookConfig>>, TError> } {
-
-  const queryOptions = getGetFullBookConfigQueryOptions(bookId,params,options)
-
-  const query = useQuery(queryOptions, queryClient) as  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, Awaited<ReturnType<typeof getFullBookConfig>>, TError> };
-
-  return withQueryKey(query, queryOptions.queryKey);
-}
-
-
-
-
-
-
 export const getGetConfigVersionsUrl = (bookId: string,) => {
 
 
@@ -776,80 +240,6 @@ export const getConfigVersions = async (bookId: string, options?: Parameters<typ
 
   }
 );}
-
-
-
-
-
-export const getGetConfigVersionsQueryKey = (bookId: string,) => {
-    const queryKey = [
-    `/api/books/${bookId}/config/versions`
-    ] as const;
-    return queryKey as DataTag<typeof queryKey, Awaited<ReturnType<typeof getConfigVersions>>, ProblemResponse>;
-    }
-
-
-export const getGetConfigVersionsQueryOptions = <TData = Awaited<ReturnType<typeof getConfigVersions>>, TError = ProblemResponse>(bookId: string, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof getConfigVersions>>, TError, TData>>, request?: SecondParameter<typeof request>}
-) => {
-
-const {query: queryOptions, request: requestOptions} = options ?? {};
-
-  const queryKey =  queryOptions?.queryKey ?? getGetConfigVersionsQueryKey(bookId);
-
-
-
-    const queryFn: QueryFunction<Awaited<ReturnType<typeof getConfigVersions>>> = ({ signal }) => getConfigVersions(bookId, { signal, ...requestOptions });
-
-
-
-
-
-   return  { queryKey, queryFn, enabled: bookId !== null && bookId !== undefined, ...queryOptions} as UseQueryOptions<Awaited<ReturnType<typeof getConfigVersions>>, TError, TData> & { queryKey: DataTag<QueryKey, Awaited<ReturnType<typeof getConfigVersions>>, TError> }
-}
-
-export type GetConfigVersionsQueryResult = NonNullable<Awaited<ReturnType<typeof getConfigVersions>>>
-export type GetConfigVersionsQueryError = ProblemResponse
-
-
-export function useGetConfigVersions<TData = Awaited<ReturnType<typeof getConfigVersions>>, TError = ProblemResponse>(
- bookId: string, options: { query:Partial<UseQueryOptions<Awaited<ReturnType<typeof getConfigVersions>>, TError, TData>> & Pick<
-        DefinedInitialDataOptions<
-          Awaited<ReturnType<typeof getConfigVersions>>,
-          TError,
-          Awaited<ReturnType<typeof getConfigVersions>>
-        > , 'initialData'
-      >, request?: SecondParameter<typeof request>}
- , queryClient?: QueryClient
-  ):  DefinedUseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, Awaited<ReturnType<typeof getConfigVersions>>, TError> }
-export function useGetConfigVersions<TData = Awaited<ReturnType<typeof getConfigVersions>>, TError = ProblemResponse>(
- bookId: string, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof getConfigVersions>>, TError, TData>> & Pick<
-        UndefinedInitialDataOptions<
-          Awaited<ReturnType<typeof getConfigVersions>>,
-          TError,
-          Awaited<ReturnType<typeof getConfigVersions>>
-        > , 'initialData'
-      >, request?: SecondParameter<typeof request>}
- , queryClient?: QueryClient
-  ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, Awaited<ReturnType<typeof getConfigVersions>>, TError> }
-export function useGetConfigVersions<TData = Awaited<ReturnType<typeof getConfigVersions>>, TError = ProblemResponse>(
- bookId: string, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof getConfigVersions>>, TError, TData>>, request?: SecondParameter<typeof request>}
- , queryClient?: QueryClient
-  ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, Awaited<ReturnType<typeof getConfigVersions>>, TError> }
-export function useGetConfigVersions<TData = Awaited<ReturnType<typeof getConfigVersions>>, TError = ProblemResponse>(
- bookId: string, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof getConfigVersions>>, TError, TData>>, request?: SecondParameter<typeof request>}
- , queryClient?: QueryClient
- ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, Awaited<ReturnType<typeof getConfigVersions>>, TError> } {
-
-  const queryOptions = getGetConfigVersionsQueryOptions(bookId,options)
-
-  const query = useQuery(queryOptions, queryClient) as  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, Awaited<ReturnType<typeof getConfigVersions>>, TError> };
-
-  return withQueryKey(query, queryOptions.queryKey);
-}
-
-
-
-
 
 
 export const getGetBookProgressUrl = (bookId: string,) => {
@@ -872,80 +262,6 @@ export const getBookProgress = async (bookId: string, options?: Parameters<typeo
 );}
 
 
-
-
-
-export const getGetBookProgressQueryKey = (bookId: string,) => {
-    const queryKey = [
-    `/api/books/${bookId}/progress`
-    ] as const;
-    return queryKey as DataTag<typeof queryKey, Awaited<ReturnType<typeof getBookProgress>>, ProblemResponse>;
-    }
-
-
-export const getGetBookProgressQueryOptions = <TData = Awaited<ReturnType<typeof getBookProgress>>, TError = ProblemResponse>(bookId: string, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof getBookProgress>>, TError, TData>>, request?: SecondParameter<typeof request>}
-) => {
-
-const {query: queryOptions, request: requestOptions} = options ?? {};
-
-  const queryKey =  queryOptions?.queryKey ?? getGetBookProgressQueryKey(bookId);
-
-
-
-    const queryFn: QueryFunction<Awaited<ReturnType<typeof getBookProgress>>> = ({ signal }) => getBookProgress(bookId, { signal, ...requestOptions });
-
-
-
-
-
-   return  { queryKey, queryFn, enabled: bookId !== null && bookId !== undefined, ...queryOptions} as UseQueryOptions<Awaited<ReturnType<typeof getBookProgress>>, TError, TData> & { queryKey: DataTag<QueryKey, Awaited<ReturnType<typeof getBookProgress>>, TError> }
-}
-
-export type GetBookProgressQueryResult = NonNullable<Awaited<ReturnType<typeof getBookProgress>>>
-export type GetBookProgressQueryError = ProblemResponse
-
-
-export function useGetBookProgress<TData = Awaited<ReturnType<typeof getBookProgress>>, TError = ProblemResponse>(
- bookId: string, options: { query:Partial<UseQueryOptions<Awaited<ReturnType<typeof getBookProgress>>, TError, TData>> & Pick<
-        DefinedInitialDataOptions<
-          Awaited<ReturnType<typeof getBookProgress>>,
-          TError,
-          Awaited<ReturnType<typeof getBookProgress>>
-        > , 'initialData'
-      >, request?: SecondParameter<typeof request>}
- , queryClient?: QueryClient
-  ):  DefinedUseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, Awaited<ReturnType<typeof getBookProgress>>, TError> }
-export function useGetBookProgress<TData = Awaited<ReturnType<typeof getBookProgress>>, TError = ProblemResponse>(
- bookId: string, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof getBookProgress>>, TError, TData>> & Pick<
-        UndefinedInitialDataOptions<
-          Awaited<ReturnType<typeof getBookProgress>>,
-          TError,
-          Awaited<ReturnType<typeof getBookProgress>>
-        > , 'initialData'
-      >, request?: SecondParameter<typeof request>}
- , queryClient?: QueryClient
-  ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, Awaited<ReturnType<typeof getBookProgress>>, TError> }
-export function useGetBookProgress<TData = Awaited<ReturnType<typeof getBookProgress>>, TError = ProblemResponse>(
- bookId: string, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof getBookProgress>>, TError, TData>>, request?: SecondParameter<typeof request>}
- , queryClient?: QueryClient
-  ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, Awaited<ReturnType<typeof getBookProgress>>, TError> }
-export function useGetBookProgress<TData = Awaited<ReturnType<typeof getBookProgress>>, TError = ProblemResponse>(
- bookId: string, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof getBookProgress>>, TError, TData>>, request?: SecondParameter<typeof request>}
- , queryClient?: QueryClient
- ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, Awaited<ReturnType<typeof getBookProgress>>, TError> } {
-
-  const queryOptions = getGetBookProgressQueryOptions(bookId,options)
-
-  const query = useQuery(queryOptions, queryClient) as  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, Awaited<ReturnType<typeof getBookProgress>>, TError> };
-
-  return withQueryKey(query, queryOptions.queryKey);
-}
-
-
-
-
-
-
 export const getSaveBookPositionUrl = (bookId: string,) => {
 
 
@@ -960,61 +276,12 @@ export const saveBookPosition = async (bookId: string,
   return request<void>(getSaveBookPositionUrl(bookId),
   {
     ...options,
-    method: 'PUT',
-    headers: getHeaders({ 'Content-Type': 'application/json' }, options?.headers),
-    body: JSON.stringify(bookPosition)
+    ...jsonRequestOptions('PUT', bookPosition, options?.headers)
   }
 );}
 
 
-
-
-
-export const getSaveBookPositionMutationKey = () => ['saveBookPosition'] as const;
-
-export const getSaveBookPositionMutationOptions = <TError = ProblemResponse,
-    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof saveBookPosition>>, TError,SaveBookPositionMutationVariables, TContext>, request?: SecondParameter<typeof request>}
-): UseMutationOptions<Awaited<ReturnType<typeof saveBookPosition>>, TError,SaveBookPositionMutationVariables, TContext> => {
-
-const mutationKey = getSaveBookPositionMutationKey();
-const {mutation: mutationOptions, request: requestOptions} = options ?
-      options.mutation && 'mutationKey' in options.mutation && options.mutation.mutationKey ?
-      options
-      : {...options, mutation: {...options.mutation, mutationKey}}
-      : {mutation: { mutationKey, }, request: undefined};
-
-
-
-
-      const mutationFn: MutationFunction<Awaited<ReturnType<typeof saveBookPosition>>, SaveBookPositionMutationVariables> = (props) => {
-          const {bookId,data} = props ?? {};
-
-          return  saveBookPosition(bookId,data,requestOptions)
-        }
-
-
-
-
-
-
-  return  { mutationFn, ...mutationOptions }}
-
-    export type SaveBookPositionMutationResult = NonNullable<Awaited<ReturnType<typeof saveBookPosition>>>
-    export type SaveBookPositionMutationBody = BookPosition
-    export type SaveBookPositionMutationError = ProblemResponse
-    export type SaveBookPositionMutationVariables = {bookId: string;data: BookPosition}
-
-    export const useSaveBookPosition = <TError = ProblemResponse,
-    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof saveBookPosition>>, TError,SaveBookPositionMutationVariables, TContext>, request?: SecondParameter<typeof request>}
- , queryClient?: QueryClient): UseMutationResult<
-        Awaited<ReturnType<typeof saveBookPosition>>,
-        TError,
-        SaveBookPositionMutationVariables,
-        TContext
-      > => {
-      return useMutation(getSaveBookPositionMutationOptions(options), queryClient);
-    }
-    export const getGetUnitPdfUrl = (unitId: string,) => {
+export const getGetUnitPdfUrl = (unitId: string,) => {
 
 
 
@@ -1032,80 +299,6 @@ export const getUnitPdf = async (unitId: string, options?: Parameters<typeof req
 
   }
 );}
-
-
-
-
-
-export const getGetUnitPdfQueryKey = (unitId: string,) => {
-    const queryKey = [
-    `/api/units/${unitId}/pdf`
-    ] as const;
-    return queryKey as DataTag<typeof queryKey, Awaited<ReturnType<typeof getUnitPdf>>, ProblemResponse>;
-    }
-
-
-export const getGetUnitPdfQueryOptions = <TData = Awaited<ReturnType<typeof getUnitPdf>>, TError = ProblemResponse>(unitId: string, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof getUnitPdf>>, TError, TData>>, request?: SecondParameter<typeof request>}
-) => {
-
-const {query: queryOptions, request: requestOptions} = options ?? {};
-
-  const queryKey =  queryOptions?.queryKey ?? getGetUnitPdfQueryKey(unitId);
-
-
-
-    const queryFn: QueryFunction<Awaited<ReturnType<typeof getUnitPdf>>> = ({ signal }) => getUnitPdf(unitId, { signal, ...requestOptions });
-
-
-
-
-
-   return  { queryKey, queryFn, enabled: unitId !== null && unitId !== undefined, ...queryOptions} as UseQueryOptions<Awaited<ReturnType<typeof getUnitPdf>>, TError, TData> & { queryKey: DataTag<QueryKey, Awaited<ReturnType<typeof getUnitPdf>>, TError> }
-}
-
-export type GetUnitPdfQueryResult = NonNullable<Awaited<ReturnType<typeof getUnitPdf>>>
-export type GetUnitPdfQueryError = ProblemResponse
-
-
-export function useGetUnitPdf<TData = Awaited<ReturnType<typeof getUnitPdf>>, TError = ProblemResponse>(
- unitId: string, options: { query:Partial<UseQueryOptions<Awaited<ReturnType<typeof getUnitPdf>>, TError, TData>> & Pick<
-        DefinedInitialDataOptions<
-          Awaited<ReturnType<typeof getUnitPdf>>,
-          TError,
-          Awaited<ReturnType<typeof getUnitPdf>>
-        > , 'initialData'
-      >, request?: SecondParameter<typeof request>}
- , queryClient?: QueryClient
-  ):  DefinedUseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, Awaited<ReturnType<typeof getUnitPdf>>, TError> }
-export function useGetUnitPdf<TData = Awaited<ReturnType<typeof getUnitPdf>>, TError = ProblemResponse>(
- unitId: string, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof getUnitPdf>>, TError, TData>> & Pick<
-        UndefinedInitialDataOptions<
-          Awaited<ReturnType<typeof getUnitPdf>>,
-          TError,
-          Awaited<ReturnType<typeof getUnitPdf>>
-        > , 'initialData'
-      >, request?: SecondParameter<typeof request>}
- , queryClient?: QueryClient
-  ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, Awaited<ReturnType<typeof getUnitPdf>>, TError> }
-export function useGetUnitPdf<TData = Awaited<ReturnType<typeof getUnitPdf>>, TError = ProblemResponse>(
- unitId: string, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof getUnitPdf>>, TError, TData>>, request?: SecondParameter<typeof request>}
- , queryClient?: QueryClient
-  ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, Awaited<ReturnType<typeof getUnitPdf>>, TError> }
-export function useGetUnitPdf<TData = Awaited<ReturnType<typeof getUnitPdf>>, TError = ProblemResponse>(
- unitId: string, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof getUnitPdf>>, TError, TData>>, request?: SecondParameter<typeof request>}
- , queryClient?: QueryClient
- ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, Awaited<ReturnType<typeof getUnitPdf>>, TError> } {
-
-  const queryOptions = getGetUnitPdfQueryOptions(unitId,options)
-
-  const query = useQuery(queryOptions, queryClient) as  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, Awaited<ReturnType<typeof getUnitPdf>>, TError> };
-
-  return withQueryKey(query, queryOptions.queryKey);
-}
-
-
-
-
 
 
 export const getGetMediaUrl = (mediaId: string,) => {
@@ -1128,80 +321,6 @@ export const getMedia = async (mediaId: string, options?: Parameters<typeof requ
 );}
 
 
-
-
-
-export const getGetMediaQueryKey = (mediaId: string,) => {
-    const queryKey = [
-    `/api/media/${mediaId}`
-    ] as const;
-    return queryKey as DataTag<typeof queryKey, Awaited<ReturnType<typeof getMedia>>, ProblemResponse>;
-    }
-
-
-export const getGetMediaQueryOptions = <TData = Awaited<ReturnType<typeof getMedia>>, TError = ProblemResponse>(mediaId: string, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof getMedia>>, TError, TData>>, request?: SecondParameter<typeof request>}
-) => {
-
-const {query: queryOptions, request: requestOptions} = options ?? {};
-
-  const queryKey =  queryOptions?.queryKey ?? getGetMediaQueryKey(mediaId);
-
-
-
-    const queryFn: QueryFunction<Awaited<ReturnType<typeof getMedia>>> = ({ signal }) => getMedia(mediaId, { signal, ...requestOptions });
-
-
-
-
-
-   return  { queryKey, queryFn, enabled: mediaId !== null && mediaId !== undefined, ...queryOptions} as UseQueryOptions<Awaited<ReturnType<typeof getMedia>>, TError, TData> & { queryKey: DataTag<QueryKey, Awaited<ReturnType<typeof getMedia>>, TError> }
-}
-
-export type GetMediaQueryResult = NonNullable<Awaited<ReturnType<typeof getMedia>>>
-export type GetMediaQueryError = ProblemResponse
-
-
-export function useGetMedia<TData = Awaited<ReturnType<typeof getMedia>>, TError = ProblemResponse>(
- mediaId: string, options: { query:Partial<UseQueryOptions<Awaited<ReturnType<typeof getMedia>>, TError, TData>> & Pick<
-        DefinedInitialDataOptions<
-          Awaited<ReturnType<typeof getMedia>>,
-          TError,
-          Awaited<ReturnType<typeof getMedia>>
-        > , 'initialData'
-      >, request?: SecondParameter<typeof request>}
- , queryClient?: QueryClient
-  ):  DefinedUseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, Awaited<ReturnType<typeof getMedia>>, TError> }
-export function useGetMedia<TData = Awaited<ReturnType<typeof getMedia>>, TError = ProblemResponse>(
- mediaId: string, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof getMedia>>, TError, TData>> & Pick<
-        UndefinedInitialDataOptions<
-          Awaited<ReturnType<typeof getMedia>>,
-          TError,
-          Awaited<ReturnType<typeof getMedia>>
-        > , 'initialData'
-      >, request?: SecondParameter<typeof request>}
- , queryClient?: QueryClient
-  ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, Awaited<ReturnType<typeof getMedia>>, TError> }
-export function useGetMedia<TData = Awaited<ReturnType<typeof getMedia>>, TError = ProblemResponse>(
- mediaId: string, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof getMedia>>, TError, TData>>, request?: SecondParameter<typeof request>}
- , queryClient?: QueryClient
-  ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, Awaited<ReturnType<typeof getMedia>>, TError> }
-export function useGetMedia<TData = Awaited<ReturnType<typeof getMedia>>, TError = ProblemResponse>(
- mediaId: string, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof getMedia>>, TError, TData>>, request?: SecondParameter<typeof request>}
- , queryClient?: QueryClient
- ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, Awaited<ReturnType<typeof getMedia>>, TError> } {
-
-  const queryOptions = getGetMediaQueryOptions(mediaId,options)
-
-  const query = useQuery(queryOptions, queryClient) as  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, Awaited<ReturnType<typeof getMedia>>, TError> };
-
-  return withQueryKey(query, queryOptions.queryKey);
-}
-
-
-
-
-
-
 export const getGetLatestBackupUrl = () => {
 
 
@@ -1220,79 +339,5 @@ export const getLatestBackup = async ( options?: Parameters<typeof request>[1]):
 
   }
 );}
-
-
-
-
-
-export const getGetLatestBackupQueryKey = () => {
-    const queryKey = [
-    `/api/backups/latest`
-    ] as const;
-    return queryKey as DataTag<typeof queryKey, Awaited<ReturnType<typeof getLatestBackup>>, ProblemResponse>;
-    }
-
-
-export const getGetLatestBackupQueryOptions = <TData = Awaited<ReturnType<typeof getLatestBackup>>, TError = ProblemResponse>( options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof getLatestBackup>>, TError, TData>>, request?: SecondParameter<typeof request>}
-) => {
-
-const {query: queryOptions, request: requestOptions} = options ?? {};
-
-  const queryKey =  queryOptions?.queryKey ?? getGetLatestBackupQueryKey();
-
-
-
-    const queryFn: QueryFunction<Awaited<ReturnType<typeof getLatestBackup>>> = ({ signal }) => getLatestBackup({ signal, ...requestOptions });
-
-
-
-
-
-   return  { queryKey, queryFn, ...queryOptions} as UseQueryOptions<Awaited<ReturnType<typeof getLatestBackup>>, TError, TData> & { queryKey: DataTag<QueryKey, Awaited<ReturnType<typeof getLatestBackup>>, TError> }
-}
-
-export type GetLatestBackupQueryResult = NonNullable<Awaited<ReturnType<typeof getLatestBackup>>>
-export type GetLatestBackupQueryError = ProblemResponse
-
-
-export function useGetLatestBackup<TData = Awaited<ReturnType<typeof getLatestBackup>>, TError = ProblemResponse>(
-  options: { query:Partial<UseQueryOptions<Awaited<ReturnType<typeof getLatestBackup>>, TError, TData>> & Pick<
-        DefinedInitialDataOptions<
-          Awaited<ReturnType<typeof getLatestBackup>>,
-          TError,
-          Awaited<ReturnType<typeof getLatestBackup>>
-        > , 'initialData'
-      >, request?: SecondParameter<typeof request>}
- , queryClient?: QueryClient
-  ):  DefinedUseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, Awaited<ReturnType<typeof getLatestBackup>>, TError> }
-export function useGetLatestBackup<TData = Awaited<ReturnType<typeof getLatestBackup>>, TError = ProblemResponse>(
-  options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof getLatestBackup>>, TError, TData>> & Pick<
-        UndefinedInitialDataOptions<
-          Awaited<ReturnType<typeof getLatestBackup>>,
-          TError,
-          Awaited<ReturnType<typeof getLatestBackup>>
-        > , 'initialData'
-      >, request?: SecondParameter<typeof request>}
- , queryClient?: QueryClient
-  ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, Awaited<ReturnType<typeof getLatestBackup>>, TError> }
-export function useGetLatestBackup<TData = Awaited<ReturnType<typeof getLatestBackup>>, TError = ProblemResponse>(
-  options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof getLatestBackup>>, TError, TData>>, request?: SecondParameter<typeof request>}
- , queryClient?: QueryClient
-  ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, Awaited<ReturnType<typeof getLatestBackup>>, TError> }
-export function useGetLatestBackup<TData = Awaited<ReturnType<typeof getLatestBackup>>, TError = ProblemResponse>(
-  options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof getLatestBackup>>, TError, TData>>, request?: SecondParameter<typeof request>}
- , queryClient?: QueryClient
- ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, Awaited<ReturnType<typeof getLatestBackup>>, TError> } {
-
-  const queryOptions = getGetLatestBackupQueryOptions(options)
-
-  const query = useQuery(queryOptions, queryClient) as  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, Awaited<ReturnType<typeof getLatestBackup>>, TError> };
-
-  return withQueryKey(query, queryOptions.queryKey);
-}
-
-
-
-
 
 
