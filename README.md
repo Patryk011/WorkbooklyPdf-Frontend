@@ -12,7 +12,7 @@ repository.
 The demo is open to everyone, to show what the app looks like. It needs no account, runs entirely in your browser and
 comes with a sample book. The interface is in Polish.
 
-**[Try the live demo](https://patryk011.github.io/WorkbooklyPdf-Frontend/)**
+**[Try the live demo](https://patryk011.github.io/WorkbooklyPdf-Frontend/)** · [See the design in Figma](https://www.figma.com/design/hqst7rzz4DxzTFivtycBeF/%C4%86wiczenia-z-PDF?node-id=0-1)
 
 ![A checked exercise on a PDF page](docs/exercise.png)
 
