@@ -1,7 +1,7 @@
 import { useMutation, useQueryClient } from '@tanstack/react-query'
 
-import { importAnswers } from '@/api/api'
-import type { TImportAnswersParams } from '@/api/api.types'
+import { importAnswers } from '@/api/answers/answers.api'
+import type { TImportAnswersParams } from '@/api/answers/answers.api.types'
 
 export const useImportAnswers = (bookId: string) => {
   const queryClient = useQueryClient()

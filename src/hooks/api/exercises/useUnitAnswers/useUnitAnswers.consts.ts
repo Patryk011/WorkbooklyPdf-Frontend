@@ -1,6 +1,6 @@
 import { queryOptions } from '@tanstack/react-query'
 
-import { getAnswers } from '@/api/api'
+import { getAnswers } from '@/api/answers/answers.api'
 
 export const unitAnswersQuery = (bookId: string, unitNumber: number) =>
   queryOptions({

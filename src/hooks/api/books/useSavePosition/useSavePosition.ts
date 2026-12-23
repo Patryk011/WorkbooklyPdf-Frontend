@@ -1,7 +1,7 @@
 import { useMutation, useQueryClient } from '@tanstack/react-query'
 
-import { saveBookPosition } from '@/api/api'
-import type { TSaveBookPositionParams } from '@/api/api.types'
+import { saveBookPosition } from '@/api/books/books.api'
+import type { TSaveBookPositionParams } from '@/api/books/books.api.types'
 
 export const useSavePosition = (bookId: string) => {
   const queryClient = useQueryClient()

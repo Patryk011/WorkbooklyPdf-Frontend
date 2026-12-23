@@ -1,4 +1,4 @@
-import { getApiProblem } from '@/api/api'
+import { getApiProblem } from '@/api/axiosInstance/axiosInstance'
 
 export const meQueryKey = ['me']
 

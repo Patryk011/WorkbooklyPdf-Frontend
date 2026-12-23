@@ -1,4 +1,5 @@
-import type { TApiAnswer, TApiConfigExercise, TApiExerciseCheck, TGetBookConfigResponse } from '@/api/api.types'
+import type { TApiAnswer, TApiConfigExercise, TApiExerciseCheck } from '@/api/api.types'
+import type { TGetBookConfigResponse } from '@/api/books/books.api.types'
 
 export interface IExerciseCardProps {
   answers: ReadonlyMap<string, TApiAnswer>

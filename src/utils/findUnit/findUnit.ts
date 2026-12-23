@@ -1,4 +1,5 @@
-import type { TApiBookConfig, TGetBookConfigResponse } from '@/api/api.types'
+import type { TApiBookConfig } from '@/api/api.types'
+import type { TGetBookConfigResponse } from '@/api/books/books.api.types'
 
 export const findUnit = (
   config: TApiBookConfig,

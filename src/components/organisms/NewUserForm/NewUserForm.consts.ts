@@ -1,6 +1,6 @@
 import { z } from 'zod'
 
-import type { TCreateUserParams } from '@/api/api.types'
+import type { TCreateUserParams } from '@/api/users/users.api.types'
 
 export const emptyUser: TCreateUserParams = { password: '', role: 'USER', username: '' }
 export const selectableRoles = ['USER', 'ADMIN'] as const

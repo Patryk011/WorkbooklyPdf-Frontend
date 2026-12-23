@@ -1,6 +1,6 @@
 import { useMutation } from '@tanstack/react-query'
 
-import { logout } from '@/api/api'
+import { logout } from '@/api/auth/auth.api'
 import { clearPdfCache } from '@/api/pdfCache/pdfCache'
 
 export const useLogout = () =>

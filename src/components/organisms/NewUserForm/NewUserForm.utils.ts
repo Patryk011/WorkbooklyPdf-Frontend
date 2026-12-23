@@ -1,4 +1,4 @@
-import type { TCreateUserParams } from '@/api/api.types'
+import type { TCreateUserParams } from '@/api/users/users.api.types'
 
 import { newUserSchema } from './NewUserForm.consts'
 import { newUserFormMessages as messages } from './NewUserForm.messages'

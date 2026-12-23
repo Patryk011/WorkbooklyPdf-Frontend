@@ -1,7 +1,7 @@
 import { AxiosError } from 'axios'
 import { expect, test } from 'vitest'
 
-import { getApiProblem } from '@/api/api'
+import { getApiProblem } from '@/api/axiosInstance/axiosInstance'
 
 import { createApiError } from './createApiError'
 

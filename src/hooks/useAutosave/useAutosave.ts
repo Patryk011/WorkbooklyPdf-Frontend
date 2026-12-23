@@ -2,7 +2,7 @@ import { useEffect, useEffectEvent, useRef, useState } from 'react'
 
 import { useMutation, useQueryClient } from '@tanstack/react-query'
 
-import { saveAnswers } from '@/api/api'
+import { saveAnswers } from '@/api/answers/answers.api'
 
 import { pendingAnswers, retryDelay, saveDelay } from './useAutosave.consts'
 import type { TSaveStatus } from './useAutosave.types'

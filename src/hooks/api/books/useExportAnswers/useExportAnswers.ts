@@ -2,7 +2,7 @@ import { useMutation } from '@tanstack/react-query'
 
 import { downloadFile } from '@/utils/downloadFile/downloadFile'
 
-import { exportAnswers } from '@/api/api'
+import { exportAnswers } from '@/api/answers/answers.api'
 
 import { toBackupFileName } from './useExportAnswers.utils'
 
