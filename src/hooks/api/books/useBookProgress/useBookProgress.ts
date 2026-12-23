@@ -1,9 +1,9 @@
 import { useQuery } from '@tanstack/react-query'
 
-import { getBookProgress } from '@/api/generated/sdk.gen'
+import { getBookProgress } from '@/api/api'
 
 export const useBookProgress = (bookId: string) =>
   useQuery({
-    queryFn: ({ signal }) => getBookProgress({ path: { bookId }, signal }),
+    queryFn: () => getBookProgress({ bookId }),
     queryKey: ['books', bookId, 'progress'],
   })

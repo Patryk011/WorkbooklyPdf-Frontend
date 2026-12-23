@@ -2,13 +2,13 @@ import { expect, test } from 'vitest'
 
 import { findUnassignedMedia } from '@/utils/findUnassignedMedia/findUnassignedMedia'
 
-import type { BookConfig, ConfigField } from '@/api/generated/types.gen'
+import type { TApiBookConfig, TApiConfigField } from '@/api/api.types'
 
 import { addField, assignMedia, toSavedConfig } from '@/pages/EditorPage/EditorPage.utils'
 
 const box = { h: 0.1, w: 0.2, x: 0.1, y: 0.2 }
-const field: ConfigField = { answers: ['one', ' '], box, id: 'u1-p4-ex1-q1', type: 'text' }
-const toConfig = (fields: Array<ConfigField>): BookConfig => ({
+const field: TApiConfigField = { answers: ['one', ' '], box, id: 'u1-p4-ex1-q1', type: 'text' }
+const toConfig = (fields: Array<TApiConfigField>): TApiBookConfig => ({
   book: { title: 'Book' },
   media: [{ file: '1.mp3', id: 'a1', label: '1', type: 'audio' }],
   schemaVersion: 1,
@@ -27,7 +27,7 @@ const toConfig = (fields: Array<ConfigField>): BookConfig => ({
   ],
 })
 const config = toConfig([field])
-const exercisesOf = ({ units }: BookConfig) => units.flatMap(({ exercises }) => exercises)
+const exercisesOf = ({ units }: TApiBookConfig) => units.flatMap(({ exercises }) => exercises)
 
 test('addField puts the field in the exercise above it, with a free id', () => {
   const first = addField(config, 1, 1, { ...box, y: 0.3 })

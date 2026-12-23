@@ -58,7 +58,7 @@ that you have the right to use.
 
 ## Development
 
-React 19, TypeScript, Vite, TanStack Router and Query, Zod, pdf.js, CSS Modules with SCSS. The API is a separate project:
+React 19, TypeScript, Vite, TanStack Router and Query, Zod, pdf.js, axios, CSS Modules with SCSS. The API is a separate project:
 [WorkbooklyPdf-Backend](https://github.com/Patryk011/WorkbooklyPdf-Backend).
 
 You need Node.js 24 and pnpm.
@@ -75,15 +75,14 @@ do not need the backend. Set `API_URL` to use another address.
 Accounts of the mock API: `admin` (with 2FA), `ania`, `tomek` (locked) and `new-admin` (2FA setup), all with the password
 `mock-password` and the code `123456`.
 
-| Command           | What it does                                                                                       |
-| ----------------- | -------------------------------------------------------------------------------------------------- |
-| `pnpm check:all`  | Format, lint, types, unit tests and build                                                          |
-| `pnpm test:e2e`   | Builds the app and runs Playwright against it and the mock API                                     |
-| `pnpm lint`       | Lints and sorts the code                                                                           |
-| `pnpm api:pull`   | Downloads `api/openapi.json` from the Swagger document of the running backend, then runs `api:gen` |
-| `pnpm api:gen`    | Generates the types, API client and Zod schemas from `api/openapi.json` with openapi-ts            |
-| `pnpm demo:build` | Builds the demo site into `dist-demo` (needs `zip`)                                                |
-| `pnpm demo:test`  | Tests the demo site; build it with `--base /demo-site/` first                                      |
+| Command           | What it does                                                                                             |
+| ----------------- | -------------------------------------------------------------------------------------------------------- |
+| `pnpm check:all`  | Format, lint, types, unit tests and build                                                                |
+| `pnpm test:e2e`   | Builds the app and runs Playwright against it and the mock API                                           |
+| `pnpm lint`       | Lints and sorts the code                                                                                 |
+| `pnpm schema`     | Generates `src/api/schema.d.ts` from the Swagger document of the running backend with openapi-typescript |
+| `pnpm demo:build` | Builds the demo site into `dist-demo` (needs `zip`)                                                      |
+| `pnpm demo:test`  | Tests the demo site; build it with `--base /demo-site/` first                                            |
 
 ### Demo site
 

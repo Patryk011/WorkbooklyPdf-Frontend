@@ -1,10 +1,10 @@
 import { expect, test } from 'vitest'
 
-import type { ExerciseCheck, UnitAnswers } from '@/api/generated/types.gen'
+import type { TApiExerciseCheck, TApiUnitAnswers } from '@/api/api.types'
 
 import { applyCheck, changeAnswer, resetCheck } from '@/hooks/api/exercises/useUnitAnswers/useUnitAnswers.utils'
 
-const check = (exerciseId: string, fieldId: string): ExerciseCheck => ({
+const check = (exerciseId: string, fieldId: string): TApiExerciseCheck => ({
   checkedAt: '2026-12-22T10:00:00Z',
   exerciseId,
   maxScore: 1,
@@ -12,7 +12,7 @@ const check = (exerciseId: string, fieldId: string): ExerciseCheck => ({
   results: [{ fieldId, isCorrect: true, value: 'a' }],
   score: 1,
 })
-const current: UnitAnswers = {
+const current: TApiUnitAnswers = {
   answers: [
     { fieldId: 'e1-q1', isCorrect: true, value: 'a' },
     { fieldId: 'e2-q1', isCorrect: true, value: 'a' },

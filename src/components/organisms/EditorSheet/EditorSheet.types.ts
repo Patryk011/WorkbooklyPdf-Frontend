@@ -1,10 +1,10 @@
-import type { Box, ConfigExercise } from '@/api/generated/types.gen'
+import type { TApiBox, TApiConfigExercise } from '@/api/api.types'
 
 export interface IEditorSheetProps {
-  exercises: ReadonlyArray<ConfigExercise>
+  exercises: ReadonlyArray<TApiConfigExercise>
   isDrawing: boolean
   selectedId: string
-  onDraw: (box: Box) => void
-  onMove: (exerciseId: string, fieldId: string, box: Box) => void
+  onDraw: (box: TApiBox) => void
+  onMove: (exerciseId: string, fieldId: string, box: TApiBox) => void
   onSelect: (fieldId: string) => void
 }

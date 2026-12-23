@@ -1,10 +1,10 @@
 import { queryOptions } from '@tanstack/react-query'
 
-import { getBookConfig } from '@/api/generated/sdk.gen'
+import { getBookConfig } from '@/api/api'
 
 export const bookConfigQuery = (bookId: string) =>
   queryOptions({
-    queryFn: ({ signal }) => getBookConfig({ path: { bookId }, signal }),
+    queryFn: () => getBookConfig({ bookId }),
     queryKey: ['book-config', bookId],
     staleTime: Infinity,
   })

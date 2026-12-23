@@ -1,6 +1,6 @@
-import type { Box, FieldOption } from '@/api/generated/types.gen'
+import type { TApiBox, TApiFieldOption } from '@/api/api.types'
 
-export const toOptionBox = (box: Box, options: ReadonlyArray<FieldOption>, index: number): Box => {
+export const toOptionBox = (box: TApiBox, options: ReadonlyArray<TApiFieldOption>, index: number): TApiBox => {
   const width = box.w / options.length
   return options[index]?.box ?? { ...box, w: width, x: box.x + width * index }
 }

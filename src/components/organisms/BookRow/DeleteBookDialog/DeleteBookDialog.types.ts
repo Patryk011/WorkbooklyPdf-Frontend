@@ -1,7 +1,7 @@
-import type { BookSummary } from '@/api/generated/types.gen'
+import type { TApiBookSummary } from '@/api/api.types'
 
 export interface IDeleteBookDialogProps {
-  book: BookSummary
+  book: TApiBookSummary
   id: string
   onClose: () => void
 }

@@ -5,7 +5,7 @@ import { moveField } from '@/utils/moveField/moveField'
 import { updateExercise } from '@/utils/updateExercise/updateExercise'
 import { updateField } from '@/utils/updateField/updateField'
 
-import type { Box, FieldType } from '@/api/generated/types.gen'
+import type { TApiBox, TApiFieldType } from '@/api/api.types'
 
 import { fitBox } from '@/hooks/useBoxDrag/useBoxDrag.utils'
 
@@ -31,7 +31,7 @@ export const FieldInspector = ({ config, exercise, field, onChange }: IFieldInsp
   const change = (changes: Partial<typeof field>) =>
     onChange(updateField(config, exercise.id, field.id, (current) => ({ ...current, ...changes })))
 
-  const changeBox = (changes: Partial<Box>) =>
+  const changeBox = (changes: Partial<TApiBox>) =>
     onChange(
       updateField(config, exercise.id, field.id, (current) =>
         moveField(current, fitBox({ ...current.box, ...changes })),
@@ -85,7 +85,7 @@ export const FieldInspector = ({ config, exercise, field, onChange }: IFieldInsp
         onChange={(event) =>
           onChange(
             updateField(config, exercise.id, field.id, (current) =>
-              changeFieldType(current, event.target.value as FieldType),
+              changeFieldType(current, event.target.value as TApiFieldType),
             ),
           )
         }

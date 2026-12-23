@@ -1,12 +1,12 @@
 import { useMutation, useQueryClient } from '@tanstack/react-query'
 
-import { uploadBook } from '@/api/uploadBook/uploadBook'
+import { createBook } from '@/api/api'
 
 export const useCreateBook = () => {
   const queryClient = useQueryClient()
 
   return useMutation({
-    mutationFn: uploadBook,
+    mutationFn: createBook,
     onSuccess: () => queryClient.invalidateQueries({ queryKey: ['books'] }),
   })
 }

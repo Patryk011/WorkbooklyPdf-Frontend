@@ -1,8 +1,8 @@
 import { findUnassignedMedia } from '@/utils/findUnassignedMedia/findUnassignedMedia'
 
-import type { BookConfig } from '@/api/generated/types.gen'
-import { zBookConfig } from '@/api/generated/zod.gen'
+import type { TApiBookConfig } from '@/api/api.types'
 
+import { bookConfigSchema } from './AddBookDialog.consts'
 import type { IAddBookFiles, TConfigResult } from './AddBookDialog.types'
 
 const baseName = (path: string) => path.split('/').at(-1) ?? path
@@ -30,7 +30,7 @@ export const addFiles = (current: IAddBookFiles, added: ReadonlyArray<File>): IA
 
 export const parseConfig = (text: string): TConfigResult => {
   try {
-    const { data, error } = zBookConfig.safeParse(JSON.parse(text))
+    const { data, error } = bookConfigSchema.safeParse(JSON.parse(text))
     if (error) {
       return { config: null, invalidPath: error.issues[0]?.path.join('.') ?? '' }
     }
@@ -40,12 +40,12 @@ export const parseConfig = (text: string): TConfigResult => {
   }
 }
 
-export const countFields = (config: BookConfig) => {
+export const countFields = (config: TApiBookConfig) => {
   const fields = config.units.flatMap(({ exercises }) => exercises.flatMap((exercise) => exercise.fields))
   return { needsReview: fields.filter((field) => field.needsReview).length, total: fields.length }
 }
 
-export const compareWithConfig = (config: BookConfig, { media, units }: IAddBookFiles) => {
+export const compareWithConfig = (config: TApiBookConfig, { media, units }: IAddBookFiles) => {
   const unitNames = new Set(config.units.map(({ file }) => baseName(file)))
   const mediaNames = new Set(config.media.map(({ file }) => baseName(file)))
   const uploadedUnits = new Set(units.map(({ name }) => name))

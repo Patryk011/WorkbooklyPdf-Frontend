@@ -33,7 +33,7 @@ export const LoginCodeForm = ({ id, onBack, onSignedIn }: ILoginCodeFormProps) =
       id={id}
       onSubmit={(event) => {
         event.preventDefault()
-        verifyTotp.mutate(code.trim(), { onSuccess: onSignedIn })
+        verifyTotp.mutate({ code: code.trim() }, { onSuccess: onSignedIn })
       }}
     >
       <Typography as="h1" variant="heading1">

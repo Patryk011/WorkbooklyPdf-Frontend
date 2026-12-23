@@ -1,6 +1,10 @@
-import type { BookConfig, BookConfigResponse } from '@/api/generated/types.gen'
+import type { TApiBookConfig, TGetBookConfigResponse } from '@/api/api.types'
 
-export const findUnit = (config: BookConfig, unitFiles: BookConfigResponse['unitFiles'], unitNumber: number) => {
+export const findUnit = (
+  config: TApiBookConfig,
+  unitFiles: TGetBookConfigResponse['unitFiles'],
+  unitNumber: number,
+) => {
   const unit = config.units.find(({ number }) => number === unitNumber)
   const unitFile = unitFiles.find(({ number }) => number === unitNumber)
   if (!unit || !unitFile) {

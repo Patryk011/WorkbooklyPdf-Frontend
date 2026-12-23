@@ -1,6 +1,6 @@
 import { updateExercise } from '@/utils/updateExercise/updateExercise'
 
-import type { BookConfig, Box, ConfigExercise, ConfigField } from '@/api/generated/types.gen'
+import type { TApiBookConfig, TApiBox, TApiConfigExercise, TApiConfigField } from '@/api/api.types'
 
 const nextId = (usedIds: ReadonlyArray<string>, prefix: string) => {
   const used = new Set(usedIds)
@@ -8,13 +8,13 @@ const nextId = (usedIds: ReadonlyArray<string>, prefix: string) => {
   return candidates.findLast((id) => !used.has(id)) ?? `${prefix}${usedIds.length + 2}`
 }
 
-const addExercise = (config: BookConfig, unitNumber: number, pageInUnit: number, y: number) => {
+const addExercise = (config: TApiBookConfig, unitNumber: number, pageInUnit: number, y: number) => {
   const unit = config.units.find(({ number }) => number === unitNumber)
   const id = nextId(
     unit?.exercises.map((exercise) => exercise.id) ?? [],
     `u${unitNumber}-p${(unit?.pageFrom ?? 1) + pageInUnit - 1}-ex`,
   )
-  const exercise: ConfigExercise = {
+  const exercise: TApiConfigExercise = {
     fields: [],
     id,
     instruction: '',
@@ -33,7 +33,7 @@ const addExercise = (config: BookConfig, unitNumber: number, pageInUnit: number,
   }
 }
 
-export const addField = (current: BookConfig, unitNumber: number, pageInUnit: number, box: Box) => {
+export const addField = (current: TApiBookConfig, unitNumber: number, pageInUnit: number, box: TApiBox) => {
   const onPage =
     current.units
       .find(({ number }) => number === unitNumber)
@@ -43,7 +43,7 @@ export const addField = (current: BookConfig, unitNumber: number, pageInUnit: nu
   const { config, exercise } = closest
     ? { config: current, exercise: closest }
     : addExercise(current, unitNumber, pageInUnit, box.y)
-  const field: ConfigField = {
+  const field: TApiConfigField = {
     answers: [],
     box,
     id: nextId(
@@ -59,16 +59,16 @@ export const addField = (current: BookConfig, unitNumber: number, pageInUnit: nu
   }
 }
 
-export const assignMedia = (config: BookConfig, exerciseId: string, mediaId: string) =>
+export const assignMedia = (config: TApiBookConfig, exerciseId: string, mediaId: string) =>
   updateExercise(config, exerciseId, ({ mediaIds = [], ...exercise }) => ({
     ...exercise,
     mediaIds: [...mediaIds, mediaId],
   }))
 
-const withoutBlankAnswers = (field: ConfigField): ConfigField =>
+const withoutBlankAnswers = (field: TApiConfigField): TApiConfigField =>
   field.answers ? { ...field, answers: field.answers.map((answer) => answer.trim()).filter(Boolean) } : field
 
-export const toSavedConfig = (config: BookConfig): BookConfig => ({
+export const toSavedConfig = (config: TApiBookConfig): TApiBookConfig => ({
   ...config,
   units: config.units.map((unit) => ({
     ...unit,

@@ -1,24 +1,24 @@
-import type { Box } from '@/api/generated/types.gen'
+import type { TApiBox } from '@/api/api.types'
 
 import { minBoxSize } from './useBoxDrag.consts'
 import type { IPoint, TDragMode } from './useBoxDrag.types'
 
 const clamp = (value: number, min: number, max: number) => Math.min(Math.max(value, min), max)
 
-export const fitBox = ({ h, w, x, y }: Box): Box => {
+export const fitBox = ({ h, w, x, y }: TApiBox): TApiBox => {
   const width = clamp(w, minBoxSize, 1)
   const height = clamp(h, minBoxSize, 1)
   return { h: height, w: width, x: clamp(x, 0, 1 - width), y: clamp(y, 0, 1 - height) }
 }
 
-export const toBoxBetween = (first: IPoint, second: IPoint): Box => {
+export const toBoxBetween = (first: IPoint, second: IPoint): TApiBox => {
   const xs = [first.x, second.x].map((x) => clamp(x, 0, 1))
   const ys = [first.y, second.y].map((y) => clamp(y, 0, 1))
   const [x, y] = [Math.min(...xs), Math.min(...ys)]
   return { h: Math.max(...ys) - y, w: Math.max(...xs) - x, x, y }
 }
 
-export const dragBox = (box: Box, mode: TDragMode, delta: IPoint): Box => {
+export const dragBox = (box: TApiBox, mode: TDragMode, delta: IPoint): TApiBox => {
   if (mode === 'move') {
     return fitBox({ ...box, x: box.x + delta.x, y: box.y + delta.y })
   }

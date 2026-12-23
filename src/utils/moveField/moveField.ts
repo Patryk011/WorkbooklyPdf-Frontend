@@ -1,8 +1,8 @@
-import type { Box, ConfigField } from '@/api/generated/types.gen'
+import type { TApiBox, TApiConfigField } from '@/api/api.types'
 
 import { moveOptionBox } from './moveField.utils'
 
-export const moveField = (field: ConfigField, box: Box): ConfigField => ({
+export const moveField = (field: TApiConfigField, box: TApiBox): TApiConfigField => ({
   ...field,
   box,
   ...(field.options && {

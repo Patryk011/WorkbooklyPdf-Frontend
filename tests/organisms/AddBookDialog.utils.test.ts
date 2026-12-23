@@ -1,6 +1,6 @@
 import { expect, test } from 'vitest'
 
-import type { BookConfig } from '@/api/generated/types.gen'
+import type { TApiBookConfig } from '@/api/api.types'
 
 import {
   addFiles,
@@ -11,7 +11,7 @@ import {
 } from '@/organisms/AddBookDialog/AddBookDialog.utils'
 
 const box = { h: 0.1, w: 0.1, x: 0, y: 0 }
-const config: BookConfig = {
+const config: TApiBookConfig = {
   book: { title: 'Book' },
   media: [
     { file: 'audio/1.mp3', id: 'a1', label: '1', type: 'audio' },

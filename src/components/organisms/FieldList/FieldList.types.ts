@@ -1,16 +1,16 @@
-import type { BookConfig, ConfigExercise, ConfigField } from '@/api/generated/types.gen'
+import type { TApiBookConfig, TApiConfigExercise, TApiConfigField } from '@/api/api.types'
 
 export interface IListedExercise {
-  exercise: ConfigExercise
-  fields: ReadonlyArray<ConfigField>
+  exercise: TApiConfigExercise
+  fields: ReadonlyArray<TApiConfigField>
   page: number
   unitNumber: number
 }
 
 export interface IFieldListProps {
   bookId: string
-  config: BookConfig
-  exercises: ReadonlyArray<ConfigExercise>
+  config: TApiBookConfig
+  exercises: ReadonlyArray<TApiConfigExercise>
   page: number
   selectedId: string
   onAssignMedia: (exerciseId: string, mediaId: string) => void

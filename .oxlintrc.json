@@ -2,7 +2,7 @@
   "$schema": "./node_modules/oxlint/configuration_schema.json",
   "plugins": ["react", "typescript", "oxc", "unicorn"],
   "jsPlugins": ["eslint-plugin-perfectionist"],
-  "ignorePatterns": ["src/api/generated", "src/router/routeTree.gen.ts", "dist", "dist-demo"],
+  "ignorePatterns": ["src/api/schema.d.ts", "src/router/routeTree.gen.ts", "dist", "dist-demo"],
   "rules": {
     "react/rules-of-hooks": "error",
     "curly": ["error", "all"],

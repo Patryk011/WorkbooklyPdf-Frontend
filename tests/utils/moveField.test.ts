@@ -2,10 +2,10 @@ import { expect, test } from 'vitest'
 
 import { moveField } from '@/utils/moveField/moveField'
 
-import type { ConfigField } from '@/api/generated/types.gen'
+import type { TApiConfigField } from '@/api/api.types'
 
 const box = { h: 0.1, w: 0.2, x: 0.1, y: 0.2 }
-const field: ConfigField = {
+const field: TApiConfigField = {
   box,
   id: 'q1',
   options: [{ box: { h: 0.1, w: 0.1, x: 0.2, y: 0.2 }, value: 'b' }, { value: 'c' }],

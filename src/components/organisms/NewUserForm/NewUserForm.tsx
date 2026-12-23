@@ -4,8 +4,8 @@ import { roleNames } from '@/locales/roleNames/roleNames.messages'
 
 import { formatMessage } from '@/utils/formatMessage/formatMessage'
 
-import type { Role } from '@/api/generated/types.gen'
-import { CApiError } from '@/api/request/request.utils'
+import { getApiProblem } from '@/api/api'
+import type { TApiRole } from '@/api/api.types'
 import { toErrorMessage } from '@/api/toErrorMessage/toErrorMessage'
 
 import { useCreateUser } from '@/hooks/api/admin/useCreateUser/useCreateUser'
@@ -28,7 +28,7 @@ export const NewUserForm = () => {
   const [user, setUser] = useState(emptyUser)
   const [errors, setErrors] = useState<Partial<ReturnType<typeof validateUser>>>({})
 
-  const isUsernameTaken = createUser.error instanceof CApiError && createUser.error.problem.code === 'USERNAME_TAKEN'
+  const isUsernameTaken = getApiProblem(createUser.error)?.code === 'USERNAME_TAKEN'
   const serverError = createUser.isError ? toErrorMessage(createUser.error) : undefined
 
   const change = (changes: Partial<typeof user>) => {
@@ -80,7 +80,7 @@ export const NewUserForm = () => {
         label={messages.role}
         options={selectableRoles.map((value) => ({ label: roleNames[value], value }))}
         value={user.role}
-        onChange={(event) => change({ role: event.target.value as Role })}
+        onChange={(event) => change({ role: event.target.value as TApiRole })}
       />
       {serverError && !isUsernameTaken && <Notice tone="error">{serverError}</Notice>}
       <Button disabled={createUser.isPending} isFullWidth type="submit">

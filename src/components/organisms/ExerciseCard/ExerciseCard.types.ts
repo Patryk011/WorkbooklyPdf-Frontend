@@ -1,13 +1,13 @@
-import type { Answer, BookConfigResponse, ConfigExercise, ExerciseCheck } from '@/api/generated/types.gen'
+import type { TApiAnswer, TApiConfigExercise, TApiExerciseCheck, TGetBookConfigResponse } from '@/api/api.types'
 
 export interface IExerciseCardProps {
-  answers: ReadonlyMap<string, Answer>
+  answers: ReadonlyMap<string, TApiAnswer>
   bookId: string
-  check: ExerciseCheck | undefined
-  exercise: ConfigExercise
+  check: TApiExerciseCheck | undefined
+  exercise: TApiConfigExercise
   isActive: boolean
-  media: BookConfigResponse['config']['media']
-  mediaFiles: BookConfigResponse['mediaFiles']
+  media: TGetBookConfigResponse['config']['media']
+  mediaFiles: TGetBookConfigResponse['mediaFiles']
   top: number
   unitNumber: number
   onRetry: () => void

@@ -1,12 +1,12 @@
 import { useMutation, useQueryClient } from '@tanstack/react-query'
 
-import { deleteBook } from '@/api/generated/sdk.gen'
+import { deleteBook } from '@/api/api'
 
 export const useDeleteBook = () => {
   const queryClient = useQueryClient()
 
   return useMutation({
-    mutationFn: (bookId: string) => deleteBook({ path: { bookId } }),
+    mutationFn: deleteBook,
     onSuccess: () => queryClient.invalidateQueries({ queryKey: ['books'] }),
   })
 }

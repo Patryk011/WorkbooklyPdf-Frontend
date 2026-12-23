@@ -1,12 +1,12 @@
-import type { Box, FieldOption } from '@/api/generated/types.gen'
+import type { TApiBox, TApiFieldOption } from '@/api/api.types'
 
 import type { IAnswerFieldMessages, TAnswerResult } from '@/molecules/AnswerField/AnswerField.types'
 
 export interface IChoiceFieldProps extends IAnswerFieldMessages {
-  box: Box
+  box: TApiBox
   id: string
   label: string
-  options: ReadonlyArray<FieldOption>
+  options: ReadonlyArray<TApiFieldOption>
   value: string
   isReadOnly?: boolean
   result?: TAnswerResult

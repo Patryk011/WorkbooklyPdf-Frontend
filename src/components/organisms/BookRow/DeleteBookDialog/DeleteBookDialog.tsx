@@ -56,7 +56,7 @@ export const DeleteBookDialog = ({ book, id, onClose }: IDeleteBookDialogProps) 
           disabled={exportAnswers.isPending}
           icon="download"
           variant="secondary"
-          onClick={() => exportAnswers.mutate(book.id)}
+          onClick={() => exportAnswers.mutate({ bookId: book.id })}
         >
           {messages.download}
         </Button>
@@ -73,7 +73,7 @@ export const DeleteBookDialog = ({ book, id, onClose }: IDeleteBookDialogProps) 
         id={`${id}-form`}
         onSubmit={(event) => {
           event.preventDefault()
-          deleteBook.mutate(book.id, { onSuccess: onClose })
+          deleteBook.mutate({ bookId: book.id }, { onSuccess: onClose })
         }}
       >
         <TextField

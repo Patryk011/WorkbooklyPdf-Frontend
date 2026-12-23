@@ -1,9 +1,8 @@
-import { CApiError } from '@/api/request/request.utils'
+import { getApiProblem } from '@/api/api'
 
 export const meQueryKey = ['me']
 
-export const isUnauthenticated = (error: unknown) =>
-  error instanceof CApiError && error.problem.code === 'UNAUTHENTICATED'
+export const isUnauthenticated = (error: unknown) => getApiProblem(error)?.code === 'UNAUTHENTICATED'
 
 export const shouldRetry = (failureCount: number, error: unknown) =>
-  failureCount < 2 && !(error instanceof CApiError && error.problem.status < 500)
+  failureCount < 2 && (getApiProblem(error)?.status ?? 500) >= 500

@@ -1,10 +1,10 @@
-import type { BookConfig, ConfigExercise } from '@/api/generated/types.gen'
+import type { TApiBookConfig, TApiConfigExercise } from '@/api/api.types'
 
 export const updateExercise = (
-  config: BookConfig,
+  config: TApiBookConfig,
   exerciseId: string,
-  change: (exercise: ConfigExercise) => ConfigExercise,
-): BookConfig => ({
+  change: (exercise: TApiConfigExercise) => TApiConfigExercise,
+): TApiBookConfig => ({
   ...config,
   units: config.units.map((unit) => ({
     ...unit,

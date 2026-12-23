@@ -1,13 +1,13 @@
 import { useMutation, useQueryClient } from '@tanstack/react-query'
 
-import { saveBookPosition } from '@/api/generated/sdk.gen'
-import type { BookPosition } from '@/api/generated/types.gen'
+import { saveBookPosition } from '@/api/api'
+import type { TSaveBookPositionParams } from '@/api/api.types'
 
 export const useSavePosition = (bookId: string) => {
   const queryClient = useQueryClient()
 
   return useMutation({
-    mutationFn: (position: BookPosition) => saveBookPosition({ body: position, path: { bookId } }),
+    mutationFn: (position: Omit<TSaveBookPositionParams, 'bookId'>) => saveBookPosition({ ...position, bookId }),
     onSuccess: () => queryClient.invalidateQueries({ exact: true, queryKey: ['books'], refetchType: 'none' }),
   })
 }

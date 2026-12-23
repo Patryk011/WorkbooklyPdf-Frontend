@@ -1,13 +1,13 @@
 import { expect, test } from 'vitest'
 
-import type { ConfigExercise, ConfigField } from '@/api/generated/types.gen'
+import type { TApiConfigExercise, TApiConfigField } from '@/api/api.types'
 
 import { exerciseCardMessages as messages } from '@/organisms/ExerciseCard/ExerciseCard.messages'
 import { toCardStatus, toPreviousScore } from '@/organisms/ExerciseCard/ExerciseCard.utils'
 
 const box = { h: 0.1, w: 0.2, x: 0.1, y: 0.2 }
-const field = (id: string, type: ConfigField['type'] = 'text'): ConfigField => ({ box, id, type })
-const exercise = (...fields: Array<ConfigField>): ConfigExercise => ({
+const field = (id: string, type: TApiConfigField['type'] = 'text'): TApiConfigField => ({ box, id, type })
+const exercise = (...fields: Array<TApiConfigField>): TApiConfigExercise => ({
   fields,
   id: 'ex1',
   instruction: '',

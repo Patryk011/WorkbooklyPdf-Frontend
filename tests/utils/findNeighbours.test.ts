@@ -2,9 +2,9 @@ import { expect, test } from 'vitest'
 
 import { findNeighbours } from '@/utils/findNeighbours/findNeighbours'
 
-import type { ConfigUnit } from '@/api/generated/types.gen'
+import type { TApiConfigUnit } from '@/api/api.types'
 
-const unit = (number: number, pageFrom: number, pageTo: number): ConfigUnit => ({
+const unit = (number: number, pageFrom: number, pageTo: number): TApiConfigUnit => ({
   exercises: [],
   file: `unit-${number}.pdf`,
   number,

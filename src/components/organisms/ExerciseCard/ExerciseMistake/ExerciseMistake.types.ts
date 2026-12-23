@@ -1,8 +1,8 @@
-import type { ConfigField, FieldExplanation } from '@/api/generated/types.gen'
+import type { TApiConfigField, TApiFieldExplanation } from '@/api/api.types'
 
 export interface IExerciseMistakeProps {
-  explanation: FieldExplanation | undefined
-  field: ConfigField
+  explanation: TApiFieldExplanation | undefined
+  field: TApiConfigField
   number: number
   value: string
 }

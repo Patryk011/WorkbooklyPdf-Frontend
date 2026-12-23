@@ -1,7 +1,7 @@
-import type { ConfigField, FieldOption } from '@/api/generated/types.gen'
+import type { TApiConfigField, TApiFieldOption } from '@/api/api.types'
 
 export interface IOptionListProps {
   answers: ReadonlyArray<string>
-  options: ReadonlyArray<FieldOption>
-  onChange: (changes: Pick<ConfigField, 'answers' | 'options'>) => void
+  options: ReadonlyArray<TApiFieldOption>
+  onChange: (changes: Pick<TApiConfigField, 'answers' | 'options'>) => void
 }

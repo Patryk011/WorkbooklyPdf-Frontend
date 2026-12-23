@@ -1,11 +1,11 @@
 import { useQuery } from '@tanstack/react-query'
 
-import { getExplanations } from '@/api/generated/sdk.gen'
+import { getExplanations } from '@/api/api'
 
 export const useExplanations = (bookId: string, exerciseId: string, isEnabled: boolean) =>
   useQuery({
     enabled: isEnabled,
-    queryFn: ({ signal }) => getExplanations({ path: { bookId, exerciseId }, signal }),
+    queryFn: () => getExplanations({ bookId, exerciseId }),
     queryKey: ['explanations', bookId, exerciseId],
     staleTime: Infinity,
   })

@@ -7,7 +7,7 @@ import { moveField } from '@/utils/moveField/moveField'
 import { toPageInUnit } from '@/utils/toPageInUnit/toPageInUnit'
 import { updateField } from '@/utils/updateField/updateField'
 
-import type { Box } from '@/api/generated/types.gen'
+import type { TApiBox } from '@/api/api.types'
 import { toErrorMessage } from '@/api/toErrorMessage/toErrorMessage'
 
 import { useConfigVersions } from '@/hooks/api/books/useConfigVersions/useConfigVersions'
@@ -80,7 +80,7 @@ export const EditorPage = ({ bookId, page: requestedPage, unitNumber, version, z
     }
   }
 
-  const handleDraw = (box: Box) => {
+  const handleDraw = (box: TApiBox) => {
     const added = addField(config, unitNumber, pageInUnit, box)
     setConfig(added.config)
     setTool('select')
