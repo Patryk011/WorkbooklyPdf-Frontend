@@ -1,7 +1,7 @@
 import { formatMessage } from '@/utils/formatMessage/formatMessage'
 import { formatTime } from '@/utils/formatTime/formatTime'
 
-import { getApiProblem } from '@/api/api'
+import { getApiProblem } from '@/api/axiosInstance/axiosInstance'
 
 import { errorMessages, problemMessages } from './toErrorMessage.messages'
 

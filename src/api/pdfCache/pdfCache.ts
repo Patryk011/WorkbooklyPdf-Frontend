@@ -1,4 +1,4 @@
-import { getUnitPdf } from '@/api/api'
+import { getUnitPdf } from '@/api/media/media.api'
 
 import { cacheName } from './pdfCache.consts'
 import { openCache } from './pdfCache.utils'

@@ -1,6 +1,6 @@
 import { useMutation, useQueryClient } from '@tanstack/react-query'
 
-import { createBook } from '@/api/api'
+import { createBook } from '@/api/books/books.api'
 
 export const useCreateBook = () => {
   const queryClient = useQueryClient()

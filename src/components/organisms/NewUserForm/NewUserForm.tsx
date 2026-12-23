@@ -4,8 +4,8 @@ import { roleNames } from '@/locales/roleNames/roleNames.messages'
 
 import { formatMessage } from '@/utils/formatMessage/formatMessage'
 
-import { getApiProblem } from '@/api/api'
 import type { TApiRole } from '@/api/api.types'
+import { getApiProblem } from '@/api/axiosInstance/axiosInstance'
 import { toErrorMessage } from '@/api/toErrorMessage/toErrorMessage'
 
 import { useCreateUser } from '@/hooks/api/admin/useCreateUser/useCreateUser'

@@ -1,6 +1,6 @@
 import { useQuery } from '@tanstack/react-query'
 
-import { getMedia } from '@/api/api'
+import { getMedia } from '@/api/media/media.api'
 
 export const useMediaUrl = (mediaId: string) =>
   useQuery({

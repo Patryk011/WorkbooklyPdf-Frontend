@@ -1,6 +1,6 @@
 import { useMutation, useQueryClient } from '@tanstack/react-query'
 
-import { checkExercise } from '@/api/api'
+import { checkExercise } from '@/api/answers/answers.api'
 
 import { unitAnswersQuery } from '@/hooks/api/exercises/useUnitAnswers/useUnitAnswers.consts'
 import { applyCheck } from '@/hooks/api/exercises/useUnitAnswers/useUnitAnswers.utils'

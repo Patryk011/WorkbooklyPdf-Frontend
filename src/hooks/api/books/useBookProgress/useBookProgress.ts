@@ -1,6 +1,6 @@
 import { useQuery } from '@tanstack/react-query'
 
-import { getBookProgress } from '@/api/api'
+import { getBookProgress } from '@/api/books/books.api'
 
 export const useBookProgress = (bookId: string) =>
   useQuery({

@@ -1,6 +1,6 @@
 import { useQuery } from '@tanstack/react-query'
 
-import { setupTotp } from '@/api/api'
+import { setupTotp } from '@/api/me/me.api'
 
 export const useTotpSetup = () =>
   useQuery({

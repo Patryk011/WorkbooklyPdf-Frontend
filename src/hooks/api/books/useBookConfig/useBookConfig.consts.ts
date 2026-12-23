@@ -1,6 +1,6 @@
 import { queryOptions } from '@tanstack/react-query'
 
-import { getBookConfig } from '@/api/api'
+import { getBookConfig } from '@/api/books/books.api'
 
 export const bookConfigQuery = (bookId: string) =>
   queryOptions({
