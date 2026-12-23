@@ -3,10 +3,16 @@
 Workbookly turns PDF workbooks into interactive exercises. Upload a PDF and, instead of printing it, fill it in right on
 the page: type into the gaps, choose the options, play the recordings and check your answers.
 
-This is a personal project: I am its main user and I use it privately.
+## Why I built it
 
-**[Try the live demo](https://patryk011.github.io/WorkbooklyPdf-Frontend/)**, no account needed. The interface is in
-Polish.
+I learn English from workbooks in PDF and did not want to print every page just to fill it in. I built Workbookly for
+myself, and private use is still its main purpose: my own books and answers stay on my computer and are not part of this
+repository.
+
+The demo is open to everyone, to show what the app looks like. It needs no account, runs entirely in your browser and
+comes with a sample book. The interface is in Polish.
+
+**[Try the live demo](https://patryk011.github.io/WorkbooklyPdf-Frontend/)**
 
 ![A checked exercise on a PDF page](docs/exercise.png)
 
